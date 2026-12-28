@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn Thi Nhanh VLĐC 2 (PH1120 - HUST) | Công Thức Phân Số, 25 Flashcard &amp; 55 Quiz</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #dce3ee;
+    --text: #0f172a;
+    --text-soft: #475569;
+    --accent: #b91c1c;
+    --accent-soft: #fef2f2;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+    --formula-bg: #f8fafc;
+    --formula-border: #2563eb;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-2: #1a2540;
+    --border: #283655;
+    --text: #f1f5f9;
+    --text-soft: #94a3b8;
+    --accent: #f87171;
+    --accent-soft: rgba(248, 113, 113, 0.12);
+    --blue: #60a5fa;
+    --blue-soft: rgba(96, 165, 250, 0.13);
+    --green: #4ade80;
+    --green-soft: rgba(74, 222, 128, 0.13);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.13);
+    --purple: #c084fc;
+    --purple-soft: rgba(192, 132, 252, 0.14);
+    --formula-bg: #0f172a;
+    --formula-border: #38bdf8;
+    --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.68;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(125deg, #881337 0%, #991b1b 45%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 22px 16px 20px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+  }
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  header h1 { margin: 0 0 4px; font-size: 1.55rem; letter-spacing: -0.015em; }
+  .subtitle { margin: 0; color: #e2e8f0; font-size: 0.92rem; }
+  .theme-btn {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.32);
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.86rem;
+    backdrop-filter: blur(6px);
+  }
+  .theme-btn:hover { background: rgba(255,255,255,0.26); }
+  .const-bar {
+    margin-top: 14px;
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.87rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+  }
+  .const-bar b { color: #fde047; }
+
+  /* STICKY NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    padding: 10px 0;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    background: var(--surface-2);
+    color: var(--text-soft);
+    border: 1px solid var(--border);
+    padding: 9px 16px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); border-color: var(--blue); }
+  .tab-btn.active {
+    background: var(--blue);
+    color: #ffffff;
+    border-color: var(--blue);
+    box-shadow: 0 3px 10px rgba(29, 78, 216, 0.28);
+  }
+
+  /* SECTIONS & CARDS */
+  .section { display: none; padding: 22px 0 56px; }
+  .section.active { display: block; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 1.18rem;
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .card h3 { margin: 14px 0 8px; font-size: 1.02rem; color: var(--text); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+
+  /* BADGES & CALLOUTS */
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .b-hot { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+  .b-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue); }
+  .b-green { background: var(--green-soft); color: var(--green); border: 1px solid var(--green); }
+  .b-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); }
+  .b-purple { background: var(--purple-soft); color: var(--purple); border: 1px solid var(--purple); }
+
+  .callout {
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin: 10px 0;
+    font-size: 0.93rem;
+  }
+  .c-trap { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+  .c-tip { background: var(--green-soft); border-left: 4px solid var(--green); }
+  .c-note { background: var(--amber-soft); border-left: 4px solid var(--amber); }
+  .c-key { background: var(--purple-soft); border: 1px dashed var(--purple); }
+
+  /* =========================================================
+     TEXTBOOK-GRADE MATH TYPOGRAPHY (STACKED FRACTIONS, VECTORS, ROOTS, INTEGRALS)
+     ========================================================= */
+  .m {
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-size: 1.06em;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px;
+    vertical-align: middle;
+  }
+  .fbox {
+    background: var(--formula-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--formula-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+    overflow-x: auto;
+  }
+  .fitem {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 1.12rem;
+    line-height: 1.35;
+  }
+  .fitem .lbl {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-soft);
+    margin-right: 4px;
+  }
+
+  /* Stacked Fraction */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    line-height: 1.18;
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  }
+  .frac > .num {
+    padding: 0 5px 2px;
+    border-bottom: 1.4px solid currentColor;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+  }
+  .frac > .den {
+    padding: 2px 5px 0;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+  }
+  .frac .frac { font-size: 0.86em; }
+
+  /* Vector with crisp arrow over letter */
+  .vec {
+    position: relative;
+    display: inline-block;
+    font-style: italic;
+    font-weight: 600;
+    padding-top: 0.24em;
+    margin: 0 1px;
+    line-height: 1.0;
+  }
+  .vec::before {
+    content: "\2192";
+    position: absolute;
+    top: -0.32em;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0.95);
+    font-size: 0.72em;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  /* Square root with top bar */
+  .rad {
+    display: inline-flex;
+    align-items: stretch;
+    vertical-align: middle;
+    margin: 0 2px;
+  }
+  .rad-sign {
+    font-size: 1.25em;
+    line-height: 1;
+    margin-right: -1px;
+    display: flex;
+    align-items: center;
+  }
+  .rad-in {
+    border-top: 1.35px solid currentColor;
+    padding: 2px 4px 0 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+  }
+
+  /* Integral / Summation with limits */
+  .bigop {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    line-height: 1;
+  }
+  .bigop .sym {
+    font-size: 1.55em;
+    line-height: 1;
+    font-weight: 400;
+  }
+  .bigop .lims {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 0.68em;
+    margin-left: 1px;
+    line-height: 1.1;
+  }
+
+  /* Curly-brace equation system */
+  .sys {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 0;
+  }
+  .sys-brace {
+    font-size: 2.6em;
+    font-weight: 200;
+    line-height: 0.9;
+    font-family: "Cambria Math", Georgia, serif;
+  }
+  .sys-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 0.94rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 11px 12px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  th {
+    background: var(--surface-2);
+    color: var(--blue);
+    font-weight: 700;
+  }
+  td .frac { font-size: 1.03rem; }
+
+  /* FILTER CHIPS & SEARCH */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .search-box {
+    flex: 1 1 260px;
+    padding: 11px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.94rem;
+  }
+  .search-box:focus { outline: 2px solid var(--blue); border-color: transparent; }
+  .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    background: var(--surface);
+    color: var(--text-soft);
+    border: 1px solid var(--border);
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .chip:hover { border-color: var(--blue); color: var(--text); }
+  .chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  /* FLASHCARD DECK (ACTIVE RECALL) */
+  .fc-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+  .progress-track {
+    width: 180px;
+    height: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--green);
+    width: 0%;
+    transition: width 0.25s;
+  }
+  .deck-stage {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+    min-height: 310px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .deck-q {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 10px 0 14px;
+    line-height: 1.5;
+  }
+  .deck-ans {
+    display: none;
+    border-top: 1px dashed var(--border);
+    padding-top: 14px;
+    margin-top: 10px;
+    animation: fadeIn 0.2s ease;
+  }
+  .deck-ans.show { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .deck-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 8px 16px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.15s;
+  }
+  .btn:hover { border-color: var(--blue); }
+  .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn-amber { background: var(--amber); color: #fff; border-color: var(--amber); }
+  .btn-danger { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  details.fc-acc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  details.fc-acc summary {
+    padding: 13px 16px;
+    cursor: pointer;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+  }
+  details.fc-acc summary:hover { background: var(--surface-2); }
+  details.fc-acc[open] summary { border-bottom: 1px solid var(--border); color: var(--blue); }
+  .fc-acc-body { padding: 15px 18px; font-size: 0.94rem; }
+
+  /* QUIZ UI */
+  .quiz-header {
+    position: sticky;
+    top: 56px;
+    z-index: 15;
+    background: var(--surface);
+    border: 1px solid var(--blue);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .quiz-q {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .q-title { font-weight: 700; font-size: 0.98rem; margin-bottom: 10px; }
+  .opts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 9px;
+    margin-top: 10px;
+  }
+  .opt-btn {
+    text-align: left;
+    padding: 10px 13px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 0.93rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    transition: all 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--blue); background: var(--blue-soft); }
+  .opt-btn.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 700; }
+  .opt-btn.wrong { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .explain {
+    display: none;
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 9px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 0.92rem;
+  }
+
+  /* SVG WRAP */
+  .svg-wrap {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin: 12px 0;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div>
+        <h1>TỔNG ÔN CẤP TỐC VẬT LÝ ĐẠI CƯƠNG 2 — PH1120 (HUST)</h1>
+        <p class="subtitle">Chuẩn giáo trình Lương Duyên Bình + Trọn bộ 25 Câu Lý thuyết IDQUIZ + Công thức nhanh BKOST + Đề Chính thức 20251</p>
+      </div>
+      <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙 Chế độ Tối</button>
+    </div>
+    <div class="const-bar">
+      <b>Hằng số chuẩn đề HUST:</b>
+      <span>&pi; = 3,14</span>
+      <span>g = 9,81 m/s<sup>2</sup></span>
+      <span>&epsilon;<sub>0</sub> = 8,86&middot;10<sup>&minus;12</sup> C<sup>2</sup>/(N&middot;m<sup>2</sup>)</span>
+      <span>k = 8,98&middot;10<sup>9</sup> N&middot;m<sup>2</sup>/C<sup>2</sup></span>
+      <span>&mu;<sub>0</sub> = 4&pi;&middot;10<sup>&minus;7</sup> H/m</span>
+      <span>e = 1,60&middot;10<sup>&minus;19</sup> C</span>
+      <span>m<sub>e</sub> = 9,11&middot;10<sup>&minus;31</sup> kg</span>
+      <span>m<sub>p</sub> = 1,67&middot;10<sup>&minus;27</sup> kg</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="container tabs">
+    <button class="tab-btn active" onclick="showTab('tab-fast', this)">1. Chiến Thuật &amp; Bẫy HUST</button>
+    <button class="tab-btn" onclick="showTab('tab-formulas', this)">2. Sổ Tay Công Thức Phân Số</button>
+    <button class="tab-btn" onclick="showTab('tab-flashcards', this)">3. Flashcard 25 Câu Lý Thuyết</button>
+    <button class="tab-btn" onclick="showTab('tab-essay20251', this)">4. Tự Luận Đề 20251 (SVG)</button>
+    <button class="tab-btn" onclick="showTab('tab-quiz', this)">5. Luyện Quiz (55 Câu)</button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ==================== TAB 1: CHIẾN THUẬT ==================== -->
+  <section id="tab-fast" class="section active">
+    <div class="card">
+      <h2>Cấu Trúc Đề Thi Cuối Kỳ Chính Thức 20251 (90 Phút) <span class="badge b-hot">Mới Nhất</span></h2>
+      <div class="grid-2">
+        <div class="callout c-tip">
+          <strong>PHẦN I — 15 Câu Trắc Nghiệm:</strong>
+          <ul>
+            <li><strong>4–5 câu Lý thuyết 10 giây:</strong> Đơn vị SI, ý nghĩa điện thế, dấu trong công thức điện thế, 2 luận điểm Maxwell, chiều sóng điện từ.</li>
+            <li><strong>4–5 câu Điện học:</strong> Hạt bụi cân bằng trong tụ phẳng, cung tròn tích điện đều, tụ phẳng có điện môi (&sigma;, E, U, w<sub>e</sub>).</li>
+            <li><strong>5–6 câu Từ học &amp; LC:</strong> Từ trường <em>bên trong</em> dây trụ đặc (r &lt; R), lực Ampere giữ dây nổi, mạch LC, cụm 3 câu electron bay đường đinh ốc (v, R, T).</li>
+          </ul>
+        </div>
+        <div class="callout c-trap">
+          <strong>PHẦN II — 2 Câu Tự Luận Trình Bày Giấy:</strong>
+          <ul>
+            <li><strong>Câu 1 (Lý thuyết + Chứng minh từ bộ 25 câu):</strong> Định nghĩa chuẩn sách Lương Duyên Bình + giải thích bản chất + dẫn công thức kèm hình vẽ (Đề 20251: <em>Lưỡng cực điện &amp; phân cực đàn hồi</em>; hoặc <em>Đường sức &amp; điện thông qua mặt cầu</em>).</li>
+            <li><strong>Câu 2 (Bài tập có Đồ thị / Hình 3D):</strong> Đọc đồ thị R theo &radic;U trên lưới 5&times;3 ô; hoặc thanh dẫn nằm cân bằng trên mặt phẳng nghiêng không ma sát trong từ trường thẳng đứng.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Bảng "Học 1 Nhớ 2" — Đối Xứng Điện Trường &amp; Từ Trường</h2>
+      <div id="symmetryTable"></div>
+    </div>
+
+    <div class="card">
+      <h2>Cảnh Báo 7 Bẫy Chết Người &amp; Lỗi In Sai Trong Tài Liệu Trên Mạng <span class="badge b-amber">Rất Quan Trọng</span></h2>
+      <div id="trapsList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: SỔ TAY CÔNG THỨC PHÂN SỐ ==================== -->
+  <section id="tab-formulas" class="section">
+    <div class="toolbar">
+      <input type="text" id="formulaSearch" class="search-box" placeholder="Tìm nhanh công thức (VD: cung tròn, trụ đặc, đinh ốc, tụ cầu, khoét lỗ, đĩa quay, Maxwell, tắt dần...)" oninput="renderFormulas()">
+      <div class="chip-group" id="formulaChips"></div>
+    </div>
+    <div id="formulaContainer"></div>
+  </section>
+
+  <!-- ==================== TAB 3: FLASHCARD 25 CÂU LÝ THUYẾT ==================== -->
+  <section id="tab-flashcards" class="section">
+    <div class="fc-stats">
+      <div>
+        <strong>Tiến độ thuộc 25 câu Lý thuyết Tự luận:</strong>
+        <span id="fcMasterCount" style="color:var(--green); font-weight:800;">0 / 25</span>
+        <span class="progress-track"><span class="progress-fill" id="fcProgressBar"></span></span>
+      </div>
+      <div class="chip-group">
+        <button class="chip active" id="modeDeckBtn" onclick="setFcMode('deck')">🃏 Chế độ Thẻ Lật (Active Recall)</button>
+        <button class="chip" id="modeListBtn" onclick="setFcMode('list')">📋 Chế độ Đọc Nhanh Tất Cả</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="fcSearch" class="search-box" placeholder="Lọc câu lý thuyết (VD: Gauss, mặt đẳng thế, lưỡng cực, điện hưởng, tụ cầu, Ampere, Lorentz, sắt từ, Maxwell...)" oninput="refreshFlashcards()">
+      <div class="chip-group" id="fcFilterChips">
+        <button class="chip active" data-f="all" onclick="setFcFilter('all', this)">Tất cả (25)</button>
+        <button class="chip" data-f="dien" onclick="setFcFilter('dien', this)">Phần 1: Điện (1–10)</button>
+        <button class="chip" data-f="tu" onclick="setFcFilter('tu', this)">Phần 2: Từ &amp; Sóng (11–25)</button>
+        <button class="chip" data-f="hot" onclick="setFcFilter('hot', this)">🔥 Hay ra / Đề 20251</button>
+        <button class="chip" data-f="unmastered" onclick="setFcFilter('unmastered', this)">Chưa thuộc</button>
+      </div>
+    </div>
+
+    <!-- ACTIVE RECALL DECK VIEW -->
+    <div id="fcDeckView">
+      <div class="deck-stage" id="deckStage"></div>
+    </div>
+
+    <!-- LIST VIEW -->
+    <div id="fcListView" style="display:none;"></div>
+  </section>
+
+  <!-- ==================== TAB 4: TỰ LUẬN ĐỀ 20251 ==================== -->
+  <section id="tab-essay20251" class="section">
+    <div id="essay20251Content"></div>
+  </section>
+
+  <!-- ==================== TAB 5: NGÂN HÀNG QUIZ 55 CÂU ==================== -->
+  <section id="tab-quiz" class="section">
+    <div class="toolbar">
+      <div class="chip-group" id="quizBankChips">
+        <button class="chip active" onclick="selectQuizBank('official20251', this)">📝 Đề Chính Thức 20251 (15 câu)</button>
+        <button class="chip" onclick="selectQuizBank('theory20', this)">🧠 Quiz Lý Thuyết 25 Câu IDQUIZ (20 câu)</button>
+        <button class="chip" onclick="selectQuizBank('bkost20', this)">⚡ Quiz Bài Tập Nhanh BKOST (20 câu)</button>
+        <button class="chip" onclick="selectQuizBank('random15', this)">🎲 Thi Thử Ngẫu Nhiên (15 câu)</button>
+      </div>
+    </div>
+
+    <div class="quiz-header">
+      <div>
+        <strong id="quizBankTitle">Đề Chính Thức 20251</strong> &nbsp;|&nbsp;
+        Điểm: <span id="scoreVal" style="color:var(--green); font-weight:800; font-size:1.15rem;">0</span> / <span id="totalVal">15</span>
+        (<span id="answeredVal">0</span> đã trả lời)
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" onclick="revealAllExplain()">Xem tất cả đáp án</button>
+        <button class="btn btn-danger" onclick="resetCurrentQuiz()">Làm lại</button>
+      </div>
+    </div>
+
+    <div id="quizContainer"></div>
+  </section>
+
+</main>
+
+<script>
+/* =========================================================================
+   MATH FORMATTING HELPERS — RENDER TRUE STACKED FRACTIONS, VECTORS, ROOTS
+   ========================================================================= */
+const F = (num, den) => `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+const V = (s) => `<span class="vec">${s}</span>`;
+const SQ = (s) => `<span class="rad"><span class="rad-sign">&radic;</span><span class="rad-in">${s}</span></span>`;
+const OP = (sym, lo = '', hi = '') => `<span class="bigop"><span class="sym">${sym}</span>${(lo || hi) ? `<span class="lims"><span>${hi}</span><span>${lo}</span></span>` : ''}</span>`;
+const SYS = (rows) => `<span class="sys"><span class="sys-brace">&#123;</span><span class="sys-rows">${rows.map(r => `<span>${r}</span>`).join('')}</span></span>`;
+const M = (s) => `<span class="m">${s}</span>`;
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  html.setAttribute('data-theme', next);
+  document.getElementById('themeToggle').innerText = next === 'light' ? '🌙 Chế độ Tối' : '☀️ Chế độ Sáng';
+  localStorage.setItem('ph1120_theme', next);
+}
+(function initTheme() {
+  const saved = localStorage.getItem('ph1120_theme');
+  if (saved) {
+    document.documentElement.setAttribute('data-theme', saved);
+    document.getElementById('themeToggle').innerText = saved === 'light' ? '🌙 Chế độ Tối' : '☀️ Chế độ Sáng';
+  }
+})();
+
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* =========================================================================
+   TAB 1 DATA: SYMMETRY TABLE & TRAPS
+   ========================================================================= */
+function renderTab1() {
+  document.getElementById('symmetryTable').innerHTML = `
+  <table>
+    <thead>
+      <tr><th>Khía cạnh so sánh</th><th>Điện Trường Tĩnh</th><th>Từ Trường Không Đổi</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Hằng số môi trường</strong></td>
+        <td>${M(`&epsilon;<sub>0</sub>&epsilon;`)} nằm ở <strong>MẪU SỐ</strong> của E: ${M(`E &prop; ${F('1', '&epsilon;<sub>0</sub>&epsilon;')}`)}</td>
+        <td>${M(`&mu;<sub>0</sub>&mu;`)} nằm ở <strong>TỬ SỐ</strong> của B: ${M(`B &prop; &mu;<sub>0</sub>&mu;`)}</td>
+      </tr>
+      <tr>
+        <td><strong>Vectơ tác dụng lực</strong></td>
+        <td>${M(`${V('E')}`)} (V/m) &rarr; ${M(`${V('F')} = q${V('E')}`)}</td>
+        <td>${M(`${V('B')}`)} (T) &rarr; ${M(`${V('F')} = q(${V('v')} &times; ${V('B')})`)}, ${M(`I(${V('l')} &times; ${V('B')})`)}</td>
+      </tr>
+      <tr>
+        <td><strong>Vectơ khử môi trường</strong></td>
+        <td>${M(`${V('D')} = &epsilon;<sub>0</sub>&epsilon;${V('E')}`)} (C/m<sup>2</sup>)</td>
+        <td>${M(`${V('H')} = ${F(V('B'), '&mu;<sub>0</sub>&mu;')}`)} (A/m)</td>
+      </tr>
+      <tr>
+        <td><strong>Định lý O-G (Mặt kín)</strong></td>
+        <td>${M(`${OP('&oint;', '(S)')} ${V('D')}&middot;d${V('S')} = ${OP('&Sigma;', 'i')} q<sub>i</sub>`)} (có nguồn, đường sức hở)</td>
+        <td>${M(`${OP('&oint;', '(S)')} ${V('B')}&middot;d${V('S')} = 0`)} (không có từ tích, đường sức kín)</td>
+      </tr>
+      <tr>
+        <td><strong>Định lý Lưu số (Đường kín)</strong></td>
+        <td>${M(`${OP('&oint;', '(C)')} ${V('E')}&middot;d${V('l')} = 0`)} (<strong>trường thế</strong>)</td>
+        <td>${M(`${OP('&oint;', '(C)')} ${V('H')}&middot;d${V('l')} = ${OP('&Sigma;', 'k')} I<sub>k</sub>`)} (<strong>trường xoáy</strong>)</td>
+      </tr>
+      <tr>
+        <td><strong>Năng lượng &amp; Mật độ</strong></td>
+        <td>${M(`W<sub>e</sub> = ${F('1','2')}CU<sup>2</sup>`)} &nbsp;|&nbsp; ${M(`w<sub>e</sub> = ${F('1','2')}ED = ${F('1','2')}&epsilon;<sub>0</sub>&epsilon;E<sup>2</sup>`)}</td>
+        <td>${M(`W<sub>m</sub> = ${F('1','2')}LI<sup>2</sup>`)} &nbsp;|&nbsp; ${M(`w<sub>m</sub> = ${F('1','2')}BH = ${F('B<sup>2</sup>', '2&mu;<sub>0</sub>&mu;')}`)}</td>
+      </tr>
+    </tbody>
+  </table>`;
+
+  document.getElementById('trapsList').innerHTML = `
+  <ol>
+    <li><strong>Bẫy hằng số HUST:</strong> Bấm đúng ${M(`&epsilon;<sub>0</sub> = 8,86&middot;10<sup>&minus;12</sup>`)}, ${M(`&pi; = 3,14`)}, ${M(`g = 9,81`)}. Đề hay cho ${M(`&sigma; = 1,772&middot;10<sup>&minus;8</sup>`)} hoặc ${M(`I = 3,14 mA`)} để triệt tiêu đẹp!</li>
+    <li><strong>Bẫy dấu trong Điện thế &amp; Công:</strong> ${M(`V = ${F('q', '4&pi;&epsilon;<sub>0</sub>&epsilon;r')}`)} và ${M(`A = q(V<sub>1</sub> &minus; V<sub>2</sub>)`)} <strong>giữ nguyên dấu âm/dương của q</strong> (KHÔNG lấy trị tuyệt đối ${M(`|q|`)}!).</li>
+    <li><strong>Sửa lỗi in sai hay gặp trong tài liệu PDF trên mạng:</strong>
+      <div class="callout c-note" style="margin-top:6px;">
+        <ul style="margin:4px 0 0 18px; padding:0;">
+          <li>Trong mặt cầu kim loại rỗng bán kính R mang điện q: <strong>KHÔNG PHẢI</strong> ${M(`V<sub>M</sub> = 0`)} như một số file ghi nhầm! Bên trong có ${M(`E = 0`)} nên <strong>điện thế bằng hằng số khác 0</strong>: ${M(`V<sub>trong</sub> = V<sub>mặt</sub> = ${F('q', '4&pi;&epsilon;<sub>0</sub>&epsilon;R')}`)}.</li>
+          <li>Phương trình Maxwell–Ampere dạng tích phân đúng là ${M(`${OP('&oint;','(C)')} ${V('H')}&middot;d${V('l')} = ${OP('&int;','S')} (${V('j')} + ${F('&part;'+V('D'), '&part;t')})&middot;d${V('S')}`)} (chú ý là <strong>H</strong>, không phải E hay dấu trừ!).</li>
+          <li>Mật độ năng lượng từ trường đúng là ${M(`w<sub>m</sub> = ${F('B<sup>2</sup>', '2&mu;<sub>0</sub>&mu;')}`)} (không được quên ${M(`&mu;<sub>0</sub>&mu;`)} ở mẫu số!).</li>
+          <li>Điện dung tụ trụ đúng là ${M(`C = ${F('2&pi;&epsilon;<sub>0</sub>&epsilon;l', 'ln('+F('R<sub>2</sub>','R<sub>1</sub>')+')')}`)} (đừng quên ${M(`&epsilon;<sub>0</sub>`)}!).</li>
+        </ul>
+      </div>
+    </li>
+    <li><strong>Bẫy bên trong dây trụ đặc vs quả cầu:</strong> Trong dây trụ đặc có dòng I đều (${M(`r &lt; R`)}): ${M(`H = ${F('Ir', '2&pi;R<sup>2</sup>')}`)}. Trong quả cầu điện môi đặc (${M(`r &lt; R`)}): ${M(`E = ${F('qr', '4&pi;&epsilon;<sub>0</sub>&epsilon;R<sup>3</sup>')}`)}.</li>
+    <li><strong>Bẫy thuật ngữ "Thông lượng cảm ứng điện (điện thông)":</strong> Chuẩn Lương Duyên Bình là ${M(`&Phi;<sub>e</sub> = ${OP('&int;','S')} ${V('D')}&middot;d${V('S')}`)} (đơn vị C, qua mặt kín bằng ${M(`&Sigma;q`)}).</li>
+    <li><strong>Bẫy Electron trong Quy tắc bàn tay trái:</strong> Vì ${M(`q = &minus;e &lt; 0`)} nên 4 ngón tay trái đặt <strong>NGƯỢC CHIỀU vận tốc ${M(V('v'))}</strong>!</li>
+    <li><strong>Mẹo Tam diện thuận Sóng điện từ trong 3 giây:</strong> Gán <strong>Đông (+i), Tây (&minus;i), Bắc (+j), Nam (&minus;j), Lên (+k), Xuống (&minus;k)</strong> rồi nhân ${M(`${V('E')} &times; ${V('B')} = ${V('v')}`)} theo vòng thuận ${M(`i&times;j=k, j&times;k=i, k&times;i=j`)}.</li>
+  </ol>`;
+}
+
+/* =========================================================================
+   TAB 2 DATA: COMPLETE FORMULA HANDBOOK WITH STACKED FRACTIONS
+   ========================================================================= */
+const formulaGroups = [
+  {
+    id: 'ch1', cat: 'Chương 1: Điện Tĩnh', badge: 'b-blue',
+    title: 'Chương 1: Trường Tĩnh Điện, Định Lý O-G &amp; Điện Thế',
+    html: `
+      <div class="fbox">
+        <span class="fitem"><span class="lbl">Coulomb:</span> F = ${F('k|q<sub>1</sub>q<sub>2</sub>|', '&epsilon;r<sup>2</sup>')} = ${F('|q<sub>1</sub>q<sub>2</sub>|', '4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>2</sup>')}</span>
+        <span class="fitem"><span class="lbl">Điện trường &amp; Điện cảm:</span> ${V('E')} = ${F(V('F'), 'q<sub>0</sub>')}, &nbsp; ${V('D')} = &epsilon;<sub>0</sub>&epsilon;${V('E')}</span>
+        <span class="fitem"><span class="lbl">Liên hệ E–V:</span> ${V('E')} = &minus;${V('grad')}&thinsp;V, &nbsp; E<sub>s</sub> = &minus;${F('&part;V', '&part;s')}</span>
+      </div>
+      <table>
+        <tr><th style="width:28%;">Hệ vật tích điện (môi trường &epsilon;)</th><th style="width:36%;">Cường độ điện trường E</th><th style="width:36%;">Điện thế V &amp; Hiệu điện thế U</th></tr>
+        <tr>
+          <td><strong>1. Điện tích điểm q</strong> (cách r)</td>
+          <td>${M(`E = ${F('k|q|', '&epsilon;r<sup>2</sup>')} = ${F('|q|', '4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>2</sup>')}`)}</td>
+          <td>${M(`V = ${F('kq', '&epsilon;r')} = ${F('q', '4&pi;&epsilon;<sub>0</sub>&epsilon;r')}`)} <em>(giữ dấu q!)</em></td>
+        </tr>
+        <tr>
+          <td><strong>2. Dây thẳng dài vô hạn</strong> (hoặc trụ rỗng r &ge; R), mật độ &lambda;</td>
+          <td>${M(`E = ${F('|&lambda;|', '2&pi;&epsilon;<sub>0</sub>&epsilon;r')} = ${F('2k|&lambda;|', '&epsilon;r')}`)}</td>
+          <td>${M(`V<sub>1</sub> &minus; V<sub>2</sub> = ${F('&lambda;', '2&pi;&epsilon;<sub>0</sub>&epsilon;')} ln${F('r<sub>2</sub>', 'r<sub>1</sub>')}`)}</td>
+        </tr>
+        <tr>
+          <td><strong>3. Thanh hữu hạn trên trung trực</strong> (cách trung điểm h, cách 2 đầu mút R)</td>
+          <td>${M(`E = ${F('|q|', '4&pi;&epsilon;<sub>0</sub>&epsilon;hR')} = ${F('k|q|', '&epsilon;hR')}`)}</td>
+          <td><em>Mẹo BKOST siêu nhanh!</em> (Với ${M(`R = ${SQ('h<sup>2</sup> + ' + F('L<sup>2</sup>','4'))}`)})</td>
+        </tr>
+        <tr>
+          <td><strong>4. Cung tròn bán kính R</strong>, góc ở tâm 2&alpha;, mật độ &lambda; &rarr; <strong>tại tâm O</strong></td>
+          <td>${M(`E<sub>O</sub> = ${F('2k|&lambda;|', '&epsilon;R')} sin&alpha;`)}<br><small>Nửa vòng tròn (Q): ${M(`E<sub>O</sub> = ${F('2k|Q|', '&pi;&epsilon;R<sup>2</sup>')} = ${F('|Q|', '2&pi;<sup>2</sup>&epsilon;<sub>0</sub>&epsilon;R<sup>2</sup>')}`)}</small></td>
+          <td>${M(`V<sub>O</sub> = ${F('kq', '&epsilon;R')} = ${F('2k&lambda;&alpha;', '&epsilon;')}`)}</td>
+        </tr>
+        <tr>
+          <td><strong>5. Vành tròn bán kính R</strong>, điện tích q &rarr; <strong>trên trục cách tâm h</strong></td>
+          <td>${M(`E = ${F('k|q|h', '&epsilon;(R<sup>2</sup> + h<sup>2</sup>)<sup>3/2</sup>')}`)}<br><small>Tại tâm h=0: E = 0; Cực đại khi ${M(`h = ${F('R', SQ('2'))}`)}</small></td>
+          <td>${M(`V = ${F('kq', '&epsilon;' + SQ('R<sup>2</sup> + h<sup>2</sup>'))}`)}</td>
+        </tr>
+        <tr>
+          <td><strong>6. Đĩa tròn bán kính R</strong>, mật độ &sigma; &rarr; <strong>trên trục cách tâm h</strong></td>
+          <td>${M(`E = ${F('|&sigma;|', '2&epsilon;<sub>0</sub>&epsilon;')}&thinsp;(1 &minus; ${F('h', SQ('R<sup>2</sup> + h<sup>2</sup>'))})`)}</td>
+          <td>${M(`V = ${F('&sigma;', '2&epsilon;<sub>0</sub>&epsilon;')}&thinsp;(${SQ('R<sup>2</sup> + h<sup>2</sup>')} &minus; h)`)}<br><small>Tại tâm (h=0): ${M(`V<sub>O</sub> = ${F('&sigma;R', '2&epsilon;<sub>0</sub>&epsilon;')}`)}</small></td>
+        </tr>
+        <tr>
+          <td><strong>7. Mặt phẳng vô hạn (&sigma;)</strong> &amp; <strong>Hai mặt song song (&plusmn;&sigma;)</strong></td>
+          <td>1 mặt: ${M(`E = ${F('|&sigma;|', '2&epsilon;<sub>0</sub>&epsilon;')}`)} &nbsp;|&nbsp; Giữa 2 bản tụ: ${M(`E = ${F('|&sigma;|', '&epsilon;<sub>0</sub>&epsilon;')}`)}</td>
+          <td>${M(`U = V<sub>1</sub> &minus; V<sub>2</sub> = E&middot;d = ${F('|&sigma;|d', '&epsilon;<sub>0</sub>&epsilon;')}`)}</td>
+        </tr>
+        <tr>
+          <td><strong>8. Mặt cầu rỗng / Quả cầu kim loại</strong> (bán kính R, điện tích Q)</td>
+          <td>${SYS([`r &lt; R: &nbsp; E = 0`, `r &ge; R: &nbsp; E = ${F('k|Q|', '&epsilon;r<sup>2</sup>')}`])}</td>
+          <td>${SYS([`r &le; R: &nbsp; V = ${F('kQ', '&epsilon;R')} = const`, `r &gt; R: &nbsp; V = ${F('kQ', '&epsilon;r')}`])}</td>
+        </tr>
+        <tr>
+          <td><strong>9. Quả cầu điện môi đặc</strong> tích điện đều thể tích (&rho;, Q, bán kính R)</td>
+          <td>${SYS([`r &lt; R: &nbsp; E = ${F('k|Q|r', '&epsilon;R<sup>3</sup>')} = ${F('|&rho;|r', '3&epsilon;<sub>0</sub>&epsilon;')}`, `r &ge; R: &nbsp; E = ${F('k|Q|', '&epsilon;r<sup>2</sup>')}`])}</td>
+          <td>Trong (r &lt; R): ${M(`U<sub>OM</sub> = ${F('&rho;r<sup>2</sup>', '6&epsilon;<sub>0</sub>&epsilon;')} &prop; r<sup>2</sup>`)}</td>
+        </tr>
+        <tr>
+          <td><strong>10. Lưỡng cực điện</strong> (${M(`${V('p')}<sub>e</sub> = q${V('l')}`)}, hướng từ &minus;q &rarr; +q, r &Gt; l)</td>
+          <td>Trên trục: ${M(`${V('E')}<sub>1</sub> = ${F('2'+V('p')+'<sub>e</sub>', '4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>3</sup>')}`)} (cùng chiều ${M(V('p')+'<sub>e</sub>')})<br>Trung trực: ${M(`${V('E')}<sub>2</sub> = &minus;${F(V('p')+'<sub>e</sub>', '4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>3</sup>')}`)} (ngược chiều ${M(V('p')+'<sub>e</sub>')})</td>
+          <td>${M(`V = ${F('p<sub>e</sub> cos&theta;', '4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>2</sup>')}`)}<br>Momen ngẫu lực: ${M(`${V('M')} = ${V('p')}<sub>e</sub> &times; ${V('E')}<sub>0</sub>`)}</td>
+        </tr>
+      </table>`
+  },
+  {
+    id: 'ch23', cat: 'Chương 2 & 3: Vật Dẫn, Tụ & Điện Môi', badge: 'b-blue',
+    title: 'Chương 2 &amp; 3: Vật Dẫn, Tụ Điện, Năng Lượng &amp; Điện Môi',
+    html: `
+      <div class="fbox">
+        <span class="fitem"><span class="lbl">Tụ phẳng:</span> C = ${F('&epsilon;<sub>0</sub>&epsilon;S', 'd')}</span>
+        <span class="fitem"><span class="lbl">Tụ trụ:</span> C = ${F('2&pi;&epsilon;<sub>0</sub>&epsilon;l', 'ln('+F('R<sub>2</sub>','R<sub>1</sub>')+')')}</span>
+        <span class="fitem"><span class="lbl">Tụ cầu:</span> C = ${F('4&pi;&epsilon;<sub>0</sub>&epsilon;R<sub>1</sub>R<sub>2</sub>', 'R<sub>2</sub> &minus; R<sub>1</sub>')}</span>
+        <span class="fitem"><span class="lbl">Quả cầu cô lập:</span> C = 4&pi;&epsilon;<sub>0</sub>&epsilon;R</span>
+      </div>
+      <div class="fbox">
+        <span class="fitem"><span class="lbl">Năng lượng tụ:</span> W<sub>e</sub> = ${F('QU','2')} = ${F('CU<sup>2</sup>','2')} = ${F('Q<sup>2</sup>','2C')}</span>
+        <span class="fitem"><span class="lbl">Mật độ năng lượng:</span> w<sub>e</sub> = ${F('1','2')}&epsilon;<sub>0</sub>&epsilon;E<sup>2</sup> = ${F('ED','2')} = ${F('&sigma;<sup>2</sup>','2&epsilon;<sub>0</sub>&epsilon;')}</span>
+        <span class="fitem"><span class="lbl">Lực hút &amp; Áp suất 2 bản tụ:</span> F = ${F('W<sub>e</sub>','d')} = ${F('Q<sup>2</sup>','2&epsilon;<sub>0</sub>&epsilon;S')}, &nbsp; p = ${F('Q<sup>2</sup>','2&epsilon;<sub>0</sub>&epsilon;S<sup>2</sup>')}</span>
+      </div>
+      <div class="fbox">
+        <span class="fitem"><span class="lbl">Phân cực điện môi:</span> ${V('P')}<sub>e</sub> = ${F(OP('&Sigma;')+V('p')+'<sub>ei</sub>', '&Delta;V')} = &chi;<sub>e</sub>&epsilon;<sub>0</sub>${V('E')}</span>
+        <span class="fitem"><span class="lbl">Hằng số điện môi:</span> &epsilon; = 1 + &chi;<sub>e</sub> &hArr; &chi;<sub>e</sub> = &epsilon; &minus; 1</span>
+        <span class="fitem"><span class="lbl">Mật độ điện liên kết:</span> &sigma;&prime; = P<sub>e</sub> cos&alpha; = P<sub>en</sub> = ${F('&epsilon; &minus; 1', '&epsilon;')}&sigma; = (&epsilon; &minus; 1)&epsilon;<sub>0</sub>E</span>
+      </div>
+      <div class="callout c-tip">
+        <strong>Công thức giải nhanh BKOST hay ra trắc nghiệm Chương 2 &amp; 3:</strong>
+        <ul style="margin:6px 0 0 18px; padding:0;">
+          <li><strong>Năng lượng điện trường quả cầu điện môi đặc bán kính R, điện tích Q:</strong> Bên trong: ${M(`W<sub>trong</sub> = ${F('Q<sup>2</sup>','40&pi;&epsilon;<sub>0</sub>&epsilon;<sub>trong</sub>R')} = ${F('kQ<sup>2</sup>','10&epsilon;<sub>trong</sub>R')}`)} &nbsp;|&nbsp; Bên ngoài: ${M(`W<sub>ngoài</sub> = ${F('Q<sup>2</sup>','8&pi;&epsilon;<sub>0</sub>&epsilon;<sub>ngoài</sub>R')} = ${F('kQ<sup>2</sup>','2&epsilon;<sub>ngoài</sub>R')}`)}.</li>
+          <li><strong>Tụ phẳng đặt tấm điện môi dày d&prime; (&lt; d) song song 2 bản:</strong> ${M(`C&prime; = ${F('&epsilon;<sub>0</sub>&epsilon;S', '&epsilon;d + (1 &minus; &epsilon;)d&prime;')} &gt; C`)}. Nếu đặt tấm <em>kim loại</em> dày d&prime;: ${M(`C&prime; = ${F('&epsilon;<sub>0</sub>S', 'd &minus; d&prime;')}`)}.</li>
+          <li><strong>Tụ cầu / tụ trụ chứa 1 nửa điện môi &epsilon;, nửa còn lại không khí:</strong> ${M(`C = ${F('1','2')}C<sub>0</sub>(&epsilon; + 1)`)}.</li>
+          <li><strong>Công &amp; vận tốc electron bay từ r<sub>A</sub> &rarr; r<sub>B</sub> trong tụ trụ / tụ cầu (hiệu điện thế U):</strong>
+            Tụ trụ: ${M(`A = ${F('eU ln('+F('r<sub>A</sub>','r<sub>B</sub>')+')', 'ln('+F('R<sub>2</sub>','R<sub>1</sub>')+')')}`)} &nbsp;|&nbsp;
+            Tụ cầu: ${M(`A = ${F('eUR<sub>1</sub>R<sub>2</sub>(r<sub>A</sub> &minus; r<sub>B</sub>)', '(R<sub>2</sub> &minus; R<sub>1</sub>)r<sub>A</sub>r<sub>B</sub>')}`)} &rArr; ${M(`v = ${SQ(F('2|A|','m<sub>e</sub>'))}`)}.
+          </li>
+        </ul>
+      </div>`
+  },
+  {
+    id: 'ch4', cat: 'Chương 4: Từ Trường & Lorentz', badge: 'b-hot',
+    title: 'Chương 4: Dòng Điện, Từ Trường, Lực Ampere &amp; Lực Lorentz (Trọng Tâm Số 1)',
+    html: `
+      <div class="fbox">
+        <span class="fitem"><span class="lbl">Mật độ dòng &amp; Ohm vi phân:</span> ${V('j')} = n<sub>0</sub>q<sub>0</sub>${V('v')}, &nbsp; ${V('j')} = &lambda;${V('E')} = ${F(V('E'),'&rho;')}</span>
+        <span class="fitem"><span class="lbl">Biot–Savart–Laplace:</span> d${V('B')} = ${F('&mu;<sub>0</sub>&mu;','4&pi;')}${F('I(d'+V('l')+' &times; '+V('r')+')', 'r<sup>3</sup>')}</span>
+        <span class="fitem"><span class="lbl">Liên hệ B–H:</span> ${V('B')} = &mu;<sub>0</sub>&mu;${V('H')}</span>
+      </div>
+      <table>
+        <tr><th style="width:32%;">Hệ dòng điện I (môi trường &mu;)</th><th style="width:34%;">Cường độ từ trường H (A/m)</th><th style="width:34%;">Cảm ứng từ B (Tesla)</th></tr>
+        <tr>
+          <td><strong>1. Đoạn dây thẳng hữu hạn</strong> (cách r<sub>0</sub>, góc &theta;<sub>1</sub>, &theta;<sub>2</sub> hoặc góc nhìn &alpha;<sub>1</sub>, &alpha;<sub>2</sub>)</td>
+          <td>${M(`H = ${F('I', '4&pi;r<sub>0</sub>')}(cos&theta;<sub>1</sub> &minus; cos&theta;<sub>2</sub>) = ${F('I', '4&pi;r<sub>0</sub>')}(sin&alpha;<sub>1</sub> + sin&alpha;<sub>2</sub>)`)}</td>
+          <td>${M(`B = ${F('&mu;<sub>0</sub>&mu;I', '4&pi;r<sub>0</sub>')}(cos&theta;<sub>1</sub> &minus; cos&theta;<sub>2</sub>)`)}</td>
+        </tr>
+        <tr>
+          <td><strong>2. Dây thẳng dài vô hạn</strong> (cách r)</td>
+          <td>${M(`H = ${F('I', '2&pi;r')}`)}</td>
+          <td>${M(`B = ${F('&mu;<sub>0</sub>&mu;I', '2&pi;r')} = 2&middot;10<sup>&minus;7</sup>&mu;${F('I','r')}`)}</td>
+        </tr>
+        <tr>
+          <td><strong>3. Dây thẳng dài uốn góc 2&beta; tại O</strong> (điểm trên phân giác trong cách O đoạn d)</td>
+          <td>${M(`H = ${F('I&thinsp;cot('+F('&beta;','2')+')', '2&pi;d')}`)}<br><small>(Nếu uốn góc vuông 2&beta;=90&deg;: ${M(`H = ${F('I(1 + '+SQ('2')+')', '2&pi;d')}`)})</small></td>
+          <td>${M(`B = &mu;<sub>0</sub>&mu;H`)}</td>
+        </tr>
+        <tr>
+          <td><strong>4. Vòng dây tròn bán kính R</strong> (N vòng) &rarr; <strong>trên trục cách tâm h</strong></td>
+          <td>${M(`H = ${F('NIR<sup>2</sup>', '2(R<sup>2</sup> + h<sup>2</sup>)<sup>3/2</sup>')}`)}<br><small>Tại tâm (h=0): ${M(`H<sub>O</sub> = ${F('NI', '2R')}`)} | Cung &phi; rad: ${M(`H<sub>O</sub> = ${F('I&phi;', '4&pi;R')}`)}</small></td>
+          <td>${M(`B = ${F('&mu;<sub>0</sub>&mu;NIR<sup>2</sup>', '2(R<sup>2</sup> + h<sup>2</sup>)<sup>3/2</sup>')}`)}<br><small>Tại tâm (1 vòng): ${M(`B<sub>O</sub> = ${F('&mu;<sub>0</sub>&mu;I', '2R')}`)}</small></td>
+        </tr>
+        <tr>
+          <td><strong>5. Đa giác đều n cạnh</strong> nội tiếp đường tròn bán kính R &rarr; <strong>tại tâm</strong></td>
+          <td>${M(`H = ${F('nI', '2&pi;R')}&thinsp;tan${F('&pi;','n')}`)}</td>
+          <td>${M(`B = ${F('&mu;<sub>0</sub>&mu;nI', '2&pi;R')}&thinsp;tan${F('&pi;','n')}`)}</td>
+        </tr>
+        <tr>
+          <td><strong>6. Ống dây Solenoid</strong> (dài l, N vòng) &amp; <strong>Hình xuyến Toroid</strong> (bán kính R)</td>
+          <td>Ống thẳng: ${M(`H = nI = ${F('NI','l')}`)}<br>Hình xuyến: ${M(`H = ${F('NI', '2&pi;R')}`)}</td>
+          <td>Ống thẳng: ${M(`B = &mu;<sub>0</sub>&mu;${F('NI','l')}`)}<br>Hình xuyến: ${M(`B = ${F('&mu;<sub>0</sub>&mu;NI', '2&pi;R')}`)}</td>
+        </tr>
+        <tr>
+          <td><strong>7. Dây dẫn đặc hình trụ bán kính R</strong> (dòng I phân bố đều)</td>
+          <td>${SYS([`r &lt; R: &nbsp; H = ${F('Ir', '2&pi;R<sup>2</sup>')}`, `r &ge; R: &nbsp; H = ${F('I', '2&pi;r')}`])}</td>
+          <td>${SYS([`r &lt; R: &nbsp; B = ${F('&mu;<sub>0</sub>&mu;Ir', '2&pi;R<sup>2</sup>')}`, `r &ge; R: &nbsp; B = ${F('&mu;<sub>0</sub>&mu;I', '2&pi;r')}`])}</td>
+        </tr>
+      </table>
+      <div class="fbox">
+        <span class="fitem"><span class="lbl">Lực Ampere:</span> F = IBl&thinsp;sin&alpha;</span>
+        <span class="fitem"><span class="lbl">2 dây song song cách a:</span> F = ${F('&mu;<sub>0</sub>&mu;I<sub>1</sub>I<sub>2</sub>l', '2&pi;a')}</span>
+        <span class="fitem"><span class="lbl">Công lực từ:</span> dA = I&middot;d&Phi;<sub>m</sub> &rArr; A = I(&Phi;<sub>2</sub> &minus; &Phi;<sub>1</sub>)</span>
+        <span class="fitem"><span class="lbl">Từ thông dây thẳng qua khung a&times;b cách r:</span> &Phi; = ${F('&mu;<sub>0</sub>&mu;I<sub>1</sub>b', '2&pi;')}&thinsp;ln${F('r + a', 'r')}</span>
+      </div>
+      <div class="fbox">
+        <span class="fitem"><span class="lbl">Tăng tốc bởi U:</span> v = ${SQ(F('2|q|U','m'))}</span>
+        <span class="fitem"><span class="lbl">Bán kính đinh ốc:</span> R = ${F('mv&thinsp;sin&alpha;', '|q|B')}</span>
+        <span class="fitem"><span class="lbl">Chu kỳ &amp; Cyclotron:</span> T = ${F('2&pi;m', '|q|B')}, &nbsp; f = ${F('|q|B', '2&pi;m')}</span>
+        <span class="fitem"><span class="lbl">Bước xoắn:</span> h = ${F('2&pi;mv&thinsp;cos&alpha;', '|q|B')}</span>
+        <span class="fitem"><span class="lbl">Bay thẳng trong E&perp;B:</span> v = ${F('E','B')}</span>
+        <span class="fitem"><span class="lbl">Momen động lượng (tròn):</span> L = mvR = ${F('2mU','B')}</span>
+      </div>`
+  },
+  {
+    id: 'ch56', cat: 'Chương 5 & 6: Cảm Ứng Từ & Vật Liệu Từ', badge: 'b-green',
+    title: 'Chương 5 &amp; 6: Cảm Ứng Điện Từ, Tự Cảm &amp; Vật Liệu Từ',
+    html: `
+      <div class="fbox">
+        <span class="fitem"><span class="lbl">Faraday–Lenz:</span> e<sub>c</sub> = &minus;${F('d&Phi;<sub>m</sub>','dt')}, &nbsp; &Delta;q = ${F('|&Delta;&Phi;<sub>m</sub>|','R')}</span>
+        <span class="fitem"><span class="lbl">Máy phát xoay chiều:</span> e<sub>c</sub> = NBS&omega;&thinsp;sin(&omega;t + &phi;), &nbsp; E<sub>0</sub> = NBS&omega;</span>
+        <span class="fitem"><span class="lbl">Thanh tịnh tiến cắt B:</span> |e<sub>c</sub>| = Blv&thinsp;sin&alpha;</span>
+        <span class="fitem"><span class="lbl">Thanh / Đĩa quay trong B:</span> |e<sub>c</sub>| = ${F('B&omega;l<sup>2</sup>','2')}</span>
+      </div>
+      <div class="fbox">
+        <span class="fitem"><span class="lbl">Tự cảm ống dây:</span> L = ${F('&mu;<sub>0</sub>&mu;N<sup>2</sup>S','l')}, &nbsp; e<sub>tc</sub> = &minus;L${F('di','dt')}</span>
+        <span class="fitem"><span class="lbl">Năng lượng từ trường:</span> W<sub>m</sub> = ${F('1','2')}LI<sup>2</sup>, &nbsp; w<sub>m</sub> = ${F('1','2')}BH = ${F('B<sup>2</sup>','2&mu;<sub>0</sub>&mu;')}</span>
+        <span class="fitem"><span class="lbl">Ngắt khóa K mạch RL:</span> I(t) = I<sub>0</sub>&thinsp;e<sup>&minus;${F('R+r','L')}t</sup></span>
+      </div>
+      <div class="callout c-tip">
+        <strong>Mẹo nhanh Vật liệu từ:</strong> <strong>Nghịch từ</strong> (${M(`&mu; &lt; 1, &chi;<sub>m</sub> &lt; 0`)} — tiến động Larmor) &nbsp;|&nbsp; <strong>Thuận từ</strong> (${M(`&mu; &gt; 1, &chi;<sub>m</sub> &gt; 0`)} — định hướng mômen từ) &nbsp;|&nbsp; <strong>Sắt từ</strong> (${M(`&mu; &Gt; 1`)} — miền đômen Weiss, bão hòa, chu trình từ trễ, trên nhiệt độ Curie ${M(`T<sub>C</sub>`)} biến thành thuận từ).
+      </div>`
+  },
+  {
+    id: 'ch78', cat: 'Chương 7 & 8: Maxwell, LC & Sóng', badge: 'b-purple',
+    title: 'Chương 7 &amp; 8: Hệ 4 PT Maxwell, Dao Động Điện Từ &amp; Sóng Điện Từ',
+    html: `
+      <table>
+        <tr><th>Tên phương trình</th><th>Dạng Tích Phân</th><th>Dạng Vi Phân</th></tr>
+        <tr>
+          <td><strong>1. Maxwell – Faraday</strong> (LĐ1)</td>
+          <td>${M(`${OP('&oint;','(C)')} ${V('E')}&middot;d${V('l')} = &minus;${OP('&int;','S')} ${F('&part;'+V('B'), '&part;t')}&middot;d${V('S')}`)}</td>
+          <td>${M(`rot&thinsp;${V('E')} = &minus;${F('&part;'+V('B'), '&part;t')}`)}</td>
+        </tr>
+        <tr>
+          <td><strong>2. Maxwell – Ampere</strong> (LĐ2)</td>
+          <td>${M(`${OP('&oint;','(C)')} ${V('H')}&middot;d${V('l')} = ${OP('&int;','S')} (${V('j')} + ${F('&part;'+V('D'), '&part;t')})&middot;d${V('S')}`)}</td>
+          <td>${M(`rot&thinsp;${V('H')} = ${V('j')} + ${F('&part;'+V('D'), '&part;t')}`)}</td>
+        </tr>
+        <tr>
+          <td><strong>3. O-G cho Điện trường</strong></td>
+          <td>${M(`${OP('&oint;','(S)')} ${V('D')}&middot;d${V('S')} = ${OP('&int;','V')} &rho;&thinsp;dV = ${OP('&Sigma;')} q<sub>i</sub>`)}</td>
+          <td>${M(`div&thinsp;${V('D')} = &rho;`)}</td>
+        </tr>
+        <tr>
+          <td><strong>4. O-G cho Từ trường</strong></td>
+          <td>${M(`${OP('&oint;','(S)')} ${V('B')}&middot;d${V('S')} = 0`)}</td>
+          <td>${M(`div&thinsp;${V('B')} = 0`)}</td>
+        </tr>
+      </table>
+      <div class="fbox">
+        <span class="fitem"><span class="lbl">Mạch LC lý tưởng:</span> &omega;<sub>0</sub> = ${F('1', SQ('LC'))}, &nbsp; T<sub>0</sub> = 2&pi;${SQ('LC')}, &nbsp; I<sub>0</sub> = &omega;<sub>0</sub>Q<sub>0</sub> = U<sub>0</sub>${SQ(F('C','L'))}</span>
+        <span class="fitem"><span class="lbl">Tắt dần RLC:</span> &beta; = ${F('R','2L')}, &nbsp; &omega; = ${SQ(F('1','LC') + ' &minus; (' + F('R','2L') + ')<sup>2</sup>')}, &nbsp; &delta; = &beta;T</span>
+        <span class="fitem"><span class="lbl">Cưỡng bức:</span> I<sub>0</sub> = ${F('&xi;<sub>0</sub>', SQ('R<sup>2</sup> + (&Omega;L &minus; ' + F('1','&Omega;C') + ')<sup>2</sup>'))}</span>
+      </div>
+      <div class="fbox">
+        <span class="fitem"><span class="lbl">Sóng điện từ:</span> v = ${F('1', SQ('&epsilon;<sub>0</sub>&epsilon;&mu;<sub>0</sub>&mu;'))} = ${F('c', SQ('&epsilon;&mu;'))}, &nbsp; &lambda; = vT = 2&pi;v${SQ('LC')}</span>
+        <span class="fitem"><span class="lbl">Liên hệ E–B &amp; Năng thông:</span> E = vB, &nbsp; w = &epsilon;<sub>0</sub>&epsilon;E<sup>2</sup> = ${F('B<sup>2</sup>','&mu;<sub>0</sub>&mu;')}, &nbsp; ${V('&Pi;')} = ${V('E')} &times; ${V('H')}</span>
+      </div>`
+  },
+  {
+    id: 'bkost', cat: 'Công Thức Nhanh BKOST', badge: 'b-amber',
+    title: 'Tuyển Tập Công Thức Giải Nhanh "Ăn Ngay 10 Giây" Từ BKOST',
+    html: `
+      <div class="fbox">
+        <span class="fitem"><span class="lbl">1. Hai quả cầu treo trong dầu (&rho;<sub>1</sub>, &epsilon;) giữ nguyên góc lệch:</span> &rho;<sub>cầu</sub> = ${F('&epsilon;&rho;<sub>1</sub>', '&epsilon; &minus; 1')}</span>
+        <span class="fitem"><span class="lbl">2. Hạt rơi không khí v<sub>1</sub>, có điện trường E rơi v<sub>2</sub>:</span> q = ${F('mg','E')}(1 &minus; ${F('v<sub>2</sub>','v<sub>1</sub>')})</span>
+        <span class="fitem"><span class="lbl">3. Mặt phẳng vô hạn khoét lỗ tròn bán kính a (trên trục cách b):</span> E = ${F('&sigma;', '2&epsilon;<sub>0</sub>&epsilon;' + SQ('1 + ' + F('a<sup>2</sup>','b<sup>2</sup>')))}</span>
+        <span class="fitem"><span class="lbl">4. Đĩa/Thanh kim loại quay ly tâm (KHÔNG từ trường):</span> U = ${F('m<sub>e</sub>&omega;<sup>2</sup>R<sup>2</sup>', '2|e|')}</span>
+        <span class="fitem"><span class="lbl">5. Lọc bụi tĩnh điện (hạt bay ngang v<sub>0</sub> vào tụ dài L, cách d):</span> y = ${F('|q|UL<sup>2</sup>', '2mdv<sub>0</sub><sup>2</sup>')}</span>
+        <span class="fitem"><span class="lbl">6. Thời gian năng lượng mạch RLC giảm còn &gamma;%:</span> t = ${F('ln('+F('&gamma;','100')+')', '&minus;2&beta;')} = ${F('T&thinsp;ln('+F('100','&gamma;')+')', '2&delta;')}</span>
+      </div>`
+  }
+];
+
+let activeFormulaCat = 'all';
+function initFormulaChips() {
+  const wrap = document.getElementById('formulaChips');
+  wrap.innerHTML = `<button class="chip active" onclick="setFormulaCat('all', this)">Tất cả</button>` +
+    formulaGroups.map(g => `<button class="chip" onclick="setFormulaCat('${g.id}', this)">${g.cat}</button>`).join('');
+}
+function setFormulaCat(cat, btn) {
+  activeFormulaCat = cat;
+  document.querySelectorAll('#formulaChips .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderFormulas();
+}
+function renderFormulas() {
+  const q = (document.getElementById('formulaSearch').value || '').toLowerCase();
+  const box = document.getElementById('formulaContainer');
+  const filtered = formulaGroups.filter(g => {
+    if (activeFormulaCat !== 'all' && g.id !== activeFormulaCat) return false;
+    if (!q) return true;
+    const tmp = document.createElement('div');
+    tmp.innerHTML = g.title + ' ' + g.html;
+    return tmp.innerText.toLowerCase().includes(q);
+  });
+  box.innerHTML = filtered.length ? filtered.map(g => `
+    <div class="card">
+      <h2>${g.title} <span class="badge ${g.badge}">${g.cat}</span></h2>
+      ${g.html}
+    </div>`).join('') : `<div class="card">Không tìm thấy công thức khớp với từ khóa "<b>${q}</b>".</div>`;
+}
+
+/* =========================================================================
+   TAB 3 DATA: ALL 25 IDQUIZ THEORY FLASHCARDS (VERIFIED & CORRECTED)
+   ========================================================================= */
+const flashcards = [
+  {
+    id: 1, part: 'dien', hot: false,
+    q: 'Câu 1: Phát biểu định luật Coulomb. Định nghĩa điện trường. Nêu đặc điểm của vectơ cường độ điện trường và nguyên lý chồng chất điện trường.',
+    key10s: `Lực Coulomb tỉ lệ thuận |q<sub>1</sub>q<sub>2</sub>|, tỉ lệ nghịch r<sup>2</sup>, phụ thuộc &epsilon;. ${M(`${V('E')} = ${F(V('F'),'q<sub>0</sub>')}`)} (Q &gt; 0 ra xa, Q &lt; 0 lại gần). Chồng chất: ${M(`${V('E')} = ${OP('&Sigma;')} ${V('E')}<sub>i</sub>`)}.`,
+    body: `<ul>
+      <li><strong>Định luật Coulomb:</strong> Lực tương tác giữa 2 điện tích điểm đứng yên có phương trên đường nối 2 điện tích; cùng dấu đẩy nhau, trái dấu hút nhau; độ lớn: ${M(`F = ${F('|q<sub>1</sub>q<sub>2</sub>|', '4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>2</sup>')} = ${F('k|q<sub>1</sub>q<sub>2</sub>|', '&epsilon;r<sup>2</sup>')}`)}.</li>
+      <li><strong>Điện trường:</strong> Dạng vật chất tồn tại xung quanh điện tích, đặc trưng bằng việc gây lực điện tác dụng lên mọi điện tích khác đặt trong nó.</li>
+      <li><strong>Đặc điểm ${M(V('E'))} gây bởi Q:</strong> Điểm đặt tại điểm xét; phương đường nối Q và điểm xét; chiều ra xa Q nếu Q &gt; 0, hướng vào Q nếu Q &lt; 0; độ lớn ${M(`E = ${F('k|Q|', '&epsilon;r<sup>2</sup>')}`)} (V/m).</li>
+      <li><strong>Nguyên lý chồng chất:</strong> ${M(`${V('E')} = ${OP('&Sigma;','i')} ${V('E')}<sub>i</sub>`)}.</li>
+    </ul>`
+  },
+  {
+    id: 2, part: 'dien', hot: true, tag: 'Đề 1 - 20251',
+    q: 'Câu 2: Cách xác định vectơ cường độ điện trường của điện tích điểm, hệ gián đoạn, hệ liên tục. Áp dụng cho lưỡng cực điện (trên trục & trung trực), dây thẳng dài, vành tròn, đĩa tròn.',
+    key10s: `Liên tục: chia nhỏ dq &rarr; ${M(`${V('E')} = ${OP('&int;')} d${V('E')}`)}. Lưỡng cực (${M(`${V('p')}<sub>e</sub> = q${V('l')}`)}): trung trực ${M(`${V('E')} = &minus;${F(V('p')+'<sub>e</sub>', '4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>3</sup>')}`)}, trên trục gấp đôi và cùng chiều.`,
+    body: `<ul>
+      <li><strong>Hệ gián đoạn:</strong> ${M(`${V('E')} = ${OP('&Sigma;','i')} ${F('1','4&pi;&epsilon;<sub>0</sub>&epsilon;')}${F('q<sub>i</sub>','r<sub>i</sub><sup>2</sup>')}${F(V('r')+'<sub>i</sub>','r<sub>i</sub>')}`)}. &nbsp; <strong>Hệ liên tục:</strong> Chia thành các phần tử dq &rArr; ${M(`${V('E')} = ${OP('&int;')} d${V('E')} = ${OP('&int;')} ${F('1','4&pi;&epsilon;<sub>0</sub>&epsilon;')}${F('dq','r<sup>2</sup>')}${F(V('r'),'r')}`)}.</li>
+      <li><strong>Lưỡng cực điện (r &Gt; l):</strong> Trung trực: ${M(`E<sub>M</sub> = 2E<sub>+</sub>cos&alpha; = ${F('ql', '4&pi;&epsilon;<sub>0</sub>&epsilon;(r<sup>2</sup>+'+F('l<sup>2</sup>','4')+')<sup>3/2</sup>')} &approx; ${F('p<sub>e</sub>', '4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>3</sup>')}`)} (ngược chiều ${M(V('p')+'<sub>e</sub>')}). Trên trục: ${M(`E = ${F('2p<sub>e</sub>', '4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>3</sup>')}`)} (cùng chiều ${M(V('p')+'<sub>e</sub>')}).</li>
+      <li><strong>Dây dài vô hạn:</strong> ${M(`E = ${F('&lambda;','2&pi;&epsilon;<sub>0</sub>&epsilon;r')}`)} | <strong>Vành tròn:</strong> ${M(`E = ${F('qh','4&pi;&epsilon;<sub>0</sub>&epsilon;(R<sup>2</sup>+h<sup>2</sup>)<sup>3/2</sup>')}`)} | <strong>Đĩa tròn:</strong> ${M(`E = ${F('&sigma;','2&epsilon;<sub>0</sub>&epsilon;')}(1 &minus; ${F('h',SQ('R<sup>2</sup>+h<sup>2</sup>'))})`)}.</li>
+    </ul>`
+  },
+  {
+    id: 3, part: 'dien', hot: true, tag: 'Đề 2 - 20251',
+    q: 'Câu 3: Định nghĩa đường sức, thông lượng cảm ứng điện (điện thông). Phát biểu & chứng minh Định lý Ostrogradski–Gauss (O-G). Áp dụng: mặt cầu, mặt phẳng vô hạn, 2 mặt phẳng trái dấu, mặt trụ dài.',
+    key10s: `Đường sức: tiếp tuyến &equiv; ${M(V('E'))}, từ + sang &minus;. Điện thông ${M(`&Phi;<sub>e</sub> = ${OP('&int;','S')} ${V('D')}&middot;d${V('S')}`)}. Dùng góc khối ${M(`d&Omega; = ${F('dS&thinsp;cos&alpha;','r<sup>2</sup>')}`)}: q trong mặt kín &rArr; ${M(`&Phi;<sub>e</sub> = q`)}; q ngoài &rArr; ${M(`&Phi;<sub>e</sub> = 0`)}.`,
+    body: `<ul>
+      <li><strong>Định lý O-G:</strong> Điện thông qua mặt kín (S) bằng tổng đại số điện tích bên trong mặt kín đó: ${M(`&Phi;<sub>e</sub> = ${OP('&oint;','(S)')} ${V('D')}&middot;d${V('S')} = ${OP('&Sigma;','i')} q<sub>i</sub>`)}.</li>
+      <li><strong>Chứng minh:</strong> Với điện tích điểm q, ${M(`d&Phi;<sub>e</sub> = D&thinsp;dS&thinsp;cos&alpha; = ${F('q','4&pi;')}${F('dS&thinsp;cos&alpha;','r<sup>2</sup>')} = ${F('q','4&pi;')}d&Omega;`)}.
+        <br>&bull; <em>q nằm trong (S):</em> ${M(`&Phi;<sub>e</sub> = ${F('q','4&pi;')}${OP('&oint;','(S)')} d&Omega; = ${F('q','4&pi;')}&middot;4&pi; = q`)}. (Riêng mặt cầu tâm q: ${M(`&Phi;<sub>e</sub> = ${F('q','4&pi;r<sup>2</sup>')}&middot;4&pi;r<sup>2</sup> = q`)}).
+        <br>&bull; <em>q nằm ngoài (S):</em> Dựng mặt nón tiếp xúc chia (S) thành S<sub>1</sub> (+&Delta;&Omega;) và S<sub>2</sub> (&minus;&Delta;&Omega;) &rArr; ${M(`&Phi;<sub>e</sub> = ${F('q','4&pi;')}(&Delta;&Omega; &minus; &Delta;&Omega;) = 0`)}.</li>
+      <li><strong>Ứng dụng:</strong> Mặt cầu ${M(`D&middot;4&pi;r<sup>2</sup> = Q`)} | Mặt phẳng ${M(`2D&Delta;S = &sigma;&Delta;S &rArr; E = ${F('&sigma;','2&epsilon;<sub>0</sub>&epsilon;')}`)} | 2 mặt trái dấu: giữa ${M(`E = ${F('&sigma;','&epsilon;<sub>0</sub>&epsilon;')}`)}, ngoài E = 0 | Mặt trụ: ${M(`D&middot;2&pi;rl = &lambda;l &rArr; E = ${F('&lambda;','2&pi;&epsilon;<sub>0</sub>&epsilon;r')}`)}.</li>
+    </ul>`
+  },
+  {
+    id: 4, part: 'dien', hot: true, tag: 'Kinh điển',
+    q: 'Câu 4: Tính công của lực tĩnh điện. Từ đó chứng tỏ trường tĩnh điện là một trường thế.',
+    key10s: `Chiếu ${M(`dl&thinsp;cos&alpha; = dr`)} &rArr; ${M(`A<sub>MN</sub> = ${F('qq<sub>0</sub>','4&pi;&epsilon;<sub>0</sub>&epsilon;')}(${F('1','r<sub>M</sub>')} &minus; ${F('1','r<sub>N</sub>')})`)} không phụ thuộc đường đi &rArr; ${M(`${OP('&oint;','(C)')} ${V('E')}&middot;d${V('l')} = 0`)} (trường thế).`,
+    body: `<ul>
+      <li>Xét q<sub>0</sub> dịch chuyển trong điện trường của q: ${M(`dA = q<sub>0</sub>${V('E')}&middot;d${V('l')} = ${F('qq<sub>0</sub>','4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>2</sup>')}dl&thinsp;cos&alpha; = ${F('qq<sub>0</sub>','4&pi;&epsilon;<sub>0</sub>&epsilon;')}${F('dr','r<sup>2</sup>')}`)}.</li>
+      <li>Tích phân từ M &rarr; N: ${M(`A<sub>MN</sub> = ${OP('&int;','r<sub>M</sub>','r<sub>N</sub>')} ${F('qq<sub>0</sub>','4&pi;&epsilon;<sub>0</sub>&epsilon;')}${F('dr','r<sup>2</sup>')} = ${F('qq<sub>0</sub>','4&pi;&epsilon;<sub>0</sub>&epsilon;')}(${F('1','r<sub>M</sub>')} &minus; ${F('1','r<sub>N</sub>')})`)}.</li>
+      <li>Theo nguyên lý chồng chất, với điện trường bất kỳ, A<sub>MN</sub> chỉ phụ thuộc điểm đầu M và điểm cuối N, không phụ thuộc hình dạng đường đi &rArr; công theo đường cong kín bằng 0: ${M(`${OP('&oint;','(C)')} ${V('E')}&middot;d${V('l')} = 0`)} &rArr; <strong>Trường tĩnh điện là trường thế</strong>.</li>
+    </ul>`
+  },
+  {
+    id: 5, part: 'dien', hot: true,
+    q: 'Câu 5: Dẫn ra công thức tính thế năng của điện tích. Nêu định nghĩa, ý nghĩa của điện thế, hiệu điện thế và định nghĩa, tính chất của mặt đẳng thế.',
+    key10s: `${M(`A<sub>MN</sub> = W<sub>M</sub> &minus; W<sub>N</sub> &rArr; W = ${F('qq<sub>0</sub>','4&pi;&epsilon;<sub>0</sub>&epsilon;r')} + C`)}. Điện thế ${M(`V = ${F('W','q<sub>0</sub>')}`)} đặc trưng về dự trữ năng lượng. Mặt đẳng thế: không cắt nhau, A = 0, ${M(V('E'))} &perp; mặt đẳng thế.`,
+    body: `<ul>
+      <li><strong>Thế năng:</strong> Vì ${M(`dA = &minus;dW &rArr; A<sub>MN</sub> = W<sub>M</sub> &minus; W<sub>N</sub> = ${F('qq<sub>0</sub>','4&pi;&epsilon;<sub>0</sub>&epsilon;r<sub>M</sub>')} &minus; ${F('qq<sub>0</sub>','4&pi;&epsilon;<sub>0</sub>&epsilon;r<sub>N</sub>')}`)}, suy ra ${M(`W = ${F('qq<sub>0</sub>','4&pi;&epsilon;<sub>0</sub>&epsilon;r')} + C`)} (chọn W(&infin;) = 0 thì C = 0).</li>
+      <li><strong>Điện thế &amp; Ý nghĩa:</strong> ${M(`V<sub>M</sub> = ${F('W<sub>M</sub>','q<sub>0</sub>')} = ${OP('&int;','M','&infin;')} ${V('E')}&middot;d${V('l')}`)} — đặc trưng cho điện trường về phương diện <em>dự trữ năng lượng</em>, có giá trị bằng công dịch chuyển 1 đơn vị điện tích dương từ M ra &infin;. Hiệu điện thế ${M(`U<sub>MN</sub> = V<sub>M</sub> &minus; V<sub>N</sub> = ${F('A<sub>MN</sub>','q<sub>0</sub>')}`)}.</li>
+      <li><strong>Mặt đẳng thế:</strong> Quỹ tích các điểm cùng điện thế (V = const). <em>3 tính chất:</em> (1) Không cắt nhau; (2) Công dịch chuyển điện tích trên mặt đẳng thế bằng 0; (3) ${M(V('E'))} luôn vuông góc với mặt đẳng thế và hướng theo chiều điện thế giảm.</li>
+    </ul>`
+  },
+  {
+    id: 6, part: 'dien', hot: false,
+    q: 'Câu 6: Trình bày mối liên hệ giữa cường độ điện trường và điện thế. Áp dụng cho 2 mặt phẳng song song trái dấu, mặt cầu, mặt trụ thẳng dài vô hạn.',
+    key10s: `${M(`dA = q<sub>0</sub>${V('E')}&middot;d${V('l')} = &minus;q<sub>0</sub>dV &rArr; E<sub>l</sub> = &minus;${F('dV','dl')}`)} hay ${M(`${V('E')} = &minus;${V('grad')}&thinsp;V`)}. Dấu trừ chứng tỏ ${M(V('E'))} hướng theo chiều V giảm.`,
+    body: `<ul>
+      <li><strong>Thiết lập:</strong> Xét q<sub>0</sub> đi đoạn ${M(`d${V('l')}`)} từ mặt đẳng thế V sang V + dV: ${M(`q<sub>0</sub>${V('E')}&middot;d${V('l')} = &minus;q<sub>0</sub>dV &rArr; E&thinsp;dl&thinsp;cos&phi; = &minus;dV`)}. Suy ra ${M(`E<sub>l</sub> = &minus;${F('dV','dl')}`)} và trong Oxyz: ${M(`${V('E')} = &minus;${V('grad')}&thinsp;V = &minus;(${F('&part;V','&part;x')}${V('i')} + ${F('&part;V','&part;y')}${V('j')} + ${F('&part;V','&part;z')}${V('k')})`)}.</li>
+      <li><strong>Áp dụng:</strong>
+        <br>&bull; <em>2 mặt phẳng song song:</em> ${M(`V<sub>1</sub> &minus; V<sub>2</sub> = ${OP('&int;','0','d')} E&thinsp;dr = Ed`)}.
+        <br>&bull; <em>Mặt cầu mang điện đều:</em> ${M(`V(r&gt;R) = ${F('q','4&pi;&epsilon;<sub>0</sub>&epsilon;r')} &rArr; E = &minus;${F('dV','dr')} = ${F('q','4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>2</sup>')}`)}; ${M(`V(r&lt;R) = const &rArr; E = 0`)}.
+        <br>&bull; <em>Mặt trụ dài vô hạn:</em> ${M(`V<sub>A</sub> &minus; V<sub>B</sub> = ${OP('&int;','r<sub>A</sub>','r<sub>B</sub>')} ${F('&lambda;','2&pi;&epsilon;<sub>0</sub>&epsilon;r')}dr = ${F('&lambda;','2&pi;&epsilon;<sub>0</sub>&epsilon;')}ln${F('r<sub>B</sub>','r<sub>A</sub>')}`)}.</li>
+    </ul>`
+  },
+  {
+    id: 7, part: 'dien', hot: true, tag: 'Hay ra',
+    q: 'Câu 7: Nêu điều kiện cân bằng tĩnh điện và tính chất của vật dẫn tích điện (kể cả vật dẫn có lỗ rỗng). Định nghĩa & công thức điện dung vật dẫn cô lập.',
+    key10s: `Điều kiện: ${M(`${V('E')}<sub>trong</sub> = ${V('0')}`)} và ${M(`${V('E')}<sub>mặt</sub> &perp;`)} bề mặt. Tính chất: Khối đẳng thế, điện tích chỉ ở mặt ngoài, trong hốc rỗng ${M(`E = 0`)} (màn chắn tĩnh điện). ${M(`C = ${F('q','V')}`)}.`,
+    body: `<ul>
+      <li><strong>Điều kiện cân bằng tĩnh điện:</strong> (1) ${M(`${V('E')}<sub>trong</sub> = ${V('0')}`)}; (2) Trên bề mặt: ${M(`${V('E')}<sub>t</sub> = ${V('0')}`)} hay ${M(`${V('E')} = ${V('E')}<sub>n</sub> &perp;`)} bề mặt.</li>
+      <li><strong>Tính chất:</strong> (1) Vật dẫn cân bằng là <em>khối đẳng thế</em> (${M(`V<sub>M</sub> &minus; V<sub>N</sub> = ${OP('&int;','M','N')} ${V('E')}&middot;d${V('l')} = 0`)}); (2) Điện tích chỉ phân bố trên <em>bề mặt ngoài</em> (dùng O-G bên trong vật dẫn ${M(`&oint;${V('D')}&middot;d${V('S')} = 0`)}); (3) Nếu có lỗ rỗng không chứa điện tích bên trong thì điện trường và điện tích trong lỗ rỗng đều bằng 0 (màn chắn tĩnh điện); (4) Tập trung mạnh ở mũi nhọn.</li>
+      <li><strong>Điện dung vật dẫn cô lập:</strong> Tỉ số không đổi giữa điện tích và điện thế của vật dẫn cô lập: ${M(`C = ${F('q','V')}`)} (Đơn vị: Fara - F).</li>
+    </ul>`
+  },
+  {
+    id: 8, part: 'dien', hot: true, tag: 'Hay ra',
+    q: 'Câu 8: Định nghĩa hiện tượng điện hưởng (1 phần vs toàn phần). Định nghĩa tụ điện. Thiết lập công thức điện dung tụ phẳng, tụ trụ, tụ cầu.',
+    key10s: `3 bước vàng thiết lập mọi tụ: (1) Dùng O-G tìm E theo Q &rarr; (2) Tích phân ${M(`U = ${OP('&int;')} E&thinsp;dr`)} &rarr; (3) Lấy ${M(`C = ${F('Q','U')}`)}.`,
+    body: `<ul>
+      <li><strong>Điện hưởng:</strong> Hiện tượng xuất hiện điện tích cảm ứng trên vật dẫn (ban đầu trung hòa) đặt trong điện trường ngoài. <em>Một phần:</em> chỉ một phần đường sức từ A kết thúc trên B (${M(`|q&prime;| &lt; |q|`)}). <em>Toàn phần:</em> B bao bọc hoàn toàn A, mọi đường sức từ A kết thúc trên B (${M(`|q&prime;| = |q|`)}).</li>
+      <li><strong>Tụ điện:</strong> Hệ 2 vật dẫn ở trạng thái điện hưởng toàn phần. Điện dung ${M(`C = ${F('Q','U')}`)}.</li>
+      <li><strong>Tụ phẳng:</strong> ${M(`E = ${F('Q','&epsilon;<sub>0</sub>&epsilon;S')} &rArr; U = Ed &rArr; C = ${F('&epsilon;<sub>0</sub>&epsilon;S','d')}`)}.</li>
+      <li><strong>Tụ trụ:</strong> ${M(`E = ${F('Q','2&pi;&epsilon;<sub>0</sub>&epsilon;lr')} &rArr; U = ${F('Q','2&pi;&epsilon;<sub>0</sub>&epsilon;l')}ln${F('R<sub>2</sub>','R<sub>1</sub>')} &rArr; C = ${F('2&pi;&epsilon;<sub>0</sub>&epsilon;l', 'ln('+F('R<sub>2</sub>','R<sub>1</sub>')+')')}`)}.</li>
+      <li><strong>Tụ cầu:</strong> ${M(`E = ${F('Q','4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>2</sup>')} &rArr; U = ${F('Q(R<sub>2</sub>&minus;R<sub>1</sub>)','4&pi;&epsilon;<sub>0</sub>&epsilon;R<sub>1</sub>R<sub>2</sub>')} &rArr; C = ${F('4&pi;&epsilon;<sub>0</sub>&epsilon;R<sub>1</sub>R<sub>2</sub>', 'R<sub>2</sub> &minus; R<sub>1</sub>')}`)}.</li>
+    </ul>`
+  },
+  {
+    id: 9, part: 'dien', hot: false,
+    q: 'Câu 9: Chứng minh công thức năng lượng tương tác của hệ điện tích điểm, vật dẫn cô lập, tụ điện phẳng và mật độ năng lượng điện trường.',
+    key10s: `Hệ điểm: ${M(`W = ${F('1','2')}${OP('&Sigma;')} q<sub>i</sub>V<sub>i</sub>`)}. Vật dẫn (V = const): ${M(`W = ${F('1','2')}QV`)}. Tụ phẳng: thay ${M(`C = ${F('&epsilon;<sub>0</sub>&epsilon;S','d')}`)}, ${M(`U = Ed`)} &rArr; ${M(`w<sub>e</sub> = ${F('1','2')}&epsilon;<sub>0</sub>&epsilon;E<sup>2</sup>`)}.`,
+    body: `<ul>
+      <li><strong>Hệ điện tích điểm:</strong> 2 điện tích: ${M(`W = ${F('q<sub>1</sub>q<sub>2</sub>','4&pi;&epsilon;<sub>0</sub>&epsilon;r')} = ${F('1','2')}(q<sub>1</sub>V<sub>1</sub> + q<sub>2</sub>V<sub>2</sub>)`)}. Tổng quát n điện tích: ${M(`W = ${F('1','2')}${OP('&Sigma;','i=1','n')} q<sub>i</sub>V<sub>i</sub>`)}.</li>
+      <li><strong>Vật dẫn cô lập:</strong> Chia vật dẫn thành dq (có cùng điện thế V): ${M(`W = ${F('1','2')}${OP('&Sigma;')} V&thinsp;dq = ${F('1','2')}VQ = ${F('1','2')}CV<sup>2</sup> = ${F('Q<sup>2</sup>','2C')}`)}.</li>
+      <li><strong>Tụ điện:</strong> 2 bản +Q (V<sub>1</sub>) và &minus;Q (V<sub>2</sub>): ${M(`W = ${F('1','2')}QV<sub>1</sub> + ${F('1','2')}(&minus;Q)V<sub>2</sub> = ${F('1','2')}QU = ${F('1','2')}CU<sup>2</sup>`)}.</li>
+      <li><strong>Mật độ năng lượng điện trường:</strong> Với tụ phẳng: ${M(`W = ${F('1','2')}${F('&epsilon;<sub>0</sub>&epsilon;S','d')}(Ed)<sup>2</sup> = (${F('1','2')}&epsilon;<sub>0</sub>&epsilon;E<sup>2</sup>)(Sd) &rArr; w<sub>e</sub> = ${F('W','&Delta;V')} = ${F('1','2')}&epsilon;<sub>0</sub>&epsilon;E<sup>2</sup> = ${F('1','2')}ED`)}.</li>
+    </ul>`
+  },
+  {
+    id: 10, part: 'dien', hot: true, tag: 'Đề 1 - 20251',
+    q: 'Câu 10: Sự phân cực điện môi là gì? Giải thích (phân tử phân cực & không phân cực — lưỡng cực đàn hồi). Vectơ phân cực P<sub>e</sub>, liên hệ với mật độ điện mặt liên kết &sigma;&prime;, công thức E và D trong điện môi.',
+    key10s: `Không cực &rarr; <strong>lưỡng cực đàn hồi</strong> (tắt E mất p<sub>e</sub>). Có cực &rarr; xoay định hướng. ${M(`${V('P')}<sub>e</sub> = &chi;<sub>e</sub>&epsilon;<sub>0</sub>${V('E')}`)}, ${M(`&sigma;&prime; = P<sub>e</sub>cos&alpha; = P<sub>en</sub>`)}, ${M(`${V('D')} = &epsilon;<sub>0</sub>${V('E')} + ${V('P')}<sub>e</sub> = &epsilon;<sub>0</sub>&epsilon;${V('E')}`)}.`,
+    body: `<ul>
+      <li><strong>Sự phân cực điện môi:</strong> Hiện tượng xuất hiện các điện tích trái dấu (điện tích liên kết) trên các mặt giới hạn của khối điện môi đặt trong điện trường ngoài.</li>
+      <li><strong>Giải thích:</strong>
+        <br>&bull; <em>Phân tử không phân cực:</em> Khi E = 0 tâm điện dương trùng tâm điện âm (p<sub>e</sub> = 0); khi đặt vào ${M(V('E'))}, 2 tâm lệch nhau tạo lưỡng cực cảm ứng ${M(`${V('p')}<sub>e</sub> = &epsilon;<sub>0</sub>&alpha;${V('E')}`)} (gọi là <strong>lưỡng cực đàn hồi</strong> vì lực hút nội tại chống lại sự kéo lệch và khi tắt ${M(V('E'))} hai tâm trở về trùng nhau, p<sub>e</sub> biến mất hoàn toàn).
+        <br>&bull; <em>Phân tử có cực:</em> Vốn là lưỡng cực cứng, trong ${M(V('E'))} chịu ngẫu lực xoay định hướng theo ${M(V('E'))}.</li>
+      <li><strong>Vectơ phân cực &amp; liên hệ &sigma;&prime;:</strong> ${M(`${V('P')}<sub>e</sub> = ${F(OP('&Sigma;')+V('p')+'<sub>ei</sub>','&Delta;V')} = &chi;<sub>e</sub>&epsilon;<sub>0</sub>${V('E')}`)}. Xét hình trụ xiên đáy &Delta;S, dài L, góc pháp tuyến &alpha;: ${M(`|${OP('&Sigma;')}${V('p')}<sub>ei</sub>| = &sigma;&prime;&Delta;S&middot;L`)}, ${M(`&Delta;V = &Delta;S&middot;L&thinsp;cos&alpha;`)} &rArr; ${M(`P<sub>e</sub> = ${F('&sigma;&prime;','cos&alpha;')} &rArr; &sigma;&prime; = P<sub>e</sub>cos&alpha; = P<sub>en</sub>`)}.</li>
+      <li><strong>Trường trong điện môi:</strong> ${M(`${V('E')} = ${V('E')}<sub>0</sub> + ${V('E')}&prime;`)} (${M(`E = ${F('E<sub>0</sub>','&epsilon;')}`)}); Điện cảm ${M(`${V('D')} = &epsilon;<sub>0</sub>${V('E')} + ${V('P')}<sub>e</sub> = &epsilon;<sub>0</sub>(1+&chi;<sub>e</sub>)${V('E')} = &epsilon;<sub>0</sub>&epsilon;${V('E')}`)}.</li>
+    </ul>`
+  },
+  {
+    id: 11, part: 'tu', hot: false,
+    q: 'Câu 11: Định nghĩa, đặc điểm, ý nghĩa vectơ mật độ dòng điện j. Chứng minh định luật Ohm dạng vi phân. Biểu thức suất điện động của nguồn điện tổng quát.',
+    key10s: `${M(`j = ${F('dI','dS<sub>n</sub>')} = n<sub>0</sub>q<sub>0</sub>v`)}. Chia dây thành đoạn dl, tiết diện dS: ${M(`dI = ${F('&minus;dV', '&rho;'+F('dl','dS'))} &rArr; j = ${F('1','&rho;')}(&minus;${F('dV','dl')}) = &lambda;E`)}. Nguồn: ${M(`&xi; = ${F('A<sub>lạ</sub>','q')}`)}.`,
+    body: `<ul>
+      <li><strong>Vectơ mật độ dòng điện ${M(V('j'))}:</strong> Biểu thị cường độ dòng điện qua 1 đơn vị diện tích tiết diện vuông góc dòng điện: phương chiều trùng chiều chuyển động hạt dương, độ lớn ${M(`j = ${F('dI','dS<sub>n</sub>')}`)} (A/m<sup>2</sup>).</li>
+      <li><strong>Chứng minh định luật Ohm vi phân:</strong> Xét ống dòng vi phân dài dl, tiết diện dS, hiệu điện thế &minus;dV, điện trở ${M(`dR = &rho;${F('dl','dS')}`)}. Theo định luật Ohm: ${M(`dI = ${F('&minus;dV','dR')} = ${F('1','&rho;')}(&minus;${F('dV','dl')})dS`)}. Vì ${M(`E = &minus;${F('dV','dl')}`)} và ${M(`&lambda; = ${F('1','&rho;')}`)} (điện dẫn suất) &rArr; ${M(`j = &lambda;E`)} hay ${M(`${V('j')} = &lambda;${V('E')}`)}.</li>
+      <li><strong>Suất điện động nguồn tổng quát:</strong> ${M(`&xi; = ${F('A<sub>lạ</sub>','q')} = ${OP('&oint;')} ${V('E')}<sup>*</sup>&middot;d${V('l')}`)} (bằng công của lực lạ dịch chuyển 1 đơn vị điện tích dương đi 1 vòng mạch kín).</li>
+    </ul>`
+  },
+  {
+    id: 12, part: 'tu', hot: false,
+    q: 'Câu 12: Tương tác từ là gì? Nội dung định luật Ampere giữa 2 phần tử dòng điện. Định nghĩa từ trường và đặc điểm vectơ cảm ứng từ dB (Biot–Savart–Laplace).',
+    key10s: `Lực tương tác giữa các dòng điện / nam châm. ${M(`d${V('B')} = ${F('&mu;<sub>0</sub>&mu;','4&pi;')}${F('I(d'+V('l')+' &times; '+V('r')+')','r<sup>3</sup>')}`)}: phương &perp; mp(dl, r), chiều tam diện thuận (dl, r, dB).`,
+    body: `<ul>
+      <li><strong>Tương tác từ:</strong> Lực tương tác hút hoặc đẩy giữa các dòng điện, giữa các nam châm hoặc giữa dòng điện với nam châm.</li>
+      <li><strong>Định luật Ampere:</strong> Lực từ do phần tử ${M(`I&thinsp;d${V('l')}`)} tác dụng lên ${M(`I<sub>0</sub>&thinsp;d${V('l')}<sub>0</sub>`)}: ${M(`d${V('F')} = ${F('&mu;<sub>0</sub>&mu;','4&pi;')}${F('I<sub>0</sub>d'+V('l')+'<sub>0</sub> &times; [I&thinsp;d'+V('l')+' &times; '+V('r')+']', 'r<sup>3</sup>')}`)}.</li>
+      <li><strong>Từ trường:</strong> Dạng vật chất tồn tại quanh dòng điện/nam châm, tác dụng lực từ lên dòng điện/hạt mang điện chuyển động khác đặt trong nó.</li>
+      <li><strong>Đặc điểm ${M(`d${V('B')}`)}:</strong> Gốc tại M; phương &perp; mặt phẳng chứa ${M(`I&thinsp;d${V('l')}`)} và M; chiều sao cho (${M(`d${V('l')}, ${V('r')}, d${V('B')}`)}) lập thành tam diện thuận; độ lớn ${M(`dB = ${F('&mu;<sub>0</sub>&mu;','4&pi;')}${F('I&thinsp;dl&thinsp;sin&theta;','r<sup>2</sup>')}`)} (Tesla).</li>
+    </ul>`
+  },
+  {
+    id: 13, part: 'tu', hot: true,
+    q: 'Câu 13: Phát biểu nguyên lý chồng chất từ trường. Áp dụng tính cảm ứng từ của dòng điện thẳng và dòng điện tròn (trên trục & tại tâm).',
+    key10s: `${M(`${V('B')} = ${OP('&int;')} d${V('B')}`)}. Dây thẳng: đặt ${M(`x = r<sub>0</sub>tan&alpha;`)} &rArr; ${M(`B = ${F('&mu;<sub>0</sub>&mu;I','4&pi;r<sub>0</sub>')}(sin&alpha;<sub>2</sub> &minus; sin&alpha;<sub>1</sub>)`)}. Vòng tròn: chiếu lên trục nhân ${M(`R/r`)} &rArr; ${M(`B = ${F('&mu;<sub>0</sub>&mu;IR<sup>2</sup>','2(R<sup>2</sup>+x<sup>2</sup>)<sup>3/2</sup>')}`)}.`,
+    body: `<ul>
+      <li><strong>Nguyên lý chồng chất:</strong> ${M(`${V('B')} = ${OP('&Sigma;')} ${V('B')}<sub>i</sub>`)} hoặc ${M(`${V('B')} = ${OP('&int;')} d${V('B')}`)}.</li>
+      <li><strong>Dòng điện thẳng PQ (cách M đoạn r<sub>0</sub>):</strong> Đặt ${M(`x = r<sub>0</sub>tan&alpha; &rArr; dx = ${F('r<sub>0</sub>d&alpha;','cos<sup>2</sup>&alpha;')}`)}, ${M(`r = ${F('r<sub>0</sub>','cos&alpha;')}`)}, ${M(`sin&theta; = cos&alpha;`)} &rArr; ${M(`B = ${F('&mu;<sub>0</sub>&mu;I','4&pi;r<sub>0</sub>')}${OP('&int;','&alpha;<sub>1</sub>','&alpha;<sub>2</sub>')} cos&alpha;&thinsp;d&alpha; = ${F('&mu;<sub>0</sub>&mu;I','4&pi;r<sub>0</sub>')}(sin&alpha;<sub>2</sub> &minus; sin&alpha;<sub>1</sub>)`)}. Dây dài vô hạn (${M(`&minus;&pi;/2 &rarr; +&pi;/2`)}): ${M(`B = ${F('&mu;<sub>0</sub>&mu;I','2&pi;r<sub>0</sub>')}`)}.</li>
+      <li><strong>Dòng điện tròn (bán kính R, trên trục cách tâm x):</strong> ${M(`d${V('l')} &perp; ${V('r')}`)}, các thành phần &perp; trục triệt tiêu, còn thành phần dọc trục nhân ${M(`sin&alpha; = ${F('R','r')}`)}: ${M(`B = ${OP('&int;','0','2&pi;R')} ${F('&mu;<sub>0</sub>&mu;','4&pi;')}${F('I&thinsp;dl','r<sup>2</sup>')}${F('R','r')} = ${F('&mu;<sub>0</sub>&mu;IR<sup>2</sup>', '2(R<sup>2</sup>+x<sup>2</sup>)<sup>3/2</sup>')}`)}. Tại tâm (x=0): ${M(`B<sub>O</sub> = ${F('&mu;<sub>0</sub>&mu;I','2R')}`)}.</li>
+    </ul>`
+  },
+  {
+    id: 14, part: 'tu', hot: false,
+    q: 'Câu 14: Định nghĩa từ thông. Nêu nội dung và ý nghĩa định lý Ostrogradski–Gauss đối với từ trường.',
+    key10s: `Từ thông ${M(`&Phi;<sub>m</sub> = ${OP('&int;','S')} ${V('B')}&middot;d${V('S')}`)} (Wb). Định lý O-G từ trường: ${M(`${OP('&oint;','(S)')} ${V('B')}&middot;d${V('S')} = 0`)} &rArr; đường sức từ luôn khép kín, không có từ tích.`,
+    body: `<ul>
+      <li><strong>Từ thông:</strong> Thông lượng của vectơ cảm ứng từ ${M(V('B'))} gửi qua diện tích S: ${M(`&Phi;<sub>m</sub> = ${OP('&int;','S')} ${V('B')}&middot;d${V('S')} = ${OP('&int;','S')} B&thinsp;dS&thinsp;cos&alpha;`)} (Đơn vị SI: Weber - Wb).</li>
+      <li><strong>Định lý O-G đối với từ trường:</strong> Từ thông toàn phần gửi qua một mặt kín (S) bất kỳ luôn bằng 0: ${M(`${OP('&oint;','(S)')} ${V('B')}&middot;d${V('S')} = 0`)}.</li>
+      <li><strong>Ý nghĩa vật lý:</strong> Trong tự nhiên không tồn tại từ tích cô lập (điện tích từ); các đường sức từ là những <strong>đường cong khép kín</strong> (từ trường là trường xoáy, không có nguồn).</li>
+    </ul>`
+  },
+  {
+    id: 15, part: 'tu', hot: true, tag: 'Hay ra',
+    q: 'Câu 15: Chứng minh định lý Ampere về dòng điện toàn phần. Áp dụng cho cuộn dây hình xuyến và ống dây điện thẳng dài vô hạn.',
+    key10s: `Với dây thẳng: ${M(`dl&thinsp;cos&alpha; = r&thinsp;d&phi;`)} và ${M(`H = ${F('I','2&pi;r')}`)} &rArr; ${M(`${OP('&oint;','(C)')} ${V('H')}&middot;d${V('l')} = ${F('I','2&pi;')}${OP('&int;','0','2&pi;')} d&phi; = I`)}. Hình xuyến: ${M(`H = ${F('NI','2&pi;R')}`)}. Ống dài: ${M(`H = n<sub>0</sub>I`)}.`,
+    body: `<ul>
+      <li><strong>Chứng minh:</strong> Xét đường cong kín (C) bao quanh dây dẫn thẳng dài có dòng I. Tại mỗi điểm, ${M(`H = ${F('I','2&pi;r')}`)} và ${M(`dl&thinsp;cos&alpha; = r&thinsp;d&phi;`)}: ${M(`${OP('&oint;','(C)')} ${V('H')}&middot;d${V('l')} = ${OP('&oint;','(C)')} ${F('I','2&pi;r')}r&thinsp;d&phi; = ${F('I','2&pi;')}${OP('&int;','0','2&pi;')} d&phi; = I`)} (nếu đi ngược chiều thuận thì bằng &minus;I; nếu I nằm ngoài (C) thì góc quét tổng bằng 0). Tổng quát nhiều dòng: ${M(`${OP('&oint;','(C)')} ${V('H')}&middot;d${V('l')} = ${OP('&Sigma;','k')} I<sub>k</sub>`)}.</li>
+      <li><strong>Cuộn dây hình xuyến (N vòng, bán kính TB R):</strong> Chọn (C) là đường tròn trục hình xuyến: ${M(`H&middot;2&pi;R = NI &rArr; H = ${F('NI','2&pi;R')}`)}, ${M(`B = ${F('&mu;<sub>0</sub>&mu;NI','2&pi;R')}`)}.</li>
+      <li><strong>Ống dây thẳng dài vô hạn (mật độ n<sub>0</sub> = N/l):</strong> Coi như hình xuyến bán kính vô cùng lớn (hoặc chọn khung chữ nhật ABCD): ${M(`H = n<sub>0</sub>I`)} &rArr; ${M(`B = &mu;<sub>0</sub>&mu;n<sub>0</sub>I`)}.</li>
+    </ul>`
+  },
+  {
+    id: 16, part: 'tu', hot: false,
+    q: 'Câu 16: Nêu đặc điểm lực từ (Ampere). Trình bày tác dụng của từ trường đều lên mạch điện kín và chứng minh công của lực từ dA = I d&Phi;<sub>m</sub>.',
+    key10s: `${M(`d${V('F')} = I(d${V('l')} &times; ${V('B')})`)} (bàn tay trái). Khung kín chịu ngẫu lực ${M(`${V('M')} = ${V('p')}<sub>m</sub> &times; ${V('B')}`)} xoay về vị trí bền (${M(`${V('p')}<sub>m</sub> &uarr;&uarr; ${V('B')}`)}). Công: ${M(`dA = I&thinsp;d&Phi;<sub>m</sub>`)}.`,
+    body: `<ul>
+      <li><strong>Đặc điểm lực Ampere:</strong> ${M(`d${V('F')} = I(d${V('l')} &times; ${V('B')})`)}: điểm đặt tại phần tử dòng, phương &perp; mp(${M(`d${V('l')}, ${V('B')}`)}), chiều theo quy tắc bàn tay trái, độ lớn ${M(`dF = I&thinsp;dl&thinsp;B&thinsp;sin&alpha;`)}.</li>
+      <li><strong>Tác dụng lên mạch kín (khung MNPQ):</strong> Tổng lực từ bằng ${M(V('0'))}, nhưng tạo thành ngẫu lực từ ${M(`${V('M')} = ${V('p')}<sub>m</sub> &times; ${V('B')}`)} (với ${M(`${V('p')}<sub>m</sub> = IS${V('n')}`)}), làm khung quay về vị trí cân bằng bền sao cho mặt phẳng khung &perp; ${M(V('B'))} (${M(`${V('n')} &uarr;&uarr; ${V('B')}`)}).</li>
+      <li><strong>Chứng minh công của lực từ:</strong> Khi phần tử ${M(`I&thinsp;d${V('l')}`)} dịch chuyển đoạn ${M(`d${V('x')}`)} (quét diện tích ${M(`d${V('S')} = d${V('x')} &times; d${V('l')}`)}):
+        ${M(`d<sup>2</sup>A = d${V('F')}&middot;d${V('x')} = I(d${V('l')} &times; ${V('B')})&middot;d${V('x')} = I(d${V('x')} &times; d${V('l')})&middot;${V('B')} = I${V('B')}&middot;d${V('S')} = I&thinsp;d&Phi;<sub>m</sub>`)}. Tích phân cả mạch kín: ${M(`dA = I&thinsp;d&Phi;<sub>m</sub>`)}.</li>
+    </ul>`
+  },
+  {
+    id: 17, part: 'tu', hot: true, tag: 'Đề 1 - 20251',
+    q: 'Câu 17: Nêu đặc điểm lực Lorentz. Khảo sát chuyển động của hạt tích điện trong từ trường đều (trường hợp vuông góc và xiên góc &alpha;).',
+    key10s: `${M(`${V('F')}<sub>L</sub> = q(${V('v')} &times; ${V('B')}) &perp; ${V('v')}`)} &rArr; không sinh công, v = const. Bay &perp;: tròn đều ${M(`R = ${F('mv','|q|B')}`)}. Bay xiên góc &alpha;: đường đinh ốc ${M(`R = ${F('mv&thinsp;sin&alpha;','|q|B')}`)}, ${M(`T = ${F('2&pi;m','|q|B')}`)}, ${M(`h = ${F('2&pi;mv&thinsp;cos&alpha;','|q|B')}`)}.`,
+    body: `<ul>
+      <li><strong>Đặc điểm lực Lorentz:</strong> ${M(`${V('F')}<sub>L</sub> = q(${V('v')} &times; ${V('B')})`)}, phương &perp; mp(${M(`${V('v')}, ${V('B')}`)}), chiều theo quy tắc bàn tay trái (chú ý q &lt; 0 đổi chiều 4 ngón!), độ lớn ${M(`F<sub>L</sub> = |q|vB&thinsp;sin&alpha;`)}. Vì ${M(`${V('F')}<sub>L</sub> &perp; ${V('v')}`)} nên lực Lorentz <strong>không sinh công</strong> (v = const).</li>
+      <li><strong>Bay vuông góc (${M(`&alpha; = 90&deg;`)}):</strong> Lực Lorentz đóng vai trò lực hướng tâm &rArr; chuyển động <em>tròn đều</em> bán kính ${M(`R = ${F('mv','|q|B')}`)}, tần số góc ${M(`&omega; = ${F('|q|B','m')}`)}, chu kỳ ${M(`T = ${F('2&pi;m','|q|B')}`)} (không phụ thuộc v).</li>
+      <li><strong>Bay xiên góc &alpha;:</strong> Tách ${M(`v<sub>//</sub> = v&thinsp;cos&alpha;`)} (thẳng đều dọc ${M(V('B'))}) và ${M(`v<sub>&perp;</sub> = v&thinsp;sin&alpha;`)} (tròn đều &perp; ${M(V('B'))}) &rArr; quỹ đạo là <strong>đường đinh ốc</strong> có bán kính ${M(`R = ${F('mv&thinsp;sin&alpha;','|q|B')}`)}, chu kỳ ${M(`T = ${F('2&pi;m','|q|B')}`)}, bước xoắn ${M(`h = v<sub>//</sub>T = ${F('2&pi;mv&thinsp;cos&alpha;','|q|B')}`)}.</li>
+    </ul>`
+  },
+  {
+    id: 18, part: 'tu', hot: true,
+    q: 'Câu 18: Hiện tượng cảm ứng điện từ & các định luật (Lenz, Faraday). Hiện tượng tự cảm, độ tự cảm, suất điện động tự cảm. Giải thích định tính hiệu ứng bề mặt (Skin effect).',
+    key10s: `Lenz: chống lại nguyên nhân sinh ra nó. Faraday: ${M(`&xi;<sub>c</sub> = &minus;${F('d&Phi;<sub>m</sub>','dt')}`)}. Tự cảm: ${M(`L = ${F('&Phi;','i')}`)}, ${M(`&xi;<sub>tc</sub> = &minus;L${F('di','dt')}`)}. Hiệu ứng bề mặt: dòng xoay chiều cao tần tập trung sát mặt ngoài dây do dòng Foucault/tự cảm bên trong lớn hơn &rArr; tăng R.`,
+    body: `<ul>
+      <li><strong>Cảm ứng điện từ &amp; Định luật:</strong> Từ thông qua mạch kín biến thiên sinh ra dòng cảm ứng. <em>Lenz:</em> chiều dòng cảm ứng sao cho từ trường nó sinh ra chống lại nguyên nhân sinh ra nó. <em>Faraday–Lenz:</em> ${M(`&xi;<sub>c</sub> = &minus;${F('d&Phi;<sub>m</sub>','dt')}`)}.</li>
+      <li><strong>Tự cảm:</strong> Cảm ứng điện từ sinh ra do chính dòng điện trong mạch biến thiên. Độ tự cảm ${M(`L = ${F('&Phi;<sub>tc</sub>','i')}`)} (Henry - H, chỉ phụ thuộc hình học &amp; &mu;); suất điện động tự cảm ${M(`&xi;<sub>tc</sub> = &minus;L${F('di','dt')}`)}.</li>
+      <li><strong>Giải thích định tính hiệu ứng bề mặt:</strong> Khi dòng xoay chiều tần số cao chạy trong dây dẫn trụ đặc, từ trường biến thiên bên trong lõi dây mạnh hơn phía ngoài, sinh ra dòng điện xoáy (tự cảm) ngược chiều dòng chính ở phần lõi và cùng chiều ở lớp vỏ. Kết quả dòng điện bị đẩy dồn ra gần bề mặt ngoài dây &rArr; tiết diện hữu hiệu giảm &rArr; điện trở hiệu dụng tăng và tăng hao phí tỏa nhiệt.</li>
+    </ul>`
+  },
+  {
+    id: 19, part: 'tu', hot: false,
+    q: 'Câu 19: Dẫn ra công thức tính năng lượng từ trường của mạch có độ tự cảm L và mật độ năng lượng của từ trường bất kỳ.',
+    key10s: `Kirchhoff II: ${M(`&xi;<sub>0</sub> = ri + L${F('di','dt')}`)} &rarr; nhân i&thinsp;dt &rArr; ${M(`dW<sub>m</sub> = Li&thinsp;di &rArr; W<sub>m</sub> = ${F('1','2')}LI<sup>2</sup>`)}. Thay ${M(`L = ${F('&mu;<sub>0</sub>&mu;N<sup>2</sup>S','l')}`)} &rArr; ${M(`w<sub>m</sub> = ${F('B<sup>2</sup>','2&mu;<sub>0</sub>&mu;')} = ${F('1','2')}BH`)}.`,
+    body: `<ul>
+      <li><strong>Năng lượng mạch có độ tự cảm L:</strong> Theo Kirchhoff II khi đóng mạch nguồn ${M(`&xi;<sub>0</sub>`)}: ${M(`&xi;<sub>0</sub> &minus; L${F('di','dt')} = ri &hArr; &xi;<sub>0</sub> = ri + L${F('di','dt')}`)}. Nhân 2 vế với ${M(`i&thinsp;dt`)}: ${M(`&xi;<sub>0</sub>i&thinsp;dt = ri<sup>2</sup>dt + Li&thinsp;di`)}. Phần năng lượng tích lũy thành năng lượng từ trường là ${M(`dW<sub>m</sub> = Li&thinsp;di &rArr; W<sub>m</sub> = ${OP('&int;','0','I')} Li&thinsp;di = ${F('1','2')}LI<sup>2</sup>`)}.</li>
+      <li><strong>Mật độ năng lượng từ trường:</strong> Thay ${M(`L = ${F('&mu;<sub>0</sub>&mu;N<sup>2</sup>S','l')}`)} và ${M(`B = ${F('&mu;<sub>0</sub>&mu;NI','l')}`)} vào ống dây dài (thể tích ${M(`&Delta;V = Sl`)}):
+        ${M(`W<sub>m</sub> = ${F('1','2')}${F('&mu;<sub>0</sub>&mu;N<sup>2</sup>S','l')}I<sup>2</sup> = ${F('1','2&mu;<sub>0</sub>&mu;')}(${F('&mu;<sub>0</sub>&mu;NI','l')})<sup>2</sup>Sl = ${F('B<sup>2</sup>','2&mu;<sub>0</sub>&mu;')}&Delta;V &rArr; w<sub>m</sub> = ${F('B<sup>2</sup>','2&mu;<sub>0</sub>&mu;')} = ${F('1','2')}BH`)}.</li>
+    </ul>`
+  },
+  {
+    id: 20, part: 'tu', hot: false,
+    q: 'Câu 20: Sự từ hóa là gì? Phân biệt 3 loại vật liệu từ. Nêu đặc điểm mômen từ & mômen động lượng nguyên tử. Giải thích hiệu ứng nghịch từ.',
+    key10s: `Thuận từ (${M(`B &gt; B<sub>0</sub>, &mu; &gt; 1`)}), Nghịch từ (${M(`B &lt; B<sub>0</sub>, &mu; &lt; 1`)}), Sắt từ (${M(`B &Gt; B<sub>0</sub>, &mu; &Gt; 1`)}). Hiệu ứng nghịch từ: do tiến động Larmor của electron sinh mômen từ phụ ngược chiều ${M(V('B')+'<sub>0</sub>')}.`,
+    body: `<ul>
+      <li><strong>Sự từ hóa:</strong> Hiện tượng vật liệu trở thành có từ tính (sinh ra từ trường phụ ${M(`${V('B')}&prime;`)}) khi đặt trong từ trường ngoài ${M(`${V('B')}<sub>0</sub>`)}.</li>
+      <li><strong>Phân biệt 3 loại:</strong> <em>Thuận từ:</em> ${M(`${V('B')}&prime; &uarr;&uarr; ${V('B')}<sub>0</sub>`)} yếu (${M(`&mu; &gt; 1`)}). <em>Nghịch từ:</em> ${M(`${V('B')}&prime; &uarr;&darr; ${V('B')}<sub>0</sub>`)} yếu (${M(`&mu; &lt; 1`)}). <em>Sắt từ:</em> ${M(`${V('B')}&prime; &uarr;&uarr; ${V('B')}<sub>0</sub>`)} cực mạnh (${M(`&mu; &Gt; 1`)}).</li>
+      <li><strong>Mômen từ &amp; mômen động lượng nguyên tử:</strong> Electron chuyển động quỹ đạo và quay riêng (spin) tạo ra mômen động lượng ${M(V('L'))} và mômen từ ${M(`${V('p')}<sub>m</sub>`)} ngược chiều nhau (vì electron mang điện âm: ${M(`${V('p')}<sub>m</sub> = &minus;${F('e','2m<sub>e</sub>')}${V('L')}`)}).</li>
+      <li><strong>Giải thích hiệu ứng nghịch từ (chuẩn Lương Duyên Bình):</strong> Trong nguyên tử chất nghịch từ tổng mômen từ ban đầu bằng 0. Khi đặt vào ${M(`${V('B')}<sub>0</sub>`)}, lực Lorentz gây ra <em>chuyển động tiến động Larmor</em> của quỹ đạo electron quanh phương ${M(`${V('B')}<sub>0</sub>`)}, tạo dòng điện phụ và mômen từ cảm ứng ${M(`&Delta;${V('p')}<sub>m</sub>`)} <strong>ngược chiều ${M(`${V('B')}<sub>0</sub>`)}</strong> (theo định luật Lenz), làm từ trường trong chất giảm nhẹ.</li>
+    </ul>`
+  },
+  {
+    id: 21, part: 'tu', hot: false,
+    q: 'Câu 21: Đặc điểm vectơ từ độ J. Giải thích định tính nghịch từ & thuận từ. Tính chất vật liệu sắt từ (nhiệt độ Curie, từ trễ, Ferit từ) và thuyết miền từ hóa tự nhiên (Weiss).',
+    key10s: `Từ độ ${M(`${V('J')} = ${F(OP('&Sigma;')+V('p')+'<sub>m</sub>','&Delta;V')} = &chi;${V('H')}`)} (hoặc ${M(`&chi;&mu;<sub>0</sub>H`)} theo quy ước Wb/m<sup>2</sup>). Sắt từ: miền đômen Weiss, bão hòa, chu trình từ trễ (từ dư, lực kháng từ), trên T<sub>C</sub> thành thuận từ.`,
+    body: `<ul>
+      <li><strong>Vectơ từ độ ${M(V('J'))}:</strong> Đặc trưng mức độ từ hóa, bằng tổng mômen từ nguyên tử trong 1 đơn vị thể tích, cùng phương ${M(V('H'))}.</li>
+      <li><strong>Thuận từ vs Nghịch từ:</strong> Thuận từ có sẵn mômen từ nguyên tử hỗn loạn do nhiệt &rarr; vào ${M(V('B')+'<sub>0</sub>')} xoay định hướng cùng chiều ${M(V('B')+'<sub>0</sub>')}. Nghịch từ không có mômen từ riêng &rarr; xuất hiện mômen cảm ứng ngược chiều ${M(V('B')+'<sub>0</sub>')}.</li>
+      <li><strong>Tính chất Sắt từ:</strong> (1) <em>Nhiệt độ Curie (T<sub>C</sub>):</em> khi T &gt; T<sub>C</sub> chuyển động nhiệt phá vỡ các đômen, sắt từ biến thành thuận từ. (2) <em>Từ trễ:</em> giảm H về 0 thì từ độ không về 0 mà còn <em>từ dư</em>; muốn khử hết phải đặt từ trường ngược gọi là <em>lực kháng từ</em>. (3) <em>Ferit từ:</em> vật liệu sắt từ dạng gốm oxit có điện trở suất rất lớn (giảm dòng Foucault), dùng tốt ở tần số cao.</li>
+      <li><strong>Thuyết miền từ hóa tự nhiên (Weiss):</strong> Chất sắt từ gồm nhiều vùng vi mô gọi là <em>đômen từ</em> đã tự từ hóa bão hòa; khi H = 0 các đômen hướng hỗn loạn nên tổng bằng 0; khi có từ trường ngoài nhỏ, các đômen nhanh chóng xoay cùng hướng tạo từ hóa cực mạnh.</li>
+    </ul>`
+  },
+  {
+    id: 22, part: 'tu', hot: true, tag: 'Đề 1 - 20251',
+    q: 'Câu 22: Điện trường xoáy, Luận điểm I Maxwell & PT Maxwell–Faraday. Dòng điện dịch, Luận điểm II Maxwell & PT Maxwell–Ampere.',
+    key10s: `LĐ1: ${M(`${F('&part;'+V('B'),'&part;t')} &rarr; ${V('E')}<sub>xoáy</sub>`)} (đường sức kín). LĐ2: ${M(`${F('&part;'+V('D'),'&part;t')} = ${V('j')}<sub>d</sub>`)} (dòng điện dịch) sinh từ trường như dòng dẫn.`,
+    body: `<ul>
+      <li><strong>Điện trường xoáy &amp; Luận điểm I Maxwell:</strong> Mọi <em>từ trường biến thiên theo thời gian</em> đều sinh ra một <strong>điện trường xoáy</strong> (đường sức là đường cong khép kín, không phải trường tĩnh điện).</li>
+      <li><strong>PT Maxwell–Faraday:</strong> Từ ${M(`e<sub>c</sub> = &minus;${F('d&Phi;<sub>m</sub>','dt')} = &minus;${F('d','dt')}${OP('&int;','S')}${V('B')}&middot;d${V('S')}`)} và ${M(`e<sub>c</sub> = ${OP('&oint;','(C)')}${V('E')}&middot;d${V('l')}`)} &rArr; ${M(`${OP('&oint;','(C)')} ${V('E')}&middot;d${V('l')} = &minus;${OP('&int;','S')} ${F('&part;'+V('B'),'&part;t')}&middot;d${V('S')}`)}.</li>
+      <li><strong>Luận điểm II Maxwell &amp; Dòng điện dịch:</strong> Mọi <em>điện trường biến thiên theo thời gian</em> đều sinh ra từ trường, tương đương với một <strong>dòng điện dịch</strong> có mật độ ${M(`${V('j')}<sub>d</sub> = ${F('&part;'+V('D'),'&part;t')} = &epsilon;<sub>0</sub>${F('&part;'+V('E'),'&part;t')} + ${F('&part;'+V('P')+'<sub>e</sub>','&part;t')}`)}.</li>
+      <li><strong>PT Maxwell–Ampere:</strong> Thay dòng dẫn bằng dòng toàn phần ${M(`${V('j')}<sub>tp</sub> = ${V('j')} + ${F('&part;'+V('D'),'&part;t')}`)} &rArr; ${M(`${OP('&oint;','(C)')} ${V('H')}&middot;d${V('l')} = ${OP('&int;','S')} (${V('j')} + ${F('&part;'+V('D'),'&part;t')})&middot;d${V('S')}`)}.</li>
+    </ul>`
+  },
+  {
+    id: 23, part: 'tu', hot: true, tag: 'Cực trọng tâm',
+    q: 'Câu 23: Trường điện từ là gì? Viết đầy đủ Hệ 4 phương trình Maxwell (dạng tích phân & dạng vi phân). Trình bày về năng lượng trường điện từ.',
+    key10s: `4 cặp (Tích phân &hArr; Vi phân): O-G Điện (div D = &rho;), O-G Từ (div B = 0), Faraday (rot E = &minus;&part;B/&part;t), Ampere–Maxwell (rot H = j + &part;D/&part;t). Mật độ ${M(`w = ${F('1','2')}&epsilon;<sub>0</sub>&epsilon;E<sup>2</sup> + ${F('B<sup>2</sup>','2&mu;<sub>0</sub>&mu;')}`)}.`,
+    body: `<ul>
+      <li><strong>Trường điện từ:</strong> Sự thống nhất hữu cơ giữa điện trường biến thiên và từ trường biến thiên chuyển hóa lẫn nhau, có thể lan truyền trong không gian dưới dạng sóng điện từ.</li>
+      <li><strong>Hệ 4 Phương trình Maxwell:</strong>
+        <br>1) ${M(`${OP('&oint;','(S)')} ${V('D')}&middot;d${V('S')} = ${OP('&int;','V')} &rho;&thinsp;dV`)} &nbsp;&hArr;&nbsp; ${M(`div&thinsp;${V('D')} = &rho;`)}
+        <br>2) ${M(`${OP('&oint;','(S)')} ${V('B')}&middot;d${V('S')} = 0`)} &nbsp;&hArr;&nbsp; ${M(`div&thinsp;${V('B')} = 0`)}
+        <br>3) ${M(`${OP('&oint;','(C)')} ${V('E')}&middot;d${V('l')} = &minus;${OP('&int;','S')} ${F('&part;'+V('B'),'&part;t')}&middot;d${V('S')}`)} &nbsp;&hArr;&nbsp; ${M(`rot&thinsp;${V('E')} = &minus;${F('&part;'+V('B'),'&part;t')}`)}
+        <br>4) ${M(`${OP('&oint;','(C)')} ${V('H')}&middot;d${V('l')} = ${OP('&int;','S')} (${V('j')} + ${F('&part;'+V('D'),'&part;t')})&middot;d${V('S')}`)} &nbsp;&hArr;&nbsp; ${M(`rot&thinsp;${V('H')} = ${V('j')} + ${F('&part;'+V('D'),'&part;t')}`)}</li>
+      <li><strong>Năng lượng trường điện từ:</strong> Mật độ năng lượng ${M(`w = w<sub>e</sub> + w<sub>m</sub> = ${F('1','2')}&epsilon;<sub>0</sub>&epsilon;E<sup>2</sup> + ${F('1','2')}${F('B<sup>2</sup>','&mu;<sub>0</sub>&mu;')} = ${F('1','2')}(${V('D')}&middot;${V('E')} + ${V('B')}&middot;${V('H')})`)}; tổng năng lượng ${M(`W = ${OP('&int;','V')} w&thinsp;dV`)}.</li>
+    </ul>`
+  },
+  {
+    id: 24, part: 'tu', hot: false,
+    q: 'Câu 24: Trình bày về dao động điện từ điều hòa (mạch LC), dao động điện từ tắt dần (mạch RLC) và dao động điện từ cưỡng bức.',
+    key10s: `LC: ${M(`&omega;<sub>0</sub> = ${F('1',SQ('LC'))}`)}, bảo toàn W. Tắt dần (R &gt; 0): ${M(`&beta; = ${F('R','2L')}`)}, biên độ giảm mũ ${M(`e<sup>&minus;&beta;t</sup>`)}. Cưỡng bức: tần số bằng tần số nguồn ngoài &Omega;, cộng hưởng khi ${M(`&Omega; = &omega;<sub>0</sub>`)}.`,
+    body: `<ul>
+      <li><strong>Dao động điện từ điều hòa (LC, R = 0):</strong> Phương trình ${M(`q&Prime; + &omega;<sub>0</sub><sup>2</sup>q = 0`)} với ${M(`&omega;<sub>0</sub> = ${F('1',SQ('LC'))}`)}, ${M(`T<sub>0</sub> = 2&pi;${SQ('LC')}`)}. Năng lượng điện trường và từ trường chuyển hóa qua lại, tổng năng lượng ${M(`W = ${F('Q<sub>0</sub><sup>2</sup>','2C')} = ${F('1','2')}LI<sub>0</sub><sup>2</sup> = const`)}.</li>
+      <li><strong>Dao động tắt dần (RLC, R &ne; 0):</strong> Do tỏa nhiệt trên R nên biên độ giảm theo hàm mũ: ${M(`i = I<sub>0</sub>e<sup>&minus;&beta;t</sup>cos(&omega;t + &phi;)`)} với ${M(`&beta; = ${F('R','2L')}`)}, ${M(`&omega; = ${SQ('&omega;<sub>0</sub><sup>2</sup> &minus; &beta;<sup>2</sup>')}`)}, giảm lượng loga ${M(`&delta; = &beta;T`)}.</li>
+      <li><strong>Dao động cưỡng bức:</strong> Dưới tác dụng của suất điện động xoay chiều ngoài ${M(`&xi; = &xi;<sub>0</sub>cos(&Omega;t)`)}, mạch dao động với tần số góc &Omega; của nguồn ngoài, biên độ ${M(`I<sub>0</sub> = ${F('&xi;<sub>0</sub>', SQ('R<sup>2</sup> + (&Omega;L &minus; '+F('1','&Omega;C')+')<sup>2</sup>'))}`)}, đạt cộng hưởng cực đại khi ${M(`&Omega; = &omega;<sub>0</sub> = ${F('1',SQ('LC'))}`)}.</li>
+    </ul>`
+  },
+  {
+    id: 25, part: 'tu', hot: true, tag: 'Đề 1 - 20251',
+    q: 'Câu 25: Định nghĩa sóng điện từ & các tính chất tổng quát. Đặc điểm, phương trình sóng điện từ phẳng đơn sắc. Năng lượng và năng thông sóng điện từ.',
+    key10s: `Sóng ngang, (${M(`${V('E')}, ${V('B')}, ${V('v')}`)}) tam diện thuận, E và B cùng pha. PT sóng: ${M(`${F('&part;<sup>2</sup>&psi;','&part;x<sup>2</sup>')} = ${F('1','v<sup>2</sup>')}${F('&part;<sup>2</sup>&psi;','&part;t<sup>2</sup>')}`)}. ${M(`w = &epsilon;<sub>0</sub>&epsilon;E<sup>2</sup> = ${F('B<sup>2</sup>','&mu;<sub>0</sub>&mu;')}`)}, mật độ năng thông ${M(`P = wv = EH`)}.`,
+    body: `<ul>
+      <li><strong>Định nghĩa &amp; Tính chất:</strong> Sóng điện từ là sự lan truyền của trường điện từ biến thiên trong không gian. Là <strong>sóng ngang</strong> (${M(`${V('E')} &perp; ${V('B')} &perp; ${V('v')}`)}), ba vectơ (${M(`${V('E')}, ${V('B')}, ${V('v')}`)}) tạo thành <strong>tam diện thuận</strong>, ${M(V('E'))} và ${M(V('B'))} dao động <strong>cùng pha</strong> và ${M(`&radic;(&epsilon;<sub>0</sub>&epsilon;)E = &radic;(&mu;<sub>0</sub>&mu;)H`)} (hay ${M(`E = vB`)}), vận tốc ${M(`v = ${F('c',SQ('&epsilon;&mu;'))}`)}.</li>
+      <li><strong>Sóng phẳng đơn sắc:</strong> Mặt sóng là các mặt phẳng song song &perp; phương truyền sóng, hàm điều hòa sin/cos tần số f không đổi; thỏa phương trình truyền sóng ${M(`${F('&part;<sup>2</sup>&psi;','&part;x<sup>2</sup>')} = ${F('1','v<sup>2</sup>')}${F('&part;<sup>2</sup>&psi;','&part;t<sup>2</sup>')}`)}.</li>
+      <li><strong>Năng lượng &amp; Năng thông:</strong> Năng lượng phân bố đều cho điện và từ trường (${M(`w<sub>e</sub> = w<sub>m</sub>`)}): ${M(`w = &epsilon;<sub>0</sub>&epsilon;E<sup>2</sup> = ${F('B<sup>2</sup>','&mu;<sub>0</sub>&mu;')}`)}. Mật độ năng thông (vectơ Poynting): ${M(`${V('&Pi;')} = ${V('E')} &times; ${V('H')}`)}, độ lớn ${M(`P = wv = EH = E${F('B','&mu;<sub>0</sub>&mu;')}`)} (W/m<sup>2</sup>).</li>
+    </ul>`
+  }
+];
+
+let fcMode = 'deck';
+let fcFilter = 'all';
+let fcDeckIdx = 0;
+let fcMastered = new Set(JSON.parse(localStorage.getItem('ph1120_mastered') || '[]'));
+
+function saveMastered() {
+  localStorage.setItem('ph1120_mastered', JSON.stringify([...fcMastered]));
+  updateFcProgress();
+}
+function updateFcProgress() {
+  const n = fcMastered.size;
+  document.getElementById('fcMasterCount').innerText = `${n} / ${flashcards.length}`;
+  document.getElementById('fcProgressBar').style.width = `${(n / flashcards.length) * 100}%`;
+}
+function getFilteredFlashcards() {
+  const q = (document.getElementById('fcSearch').value || '').toLowerCase();
+  return flashcards.filter(c => {
+    if (fcFilter === 'dien' && c.part !== 'dien') return false;
+    if (fcFilter === 'tu' && c.part !== 'tu') return false;
+    if (fcFilter === 'hot' && !c.hot) return false;
+    if (fcFilter === 'unmastered' && fcMastered.has(c.id)) return false;
+    if (!q) return true;
+    const tmp = document.createElement('div');
+    tmp.innerHTML = c.q + ' ' + c.key10s + ' ' + c.body;
+    return tmp.innerText.toLowerCase().includes(q);
+  });
+}
+function setFcMode(mode) {
+  fcMode = mode;
+  document.getElementById('modeDeckBtn').classList.toggle('active', mode === 'deck');
+  document.getElementById('modeListBtn').classList.toggle('active', mode === 'list');
+  document.getElementById('fcDeckView').style.display = mode === 'deck' ? 'block' : 'none';
+  document.getElementById('fcListView').style.display = mode === 'list' ? 'block' : 'none';
+  refreshFlashcards();
+}
+function setFcFilter(f, btn) {
+  fcFilter = f;
+  fcDeckIdx = 0;
+  document.querySelectorAll('#fcFilterChips .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  refreshFlashcards();
+}
+function toggleMastered(id) {
+  if (fcMastered.has(id)) fcMastered.delete(id);
+  else fcMastered.add(id);
+  saveMastered();
+  refreshFlashcards();
+}
+function moveDeck(delta) {
+  const list = getFilteredFlashcards();
+  if (!list.length) return;
+  fcDeckIdx = (fcDeckIdx + delta + list.length) % list.length;
+  renderDeck();
+}
+function flipDeck() {
+  const ans = document.getElementById('deckAnsBox');
+  if (ans) ans.classList.toggle('show');
+}
+function renderDeck() {
+  const list = getFilteredFlashcards();
+  const stage = document.getElementById('deckStage');
+  if (!list.length) {
+    stage.innerHTML = `<div style="text-align:center; padding:40px 10px;">
+      <h3>🎉 Không còn thẻ nào trong bộ lọc này!</h3>
+      <p style="color:var(--text-soft);">Thử chuyển sang bộ lọc "Tất cả (25)" hoặc xóa từ khóa tìm kiếm.</p>
+    </div>`;
+    return;
+  }
+  if (fcDeckIdx >= list.length) fcDeckIdx = 0;
+  const c = list[fcDeckIdx];
+  const isDone = fcMastered.has(c.id);
+  stage.innerHTML = `
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <span class="badge ${c.part === 'dien' ? 'b-blue' : 'b-purple'}">${c.part === 'dien' ? 'Phần 1: Điện' : 'Phần 2: Từ &amp; Sóng'}</span>
+          ${c.tag ? `<span class="badge b-hot">${c.tag}</span>` : ''}
+          ${isDone ? `<span class="badge b-green">✓ Đã thuộc</span>` : ''}
+        </div>
+        <span style="color:var(--text-soft); font-size:0.88rem; font-weight:600;">Thẻ ${fcDeckIdx + 1} / ${list.length}</span>
+      </div>
+      <div class="deck-q">${c.q}</div>
+      <button class="btn btn-primary" onclick="flipDeck()">👁️ Lật xem Từ khóa 10s &amp; Dàn ý chuẩn điểm</button>
+      <div class="deck-ans" id="deckAnsBox">
+        <div class="callout c-key"><strong>⚡ Nhớ nhanh 10 giây:</strong> ${c.key10s}</div>
+        <div>${c.body}</div>
+      </div>
+    </div>
+    <div class="deck-controls">
+      <div style="display:flex; gap:8px;">
+        <button class="btn" onclick="moveDeck(-1)">&larr; Thẻ trước</button>
+        <button class="btn" onclick="moveDeck(1)">Thẻ tiếp &rarr;</button>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn ${isDone ? 'btn-amber' : 'btn-green'}" onclick="toggleMastered(${c.id})">
+          ${isDone ? '↺ Đánh dấu cần ôn lại' : '✓ Đánh dấu Đã thuộc'}
+        </button>
+      </div>
+    </div>`;
+}
+function renderFcList() {
+  const list = getFilteredFlashcards();
+  const box = document.getElementById('fcListView');
+  if (!list.length) {
+    box.innerHTML = `<div class="card">Không có câu lý thuyết nào khớp bộ lọc.</div>`;
+    return;
+  }
+  box.innerHTML = list.map(c => {
+    const isDone = fcMastered.has(c.id);
+    return `
+    <details class="fc-acc">
+      <summary>
+        <span>${isDone ? '✅ ' : ''}${c.q}</span>
+        <span style="flex-shrink:0;">
+          ${c.tag ? `<span class="badge b-hot">${c.tag}</span>` : ''}
+          <span class="badge ${c.part === 'dien' ? 'b-blue' : 'b-purple'}">${c.part === 'dien' ? 'Điện' : 'Từ'}</span>
+        </span>
+      </summary>
+      <div class="fc-acc-body">
+        <div class="callout c-key"><strong>⚡ Nhớ nhanh 10 giây:</strong> ${c.key10s}</div>
+        ${c.body}
+        <div style="margin-top:10px;">
+          <button class="btn ${isDone ? 'btn-amber' : 'btn-green'}" onclick="toggleMastered(${c.id})">
+            ${isDone ? '↺ Cần ôn lại' : '✓ Đã thuộc câu này'}
+          </button>
+        </div>
+      </div>
+    </details>`;
+  }).join('');
+}
+function refreshFlashcards() {
+  updateFcProgress();
+  if (fcMode === 'deck') renderDeck();
+  else renderFcList();
+}
+
+/* =========================================================================
+   TAB 4: ESSAY 20251 WITH STACKED FRACTIONS & SVG DIAGRAMS
+   ========================================================================= */
+function renderEssay20251() {
+  document.getElementById('essay20251Content').innerHTML = `
+  <div class="card">
+    <h2>Đề 1 — Câu 1: Lưỡng Cực Điện, Phân Cực Đàn Hồi &amp; Hình Vẽ Trung Trực <span class="badge b-hot">20251</span></h2>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 540 275" width="100%" style="max-width:520px; height:auto;">
+        <defs>
+          <marker id="arrBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#38bdf8"/></marker>
+          <marker id="arrRed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#f43f5e"/></marker>
+          <marker id="arrGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#22c55e"/></marker>
+        </defs>
+        <line x1="60" y1="225" x2="480" y2="225" stroke="#475569" stroke-dasharray="5,4"/>
+        <line x1="270" y1="25" x2="270" y2="240" stroke="#475569" stroke-dasharray="5,4"/>
+        <line x1="170" y1="225" x2="270" y2="95" stroke="#64748b" stroke-dasharray="3,3"/>
+        <line x1="370" y1="225" x2="270" y2="95" stroke="#64748b" stroke-dasharray="3,3"/>
+        <line x1="225" y1="37" x2="180" y2="95" stroke="#64748b" stroke-dasharray="3,3"/>
+        <line x1="225" y1="153" x2="180" y2="95" stroke="#64748b" stroke-dasharray="3,3"/>
+        <line x1="270" y1="95" x2="225" y2="37" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+        <line x1="270" y1="95" x2="225" y2="153" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+        <line x1="270" y1="95" x2="180" y2="95" stroke="#f43f5e" stroke-width="3" marker-end="url(#arrRed)"/>
+        <line x1="235" y1="252" x2="315" y2="252" stroke="#22c55e" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+        <circle cx="170" cy="225" r="12" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
+        <text x="170" y="230" fill="white" font-size="13" font-weight="bold" text-anchor="middle">-q</text>
+        <circle cx="370" cy="225" r="12" fill="#be123c" stroke="#fda4af" stroke-width="2"/>
+        <text x="370" y="230" fill="white" font-size="13" font-weight="bold" text-anchor="middle">+q</text>
+        <circle cx="270" cy="95" r="4" fill="#f8fafc"/>
+        <text x="280" y="92" fill="#f8fafc" font-size="14" font-weight="bold">M</text>
+        <text x="276" y="220" fill="#cbd5e1" font-size="13">O</text>
+        <text x="278" y="170" fill="#cbd5e1" font-size="14">r</text>
+        <text x="215" y="219" fill="#94a3b8" font-size="12">l/2</text>
+        <text x="315" y="219" fill="#94a3b8" font-size="12">l/2</text>
+        <text x="210" y="30" fill="#38bdf8" font-size="14" font-weight="bold">E+</text>
+        <text x="210" y="172" fill="#38bdf8" font-size="14" font-weight="bold">E-</text>
+        <text x="148" y="99" fill="#f43f5e" font-size="15" font-weight="bold">E_M</text>
+        <text x="325" y="257" fill="#22c55e" font-size="14" font-weight="bold">p_e</text>
+      </svg>
+    </div>
+    <div class="fbox">
+      <span class="fitem">E<sub>M</sub> = 2E<sub>+</sub>cos&alpha; = 2&middot;${F('q', '4&pi;&epsilon;<sub>0</sub>(r<sup>2</sup> + '+F('l<sup>2</sup>','4')+')')}&middot;${F('l/2', SQ('r<sup>2</sup> + '+F('l<sup>2</sup>','4')))} = ${F('ql', '4&pi;&epsilon;<sub>0</sub>(r<sup>2</sup> + '+F('l<sup>2</sup>','4')+')<sup>3/2</sup>')} &approx; <strong>${F('p<sub>e</sub>', '4&pi;&epsilon;<sub>0</sub>r<sup>3</sup>')}</strong></span>
+      <span class="fitem">&rArr; ${V('E')}<sub>M</sub> = &minus;${F(V('p')+'<sub>e</sub>', '4&pi;&epsilon;<sub>0</sub>r<sup>3</sup>')}</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Đề 1 — Câu 2: Giải Mã Bẫy Lưới Ô Vuông 5 &times; 3 Đồ Thị R theo ${M(SQ('U'))} <span class="badge b-hot">20251</span></h2>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 470 265" width="100%" style="max-width:470px; height:auto;">
+        <rect x="90" y="28" width="300" height="180" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="150" y1="28" x2="150" y2="208" stroke="#334155"/>
+        <line x1="210" y1="28" x2="210" y2="208" stroke="#334155"/>
+        <line x1="270" y1="28" x2="270" y2="208" stroke="#334155"/>
+        <line x1="330" y1="28" x2="330" y2="208" stroke="#334155"/>
+        <line x1="90" y1="88" x2="390" y2="88" stroke="#334155"/>
+        <line x1="90" y1="148" x2="390" y2="148" stroke="#334155"/>
+        <line x1="90" y1="208" x2="390" y2="58" stroke="#38bdf8" stroke-width="3"/>
+        <circle cx="210" cy="148" r="6" fill="#22c55e"/>
+        <circle cx="330" cy="88" r="6" fill="#f59e0b"/>
+        <text x="80" y="222" fill="#f8fafc" font-size="14" text-anchor="end">0</text>
+        <text x="82" y="34" fill="#fda4af" font-size="13" font-weight="bold" text-anchor="end">Rs = 3,00 mm</text>
+        <text x="82" y="92" fill="#94a3b8" font-size="12" text-anchor="end">2,00</text>
+        <text x="82" y="152" fill="#4ade80" font-size="12" font-weight="bold" text-anchor="end">1,00</text>
+        <text x="150" y="228" fill="#94a3b8" font-size="12" text-anchor="middle">10</text>
+        <text x="210" y="228" fill="#4ade80" font-size="12" font-weight="bold" text-anchor="middle">20 (&radic;400)</text>
+        <text x="270" y="228" fill="#94a3b8" font-size="12" text-anchor="middle">30</text>
+        <text x="330" y="228" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">40</text>
+        <text x="390" y="228" fill="#fda4af" font-size="13" font-weight="bold" text-anchor="middle">&radic;Us = 50</text>
+        <text x="220" y="166" fill="#86efac" font-size="12">(20 ; 1,00 mm) &larr; Câu b!</text>
+        <text x="262" y="76" fill="#fcd34d" font-size="12">(40 ; 2,00 mm)</text>
+      </svg>
+    </div>
+    <div class="fbox">
+      <span class="fitem">R = ${F('m<sub>e</sub>v','eB')} = ${F('1','B')}${SQ(F('2m<sub>e</sub>','e'))}&middot;${SQ('U')}</span>
+      <span class="fitem">k = ${F('R', SQ('U'))} = ${F('2,00&times;10<sup>&minus;3</sup>', '40')} = 5,00&times;10<sup>&minus;5</sup> m/V<sup>1/2</sup></span>
+      <span class="fitem"><strong>B = ${F('1','k')}${SQ(F('2m<sub>e</sub>','e'))} &approx; 6,75&times;10<sup>&minus;2</sup> T</strong></span>
+      <span class="fitem"><strong>Khi U = 400 V &rArr; R = 1,00 mm</strong></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Đề 2 — Câu 2: Hình Chiếu Cạnh Thanh Dẫn Trên Mặt Phẳng Nghiêng Không Ma Sát <span class="badge b-hot">20251</span></h2>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 500 255" width="100%" style="max-width:480px; height:auto;">
+        <defs>
+          <marker id="aB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#38bdf8"/></marker>
+          <marker id="aF" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#22c55e"/></marker>
+          <marker id="aP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#f43f5e"/></marker>
+          <marker id="aN" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#f59e0b"/></marker>
+        </defs>
+        <polygon points="90,65 90,215 390,215" fill="rgba(51,65,85,0.45)" stroke="#94a3b8" stroke-width="2"/>
+        <path d="M 330,215 A 60,60 0 0,1 336,188" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="314" y="207" fill="#f8fafc" font-size="14" font-weight="bold">&theta;</text>
+        <line x1="430" y1="195" x2="430" y2="55" stroke="#38bdf8" stroke-width="3" marker-end="url(#aB)"/>
+        <text x="442" y="75" fill="#38bdf8" font-size="16" font-weight="bold">B</text>
+        <circle cx="240" cy="140" r="13" fill="#0f172a" stroke="#f8fafc" stroke-width="2.5"/>
+        <circle cx="240" cy="140" r="3.5" fill="#f8fafc"/>
+        <text x="257" y="128" fill="#e2e8f0" font-size="12">I đi ra (&odot;: Phải &rarr; Trái)</text>
+        <line x1="240" y1="140" x2="145" y2="140" stroke="#22c55e" stroke-width="3" marker-end="url(#aF)"/>
+        <text x="108" y="135" fill="#22c55e" font-size="14" font-weight="bold">Ft = IBL</text>
+        <line x1="240" y1="140" x2="240" y2="230" stroke="#f43f5e" stroke-width="3" marker-end="url(#aP)"/>
+        <text x="248" y="237" fill="#f43f5e" font-size="14" font-weight="bold">P = mg</text>
+        <line x1="240" y1="140" x2="278" y2="64" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#aN)"/>
+        <text x="286" y="68" fill="#f59e0b" font-size="14" font-weight="bold">N</text>
+      </svg>
+    </div>
+    <div class="fbox">
+      <span class="fitem"><span class="lbl">a) Chiều dòng điện:</span> Từ đầu <strong>PHẢI sang TRÁI</strong> trên hình đề</span>
+      <span class="fitem"><span class="lbl">b) Cân bằng dọc dốc:</span> IBL&thinsp;cos&theta; = mg&thinsp;sin&theta; &rArr; <strong>I = ${F('mg&thinsp;tan&theta;', 'BL')}</strong></span>
+    </div>
+  </div>`;
+}
+
+/* =========================================================================
+   TAB 5: 3 QUIZ BANKS (55 QUESTIONS TOTAL) WITH STACKED FRACTIONS
+   ========================================================================= */
+const quizBanks = {
+  official20251: {
+    title: 'Đề Thi Cuối Kỳ Chính Thức 20251 — Mã Đề 21 (15 câu)',
+    items: [
+      { q: 'Câu 1: Trong hệ đơn vị SI, đơn vị của cường độ điện trường là:', opts: ['A. V', 'B. V/m', 'C. A', 'D. J'], ans: 1, exp: `Từ ${M(`E = ${F('U','d')}`)} nên đơn vị SI là V/m (tương đương N/C).` },
+      { q: 'Câu 2: Đại lượng đặc trưng cho điện trường về dự trữ năng lượng tại một điểm là:', opts: ['A. Công của lực điện', 'B. Điện thế', 'C. Điện thông', 'D. Thế năng điện'], ans: 1, exp: `Chuẩn giáo trình Lương Duyên Bình: Điện thế ${M(`V = ${F('W<sub>t</sub>','q')}`)} đặc trưng cho điện trường về dự trữ năng lượng tại 1 điểm (thế năng phụ thuộc q).` },
+      { q: 'Câu 3: Trong môi trường hằng số điện môi &epsilon;, điện thế tại điểm cách điện tích điểm q khoảng r là:', opts: [`A. ${M(`V = ${F('q','4&pi;&epsilon;<sub>0</sub>&epsilon;r')}`)}`, `B. ${M(`V = ${F('|q|','4&pi;&epsilon;<sub>0</sub>&epsilon;r')}`)}`, `C. ${M(`V = ${F('q','4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>2</sup>')}`)}`, `D. ${M(`V = ${F('|q|','4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>2</sup>')}`)}`], ans: 0, exp: `Điện thế là đại lượng đại số (giữ nguyên dấu q) và mẫu số là r bậc 1.` },
+      { q: 'Câu 4: Sóng điện từ truyền thẳng đứng hướng lên. Tại thời điểm t, vectơ cảm ứng từ B có độ lớn cực đại và hướng về phía Nam. Khi đó vectơ E có:', opts: ['A. Độ lớn cực đại, hướng Đông', 'B. Độ lớn cực đại, hướng Tây', 'C. Độ lớn bằng không', 'D. Độ lớn cực đại, hướng Bắc'], ans: 1, exp: `E và B cùng pha (cùng cực đại). Trục Đông(+i), Bắc(+j), Lên(+k): ${M(`${V('E')} &times; (&minus;j) = +k &rArr; ${V('E')} = &minus;i`)} (hướng Tây).` },
+      { q: 'Câu 5: Luận điểm thứ nhất của Maxwell khẳng định:', opts: ['A. Điện trường biến đổi sinh ra từ trường', 'B. Suất điện động cảm ứng do biến đổi điện trường', 'C. Từ trường biến đổi theo thời gian sinh ra điện trường xoáy', 'D. Điện trường biến đổi sinh ra dòng điện dịch'], ans: 2, exp: `Luận điểm I Maxwell: Mọi từ trường biến đổi theo thời gian đều sinh ra điện trường xoáy.` },
+      { q: 'Câu 6: Tụ phẳng nằm ngang, đường sức E hướng thẳng đứng từ trên xuống, d = 1,2 cm, U = 8,4 V. Hạt bụi m = 2,2&middot;10<sup>&minus;7</sup> g cân bằng trong tụ. Điện tích hạt bụi là:', opts: ['A. 2,8 pC', 'B. &minus;3,1 pC', 'C. &minus;6,2 pC', 'D. 3,1 pC'], ans: 1, exp: `Lực điện hướng lên ngược chiều E &rArr; q &lt; 0. Đổi m = 2,2&middot;10<sup>&minus;10</sup> kg; ${M(`|q| = ${F('mgd','U')} = ${F('2,2&middot;10<sup>&minus;10</sup> &times; 9,81 &times; 0,012', '8,4')} &approx; 3,1&thinsp;pC &rArr; q = &minus;3,1&thinsp;pC`)}.` },
+      { q: 'Câu 7: Dây tròn tâm O bán kính R, mật độ điện dài &lambda; trong chân không. Cường độ điện trường tại O do cung chắn góc 2&alpha; là:', opts: [`A. ${M(`E = ${F('2k&lambda;','R')}&thinsp;sin&alpha;`)}`, `B. ${M(`E = ${F('k&lambda;','R')}&thinsp;sin&alpha;`)}`, `C. ${M(`E = ${F('2k&lambda;','R')}&thinsp;cos&alpha;`)}`, `D. ${M(`E = ${F('2k','&lambda;R')}&thinsp;sin&alpha;`)}`], ans: 0, exp: `${M(`E = ${OP('&int;','&minus;&alpha;','+&alpha;')} ${F('k&lambda;','R')}cos&theta;&thinsp;d&theta; = ${F('2k&lambda;','R')}sin&alpha;`)}. Thử &alpha; = &pi; (vòng kín) ra 0 chuẩn!` },
+      { q: 'Câu 8: Dòng I = 3,14 mA chạy qua dây đặc hình trụ bán kính R = 0,200 mm, phân bố đều. Cường độ từ trường H tại M cách trục r = 0,100 mm là:', opts: ['A. H = 2,5 A/m', 'B. H = 1,25 A/m', 'C. H = 0,65 A/m', 'D. H = 1,3 A/m'], ans: 1, exp: `Bên trong dây (r &lt; R): ${M(`H = ${F('Ir','2&pi;R<sup>2</sup>')} = ${F('3,14&middot;10<sup>&minus;3</sup> &times; 0,1&middot;10<sup>&minus;3</sup>', '2 &times; 3,14 &times; (0,2&middot;10<sup>&minus;3</sup>)<sup>2</sup>')} = 1,25&thinsp;A/m`)}.` },
+      { q: 'Câu 9: Đoạn dây mảnh dài 24 cm, nặng 15 g. Để dây "nổi" trong từ trường đều B = 0,15 T, cường độ dòng điện nhỏ nhất bằng:', opts: ['A. 4,1 A', 'B. 8,2 A', 'C. 1,9 A', 'D. 1,5 A'], ans: 0, exp: `${M(`I<sub>min</sub> = ${F('mg','Bl')} = ${F('0,015 &times; 9,81', '0,15 &times; 0,24')} &approx; 4,09&thinsp;A &approx; 4,1&thinsp;A`)}.` },
+      { q: 'Câu 10: Mạch LC lý tưởng gồm L = 1 mH và C = 0,1 &mu;F. Tần số góc riêng của mạch là:', opts: ['A. 10<sup>5</sup> rad/s', 'B. 2&middot;10<sup>5</sup> rad/s', 'C. 4&middot;10<sup>5</sup> rad/s', 'D. 3&middot;10<sup>5</sup> rad/s'], ans: 0, exp: `${M(`&omega; = ${F('1', SQ('LC'))} = ${F('1', SQ('10<sup>&minus;3</sup> &times; 10<sup>&minus;7</sup>'))} = 10<sup>5</sup>&thinsp;rad/s`)}.` },
+      { q: 'Câu 11: Tụ phẳng &epsilon; = 3,00, d = 1,00 mm, mật độ mặt &sigma; = 16,0 nC/m<sup>2</sup>. Hiệu điện thế của tụ là:', opts: ['A. 0,602 V', 'B. 4,06 V', 'C. 0 V', 'D. 8,12 V'], ans: 0, exp: `${M(`E = ${F('&sigma;','&epsilon;<sub>0</sub>&epsilon;')} = ${F('16&middot;10<sup>&minus;9</sup>', '8,86&middot;10<sup>&minus;12</sup> &times; 3')} &approx; 601,96&thinsp;V/m &rArr; U = Ed &approx; 0,602&thinsp;V`)}.` },
+      { q: 'Câu 12: (Tiếp Câu 11) Mật độ năng lượng điện trường bên trong tụ là:', opts: ['A. 4,82&middot;10<sup>&minus;6</sup> J/m<sup>3</sup>', 'B. 4,82&middot;10<sup>&minus;5</sup> J/m<sup>3</sup>', 'C. 1,83&middot;10<sup>&minus;5</sup> J/m<sup>3</sup>', 'D. 1,83&middot;10<sup>&minus;6</sup> J/m<sup>3</sup>'], ans: 0, exp: `${M(`w<sub>e</sub> = ${F('1','2')}E&sigma; = ${F('1','2')} &times; 601,96 &times; 16&middot;10<sup>&minus;9</sup> &approx; 4,82&middot;10<sup>&minus;6</sup>&thinsp;J/m<sup>3</sup>`)}.` },
+      { q: 'Câu 13: Electron tăng tốc bởi U = 17,5 V, bay vào B = 0,01 T hợp góc &alpha; = 30&deg; theo đường đinh ốc. Vận tốc electron là:', opts: ['A. 2,48&middot;10<sup>6</sup> m/s', 'B. 4,96&middot;10<sup>6</sup> m/s', 'C. 1,24&middot;10<sup>6</sup> m/s', 'D. 2,48&middot;10<sup>12</sup> m/s'], ans: 0, exp: `${M(`v = ${SQ(F('2eU','m<sub>e</sub>'))} = ${SQ(F('2 &times; 1,6&middot;10<sup>&minus;19</sup> &times; 17,5', '9,11&middot;10<sup>&minus;31</sup>'))} &approx; 2,48&middot;10<sup>6</sup>&thinsp;m/s`)}.` },
+      { q: 'Câu 14: (Tiếp Câu 13) Bán kính vòng đinh ốc là:', opts: ['A. 0,035 mm', 'B. 0,71 mm', 'C. 0,07 mm', 'D. 6,25 mm'], ans: 1, exp: `${M(`R = ${F('m<sub>e</sub>v&thinsp;sin30&deg;', 'eB')} = ${F('9,11&middot;10<sup>&minus;31</sup> &times; 2,48&middot;10<sup>6</sup> &times; 0,5', '1,6&middot;10<sup>&minus;19</sup> &times; 0,01')} &approx; 0,71&thinsp;mm`)}.` },
+      { q: 'Câu 15: (Tiếp Câu 13) Chu kỳ quay của electron là:', opts: ['A. 3,6&middot;10<sup>&minus;9</sup> s', 'B. 1,8&middot;10<sup>&minus;9</sup> s', 'C. 7,2&middot;10<sup>&minus;9</sup> s', 'D. 2,8&middot;10<sup>&minus;9</sup> s'], ans: 0, exp: `${M(`T = ${F('2&pi;m<sub>e</sub>','eB')} = ${F('2 &times; 3,14 &times; 9,11&middot;10<sup>&minus;31</sup>', '1,6&middot;10<sup>&minus;19</sup> &times; 0,01')} &approx; 3,6&middot;10<sup>&minus;9</sup>&thinsp;s`)}.` }
+    ]
+  },
+
+  theory20: {
+    title: 'Quiz Lý Thuyết Phủ Trọn 25 Câu Tự Luận IDQUIZ (20 câu)',
+    items: [
+      { q: 'Câu 1 (LT Câu 2): Tại điểm M trên đường trung trực của lưỡng cực điện có mômen p<sub>e</sub>, cách trục khoảng r (r &Gt; l), vectơ cường độ điện trường E<sub>M</sub> có hướng và độ lớn là:', opts: [`A. Cùng chiều ${M(V('p')+'<sub>e</sub>')}, độ lớn ${M(F('2p<sub>e</sub>','4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>3</sup>'))}`, `B. Ngược chiều ${M(V('p')+'<sub>e</sub>')}, độ lớn ${M(F('p<sub>e</sub>','4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>3</sup>'))}`, `C. Vuông góc ${M(V('p')+'<sub>e</sub>')}, độ lớn ${M(F('p<sub>e</sub>','4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>2</sup>'))}`, `D. Ngược chiều ${M(V('p')+'<sub>e</sub>')}, độ lớn ${M(F('2p<sub>e</sub>','4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>3</sup>'))}`], ans: 1, exp: `Trên trung trực: ${M(`${V('E')}<sub>M</sub> = &minus;${F(V('p')+'<sub>e</sub>', '4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>3</sup>')}`)} (ngược chiều mômen điện). Trên trục mới cùng chiều và có hệ số 2.` },
+      { q: 'Câu 2 (LT Câu 3): Điện tích điểm q nằm BÊN NGOÀI một mặt kín Gauss (S). Thông lượng cảm ứng điện gửi qua mặt kín (S) bằng:', opts: [`A. ${M(F('q','&epsilon;<sub>0</sub>'))}`, 'B. q', 'C. 0', `D. ${M(F('q','4&pi;'))}`], ans: 2, exp: `Theo Định lý O-G: ${M(`${OP('&oint;','(S)')} ${V('D')}&middot;d${V('S')} = ${OP('&Sigma;')} q<sub>trong</sub>`)}. Vì q nằm ngoài mặt kín nên tổng điện tích bên trong bằng 0 &rArr; &Phi;<sub>e</sub> = 0.` },
+      { q: 'Câu 3 (LT Câu 4): Biểu thức toán học nào sau đây khẳng định trường tĩnh điện là một trường thế?', opts: [`A. ${M(`${OP('&oint;','(S)')} ${V('D')}&middot;d${V('S')} = ${OP('&Sigma;')} q<sub>i</sub>`)}`, `B. ${M(`${OP('&oint;','(C)')} ${V('E')}&middot;d${V('l')} = 0`)}`, `C. ${M(`${OP('&oint;','(S)')} ${V('B')}&middot;d${V('S')} = 0`)}`, `D. ${M(`${OP('&oint;','(C)')} ${V('H')}&middot;d${V('l')} = ${OP('&Sigma;')} I<sub>k</sub>`)}`], ans: 1, exp: `Lưu số của ${M(V('E'))} dọc theo đường cong kín bất kỳ bằng 0 chứng tỏ công không phụ thuộc đường đi &rArr; trường thế.` },
+      { q: 'Câu 4 (LT Câu 5 & 6): Nhận xét nào sau đây về mặt đẳng thế và vectơ cường độ điện trường E là ĐÚNG?', opts: ['A. Đường sức điện song song với mặt đẳng thế', 'B. Đường sức điện vuông góc mặt đẳng thế và hướng theo chiều điện thế tăng', 'C. Đường sức điện vuông góc mặt đẳng thế và hướng theo chiều điện thế giảm', 'D. Hai mặt đẳng thế khác nhau có thể cắt nhau tại một điểm'], ans: 2, exp: `Từ ${M(`${V('E')} = &minus;${V('grad')}&thinsp;V`)} &rArr; ${M(V('E'))} trực giao với mặt đẳng thế và hướng về phía điện thế giảm.` },
+      { q: 'Câu 5 (LT Câu 7): Một quả cầu kim loại rỗng bán kính R tích điện Q cân bằng tĩnh điện (bên trong rỗng không có điện tích). Kết luận đúng về điểm M ở bên trong hốc rỗng là:', opts: [`A. E = 0 và V = 0`, `B. E = 0 và ${M(`V = ${F('kQ','&epsilon;R')} = const`)}`, `C. ${M(`E = ${F('kQ','&epsilon;R<sup>2</sup>')}`)} và V = 0`, `D. E &ne; 0 và V tăng theo bán kính`], ans: 1, exp: `Vật dẫn cân bằng là khối đẳng thế: bên trong có E = 0 nên điện thế không đổi và bằng điện thế trên mặt cầu ${M(`V = ${F('kQ','&epsilon;R')}`)}.` },
+      { q: 'Câu 6 (LT Câu 8): Trong hiện tượng điện hưởng, khi nào độ lớn điện tích cảm ứng |q&prime;| BẰNG ĐÚNG độ lớn điện tích |q| của vật mang điện ban đầu?', opts: ['A. Điện hưởng một phần', 'B. Điện hưởng toàn phần (vật dẫn bao bọc hoàn toàn vật mang điện)', 'C. Khi hai vật đặt rất xa nhau', 'D. Khi đặt trong điện môi có &epsilon; &gt; 1'], ans: 1, exp: `Trong điện hưởng toàn phần, toàn bộ đường cảm ứng điện xuất phát từ vật A đều kết thúc trên vật dẫn B nên |q&prime;| = |q|.` },
+      { q: 'Câu 7 (LT Câu 10): Vì sao mỗi phân tử điện môi KHÔNG phân cực khi đặt trong điện trường ngoài được xem như một "lưỡng cực đàn hồi"?', opts: ['A. Vì các phân tử tự quay tròn liên tục quanh vị trí cân bằng', 'B. Vì mômen lưỡng cực cảm ứng tỉ lệ với E và biến mất hoàn toàn khi tắt điện trường ngoài', 'C. Vì phân tử giữ nguyên mômen lưỡng cực vĩnh viễn sau khi tắt điện trường', 'D. Vì chỉ xảy ra ở chất sắt điện'], ans: 1, exp: `Lực hút tĩnh điện nội tại đóng vai trò như lực đàn hồi kéo 2 tâm điện tích trở về trùng nhau khi khử bỏ điện trường ngoài.` },
+      { q: 'Câu 8 (LT Câu 10): Mối liên hệ giữa mật độ điện tích mặt liên kết &sigma;&prime; trên mặt giới hạn điện môi và vectơ phân cực điện môi P<sub>e</sub> là:', opts: [`A. ${M(`&sigma;&prime; = ${F('P<sub>e</sub>','cos&alpha;')}`)}`, `B. ${M(`&sigma;&prime; = P<sub>e</sub>&thinsp;cos&alpha; = P<sub>en</sub>`)}`, `C. ${M(`&sigma;&prime; = P<sub>e</sub>&thinsp;sin&alpha;`)}`, `D. ${M(`&sigma;&prime; = &epsilon;<sub>0</sub>P<sub>e</sub>`)}`], ans: 1, exp: `Chứng minh từ hình trụ xiên: ${M(`&sigma;&prime; = P<sub>e</sub>cos&alpha; = P<sub>en</sub>`)} (hình chiếu của ${M(V('P')+'<sub>e</sub>')} lên pháp tuyến ngoài).` },
+      { q: 'Câu 9 (LT Câu 11): Công thức của định luật Ohm dạng vi phân là:', opts: [`A. ${M(`${V('j')} = &rho;${V('E')}`)}`, `B. ${M(`${V('j')} = &lambda;${V('E')}`)} (với ${M(`&lambda; = ${F('1','&rho;')}`)})`, `C. ${M(`${V('E')} = &lambda;${V('j')}`)}`, `D. ${M(`j = ${F('E','&lambda;')}`)}`], ans: 1, exp: `Với điện dẫn suất ${M(`&lambda; = ${F('1','&rho;')}`)} (hoặc ký hiệu &sigma;), định luật Ohm vi phân là ${M(`${V('j')} = &lambda;${V('E')}`)}.` },
+      { q: `Câu 10 (LT Câu 14): Biểu thức định lý Ostrogradski–Gauss đối với từ trường là ${M(`${OP('&oint;','(S)')} ${V('B')}&middot;d${V('S')} = 0`)}. Ý nghĩa vật lý trực tiếp của nó là:`, opts: ['A. Từ trường là trường thế', 'B. Lực từ không sinh công', 'C. Đường sức từ là đường cong khép kín, không có từ tích độc lập', 'D. Từ trường không phụ thuộc môi trường'], ans: 2, exp: `Từ thông qua mọi mặt kín bằng 0 chứng tỏ số đường sức đi vào bằng số đi ra &rArr; đường sức từ luôn khép kín.` },
+      { q: `Câu 11 (LT Câu 15): Định lý dòng toàn phần Ampere (${M(`${OP('&oint;','(C)')} ${V('H')}&middot;d${V('l')} = ${OP('&Sigma;')} I<sub>k</sub>`)}) chứng tỏ từ trường là:`, opts: ['A. Trường thế', 'B. Trường xoáy (không phải trường thế)', 'C. Trường đều', 'D. Trường hướng tâm'], ans: 1, exp: `Lưu số của ${M(V('H'))} theo đường cong kín khác 0 (bằng tổng dòng điện xuyên qua) chứng tỏ từ trường là trường xoáy.` },
+      { q: 'Câu 12 (LT Câu 16): Công của lực từ khi dịch chuyển một mạch điện kín có dòng I không đổi sao cho từ thông gửi qua mạch biến thiên một lượng &Delta;&Phi;<sub>m</sub> là:', opts: [`A. ${M(`A = ${F('&Delta;&Phi;<sub>m</sub>','I')}`)}`, `B. ${M(`A = I&middot;&Delta;&Phi;<sub>m</sub>`)}`, `C. ${M(`A = ${F('1','2')}I&Delta;&Phi;<sub>m</sub>`)}`, 'D. A = 0 vì lực từ không sinh công'], ans: 1, exp: `Lực Lorentz tác dụng lên hạt riêng lẻ không sinh công, nhưng lực Ampere dịch chuyển mạch kín sinh công ${M(`dA = I&thinsp;d&Phi;<sub>m</sub> &rArr; A = I&Delta;&Phi;<sub>m</sub>`)}.` },
+      { q: 'Câu 13 (LT Câu 17): Hạt mang điện bay vào từ trường đều hợp với đường sức từ một góc nhọn &alpha;. Đại lượng nào sau đây KHÔNG phụ thuộc vào vận tốc ban đầu v của hạt?', opts: ['A. Bán kính vòng đinh ốc R', 'B. Bước xoắn h', 'C. Chu kỳ quay T của hạt', 'D. Độ lớn lực Lorentz'], ans: 2, exp: `Chu kỳ ${M(`T = ${F('2&pi;m','|q|B')}`)} không phụ thuộc vào v và &alpha;!` },
+      { q: 'Câu 14 (LT Câu 18): Nguyên nhân vật lý gây ra hiệu ứng bề mặt (Skin effect) khi dòng điện xoay chiều tần số cao chạy qua dây dẫn đặc là:', opts: ['A. Lực đẩy Coulomb giữa các electron đẩy chúng ra vỏ', 'B. Hiện tượng tự cảm / dòng Foucault bên trong lõi dây mạnh hơn lớp ngoài làm dòng điện dồn ra gần bề mặt', 'C. Trọng lực làm mật độ điện tích thay đổi', 'D. Điện môi bên ngoài hút electron'], ans: 1, exp: `Từ trường biến thiên trong lõi dây sinh dòng tự cảm chống lại dòng chính mạnh hơn ở tâm, ép dòng xoay chiều chạy tập trung sát bề mặt &rArr; tăng điện trở dây.` },
+      { q: 'Câu 15 (LT Câu 19): Công thức đúng của mật độ năng lượng từ trường trong môi trường đồng chất, đẳng hướng độ từ thẩm &mu; là:', opts: [`A. ${M(`w<sub>m</sub> = ${F('1','2')}B<sup>2</sup>`)}`, `B. ${M(`w<sub>m</sub> = ${F('B<sup>2</sup>','2&mu;<sub>0</sub>&mu;')}`)}`, `C. ${M(`w<sub>m</sub> = ${F('1','2')}&mu;<sub>0</sub>&mu;B<sup>2</sup>`)}`, `D. ${M(`w<sub>m</sub> = ${F('H<sup>2</sup>','2&mu;<sub>0</sub>&mu;')}`)}`], ans: 1, exp: `${M(`w<sub>m</sub> = ${F('1','2')}BH = ${F('1','2')}&mu;<sub>0</sub>&mu;H<sup>2</sup> = ${F('B<sup>2</sup>','2&mu;<sub>0</sub>&mu;')}`)}.` },
+      { q: 'Câu 16 (LT Câu 20 & 21): Điều gì xảy ra khi nung nóng một vật liệu sắt từ lên nhiệt độ cao hơn nhiệt độ Curie (T &gt; T<sub>C</sub>)?', opts: ['A. Độ từ thẩm &mu; tăng vọt lên vô cùng', 'B. Vật liệu trở thành chất siêu dẫn', 'C. Các đômen từ bị chuyển động nhiệt phá vỡ, chất sắt từ trở thành chất thuận từ', 'D. Vật liệu trở thành chất nghịch từ'], ans: 2, exp: `Trên nhiệt độ Curie T<sub>C</sub>, trật tự tự phát trong các đômen Weiss bị phá vỡ &rArr; chất sắt từ mất từ tính dư và biến thành chất thuận từ.` },
+      { q: 'Câu 17 (LT Câu 22): Biểu thức mật độ dòng điện dịch theo luận điểm II của Maxwell là:', opts: [`A. ${M(`${V('j')}<sub>d</sub> = &sigma;${V('E')}`)}`, `B. ${M(`${V('j')}<sub>d</sub> = ${F('&part;'+V('D'),'&part;t')}`)}`, `C. ${M(`${V('j')}<sub>d</sub> = &minus;${F('&part;'+V('B'),'&part;t')}`)}`, `D. ${M(`${V('j')}<sub>d</sub> = div&thinsp;${V('D')}`)}`], ans: 1, exp: `${M(`${V('j')}<sub>d</sub> = ${F('&part;'+V('D'),'&part;t')} = &epsilon;<sub>0</sub>${F('&part;'+V('E'),'&part;t')} + ${F('&part;'+V('P')+'<sub>e</sub>','&part;t')}`)}.` },
+      { q: 'Câu 18 (LT Câu 23): Trong hệ phương trình Maxwell dạng vi phân, phương trình Maxwell–Faraday và Maxwell–Ampere lần lượt là:', opts: [`A. ${M(`rot&thinsp;${V('E')} = &minus;${F('&part;'+V('B'),'&part;t')}`)} và ${M(`rot&thinsp;${V('H')} = ${V('j')} + ${F('&part;'+V('D'),'&part;t')}`)}`, `B. ${M(`div&thinsp;${V('E')} = &minus;${F('&part;'+V('B'),'&part;t')}`)} và ${M(`div&thinsp;${V('H')} = ${V('j')}`)}`, `C. ${M(`rot&thinsp;${V('E')} = ${F('&part;'+V('B'),'&part;t')}`)} và ${M(`rot&thinsp;${V('H')} = &minus;${F('&part;'+V('D'),'&part;t')}`)}`, `D. ${M(`rot&thinsp;${V('B')} = 0`)} và ${M(`rot&thinsp;${V('D')} = &rho;`)}`], ans: 0, exp: `Cặp vi phân chuẩn: ${M(`rot&thinsp;${V('E')} = &minus;${F('&part;'+V('B'),'&part;t')}`)} (Faraday) và ${M(`rot&thinsp;${V('H')} = ${V('j')} + ${F('&part;'+V('D'),'&part;t')}`)} (Ampere–Maxwell).` },
+      { q: 'Câu 19 (LT Câu 24): Trong mạch dao động tắt dần RLC (với R nhỏ), hệ số tắt dần &beta; và tần số góc dao động &omega; là:', opts: [`A. ${M(`&beta; = ${F('R','L')}`)}, ${M(`&omega; = ${SQ('&omega;<sub>0</sub><sup>2</sup> + &beta;<sup>2</sup>')}`)}`, `B. ${M(`&beta; = ${F('R','2L')}`)}, ${M(`&omega; = ${SQ('&omega;<sub>0</sub><sup>2</sup> &minus; &beta;<sup>2</sup>')}`)}`, `C. ${M(`&beta; = ${F('2R','L')}`)}, ${M(`&omega; = &omega;<sub>0</sub>`)}`, `D. ${M(`&beta; = ${F('1','RC')}`)}, ${M(`&omega; = ${F('1',SQ('LC'))}`)}`], ans: 1, exp: `${M(`&beta; = ${F('R','2L')}`)} và ${M(`&omega; = ${SQ(F('1','LC') + ' &minus; (' + F('R','2L') + ')<sup>2</sup>')}`)}.` },
+      { q: 'Câu 20 (LT Câu 25): Trong sóng điện từ phẳng đơn sắc, mật độ năng lượng tổng cộng w và mật độ năng thông (Poynting) P thỏa mãn:', opts: [`A. ${M(`w = ${F('1','2')}&epsilon;<sub>0</sub>&epsilon;E<sup>2</sup>`)}, P = EB`, `B. ${M(`w = &epsilon;<sub>0</sub>&epsilon;E<sup>2</sup> = ${F('B<sup>2</sup>','&mu;<sub>0</sub>&mu;')}`)}, P = wv = EH`, `C. w<sub>e</sub> = 2w<sub>m</sub>, P = E/H`, `D. ${M(`w = &epsilon;<sub>0</sub>&epsilon;E<sup>2</sup>`)}, ${M(`P = ${F('w','v')}`)}`], ans: 1, exp: `Vì ${M(`w<sub>e</sub> = w<sub>m</sub> = ${F('1','2')}&epsilon;<sub>0</sub>&epsilon;E<sup>2</sup>`)} nên ${M(`w = 2w<sub>e</sub> = &epsilon;<sub>0</sub>&epsilon;E<sup>2</sup> = ${F('B<sup>2</sup>','&mu;<sub>0</sub>&mu;')}`)}; mật độ năng thông ${M(`P = wv = EH`)}.` }
+    ]
+  },
+
+  bkost20: {
+    title: 'Quiz Bài Tập Tính Nhanh Tuyển Chọn Từ Tài Liệu BKOST (20 câu)',
+    items: [
+      { q: 'Câu 1 [ID:5270]: Một thanh mảnh mang điện tích q = 2&middot;10<sup>&minus;7</sup> C phân bố đều. Cường độ điện trường tại điểm cách đều 2 đầu thanh R = 315 cm và cách trung điểm h = 10 cm là (k = 9&middot;10<sup>9</sup>):', opts: ['A. 6,094&middot;10<sup>3</sup> V/m', 'B. 5,904&middot;10<sup>3</sup> V/m', 'C. 5,144&middot;10<sup>3</sup> V/m', 'D. 5,714&middot;10<sup>3</sup> V/m'], ans: 3, exp: `Công thức nhanh BKOST: ${M(`E = ${F('kq','hR')} = ${F('9&middot;10<sup>9</sup> &times; 2&middot;10<sup>&minus;7</sup>', '0,10 &times; 3,15')} = 5,714&middot;10<sup>3</sup>&thinsp;V/m`)}.` },
+      { q: 'Câu 2 [ID:5271]: Hai điện tích điểm q<sub>1</sub> = &minus;q<sub>2</sub> = 4&middot;10<sup>&minus;8</sup> C đặt cách nhau d = 6 cm trong không khí. Dịch chuyển q<sub>2</sub> ra xa q<sub>1</sub> thêm a = 5 cm thì công của lực điện bằng:', opts: ['A. &minus;11,409&middot;10<sup>&minus;5</sup> J', 'B. &minus;10,909&middot;10<sup>&minus;5</sup> J', 'C. &minus;9,909&middot;10<sup>&minus;5</sup> J', 'D. &minus;9,409&middot;10<sup>&minus;5</sup> J'], ans: 1, exp: `${M(`A = kq<sub>1</sub>q<sub>2</sub>(${F('1','r<sub>1</sub>')} &minus; ${F('1','r<sub>2</sub>')}) = 9&middot;10<sup>9</sup>(&minus;16&middot;10<sup>&minus;16</sup>)(${F('1','0,06')} &minus; ${F('1','0,11')}) = &minus;10,909&middot;10<sup>&minus;5</sup>&thinsp;J`)}.` },
+      { q: 'Câu 3 [ID:5273]: Tại 3 đỉnh tam giác đều cạnh a có 3 điện tích điểm q. Cần đặt tại tâm tam giác điện tích q&prime; bằng bao nhiêu để toàn hệ cân bằng lực?', opts: [`A. ${M(`q&prime; = ${SQ('3')}q`)}`, `B. ${M(`q&prime; = &minus;${F('q', SQ('3'))}`)}`, `C. ${M(`q&prime; = ${F('q', SQ('3'))}`)}`, `D. ${M(`q&prime; = &minus;${SQ('3')}q`)}`], ans: 1, exp: `Cân bằng tại 1 đỉnh: ${M(`${F('3k|qq&prime;|','a<sup>2</sup>')} = ${F(SQ('3')+'kq<sup>2</sup>','a<sup>2</sup>')} &rArr; q&prime; = &minus;${F('q',SQ('3'))}`)}.` },
+      { q: 'Câu 4 [ID:5274]: Hai điện tích điểm q<sub>1</sub> = &minus;4q<sub>2</sub> (q<sub>1</sub> &lt; 0) đặt tại P, Q cách nhau l = 12 cm. Điểm M có cường độ điện trường bằng 0 cách q<sub>1</sub> là:', opts: ['A. 23,4 cm', 'B. 23,7 cm', 'C. 24 cm', 'D. 24,9 cm'], ans: 2, exp: `Trái dấu nên M nằm ngoài PQ, gần q<sub>2</sub> hơn: ${M(`${F('4','r<sub>1</sub><sup>2</sup>')} = ${F('1','(r<sub>1</sub>&minus;12)<sup>2</sup>')} &rArr; r<sub>1</sub> = 2(r<sub>1</sub>&minus;12) &rArr; r<sub>1</sub> = 24&thinsp;cm`)}.` },
+      { q: 'Câu 5 [ID:5277]: Quả cầu điện môi đặc bán kính R = 5 cm tích điện đều thể tích Q = 2,782&middot;10<sup>&minus;6</sup> C. Cường độ điện trường tại điểm M cách tâm r = 2,2 cm là:', opts: ['A. 4,698&middot;10<sup>6</sup> V/m', 'B. 4,398&middot;10<sup>6</sup> V/m', 'C. 4,598&middot;10<sup>6</sup> V/m', 'D. 4,498&middot;10<sup>6</sup> V/m'], ans: 1, exp: `Bên trong (r &lt; R): ${M(`E = ${F('kQr','R<sup>3</sup>')} = ${F('8,986&middot;10<sup>9</sup> &times; 2,782&middot;10<sup>&minus;6</sup> &times; 0,022', '(0,05)<sup>3</sup>')} &approx; 4,398&middot;10<sup>6</sup>&thinsp;V/m`)}.` },
+      { q: 'Câu 6 [ID:5291]: Khối cầu điện môi tâm O bán kính R tích điện đều theo thể tích, OM = r. Kết luận đúng là:', opts: ['A. E = 0; U<sub>OM</sub> = const với r &lt; R', 'B. E ~ ln(R/r) với r &gt; R', 'C. E ~ r; U<sub>OM</sub> ~ r<sup>2</sup> với r &lt; R', 'D. E ~ 1/r; U<sub>OM</sub> ~ 1/r<sup>2</sup> với r &gt; R'], ans: 2, exp: `Bên trong khối cầu đặc (r &lt; R): ${M(`E = ${F('&rho;r','3&epsilon;<sub>0</sub>&epsilon;')} &prop; r`)} &rArr; ${M(`U<sub>OM</sub> = ${OP('&int;','0','r')} E&thinsp;dr = ${F('&rho;r<sup>2</sup>','6&epsilon;<sub>0</sub>&epsilon;')} &prop; r<sup>2</sup>`)}.` },
+      { q: 'Câu 7 [ID:5302]: Tụ phẳng không khí nối với nguồn có hiệu điện thế không đổi. Đưa vào giữa hai bản một tấm kim loại dày d&prime; &lt; d. Điện tích của tụ điện sẽ:', opts: ['A. Không đổi', 'B. Tăng lên rồi trở lại ban đầu', 'C. Giảm đi', 'D. Tăng lên'], ans: 3, exp: `Điện dung mới ${M(`C&prime; = ${F('&epsilon;<sub>0</sub>S','d &minus; d&prime;')} &gt; C`)}. Vì nối nguồn (U = const) nên ${M(`Q = C&prime;U`)} <strong>tăng lên</strong>.` },
+      { q: 'Câu 8 [ID:5303]: Hai quả cầu kim loại R<sub>1</sub> = 4 cm, R<sub>2</sub> = 9 cm nối nhau bằng dây dẫn dài, tích tổng điện lượng Q = 13&middot;10<sup>&minus;8</sup> C. Điện tích quả cầu 1 là:', opts: ['A. 1,09&middot;10<sup>&minus;8</sup> C', 'B. 3,03&middot;10<sup>&minus;8</sup> C', 'C. 2,06&middot;10<sup>&minus;8</sup> C', 'D. 4&middot;10<sup>&minus;8</sup> C'], ans: 3, exp: `Đẳng thế ${M(`V<sub>1</sub> = V<sub>2</sub> &rArr; ${F('q<sub>1</sub>','R<sub>1</sub>')} = ${F('q<sub>2</sub>','R<sub>2</sub>')}`)} &rArr; ${M(`q<sub>1</sub> = Q${F('R<sub>1</sub>','R<sub>1</sub>+R<sub>2</sub>')} = 13&middot;10<sup>&minus;8</sup> &times; ${F('4','13')} = 4&middot;10<sup>&minus;8</sup>&thinsp;C`)}.` },
+      { q: 'Câu 9 [ID:5307]: Các bản cực tụ phẳng không khí (&epsilon; = 1) diện tích S hút nhau do tích điện &plusmn;q. Áp suất tĩnh điện tác dụng lên mỗi bản bằng:', opts: [`A. ${M(F('q<sup>2</sup>','&epsilon;<sub>0</sub>S'))}`, `B. ${M(`${F('1','2')}${F('q<sup>2</sup>','&epsilon;<sub>0</sub>S<sup>2</sup>')}`)}`, `C. ${M(F('q<sup>2</sup>','&epsilon;<sub>0</sub>S<sup>2</sup>'))}`, `D. ${M(`${F('1','2')}${F('q<sup>2</sup>','&epsilon;<sub>0</sub>S')}`)}`], ans: 1, exp: `Lực hút ${M(`F = ${F('W','d')} = ${F('q<sup>2</sup>','2&epsilon;<sub>0</sub>S')}`)} &rArr; áp suất ${M(`p = ${F('F','S')} = ${F('1','2')}${F('q<sup>2</sup>','&epsilon;<sub>0</sub>S<sup>2</sup>')}`)}.` },
+      { q: 'Câu 10 [ID:5310]: Ngắt tụ phẳng không khí (điện tích Q) khỏi nguồn rồi đưa khối điện môi &epsilon; = 6 lấp đầy giữa hai bản. Câu nào SAI?', opts: ['A. Điện tích ở hai bản cực không đổi', 'B. Trị số vectơ điện cảm D giảm đi 6 lần', 'C. Cường độ điện trường trong tụ giảm đi 6 lần', 'D. Hiệu điện thế giữa hai bản giảm đi 6 lần'], ans: 1, exp: `Ngắt nguồn &rArr; Q và &sigma; không đổi &rArr; ${M(`D = &sigma;`)} <strong>KHÔNG ĐỔI</strong>! Vậy câu B sai.` },
+      { q: 'Câu 11 [ID:5505]: Hai mặt phẳng song song cách nhau 12 cm lấp đầy điện môi &epsilon; = 4, hiệu điện thế U = 350 V (&epsilon;<sub>0</sub> = 8,86&middot;10<sup>&minus;12</sup>). Mật độ điện tích liên kết trên mặt điện môi là:', opts: ['A. 7,752&middot;10<sup>&minus;8</sup> C/m<sup>2</sup>', 'B. 8,331&middot;10<sup>&minus;8</sup> C/m<sup>2</sup>', 'C. 9,489&middot;10<sup>&minus;8</sup> C/m<sup>2</sup>', 'D. 6,594&middot;10<sup>&minus;8</sup> C/m<sup>2</sup>'], ans: 0, exp: `${M(`&sigma;&prime; = (&epsilon;&minus;1)&epsilon;<sub>0</sub>${F('U','d')} = 3 &times; 8,86&middot;10<sup>&minus;12</sup> &times; ${F('350','0,12')} = 7,752&middot;10<sup>&minus;8</sup>&thinsp;C/m<sup>2</sup>`)}.` },
+      { q: 'Câu 12 [ID:5341]: Dây dẫn uốn thành đa giác đều n cạnh nội tiếp đường tròn bán kính R, dòng điện I. Cường độ từ trường H tại tâm đa giác là:', opts: [`A. ${M(`H = ${F('nI','4&pi;R')}&thinsp;sin${F('&pi;','n')}`)}`, `B. ${M(`H = ${F('nI','2&pi;R')}&thinsp;tan${F('&pi;','n')}`)}`, `C. ${M(`H = ${F('nI','2&pi;R')}&thinsp;sin${F('&pi;','n')}`)}`, `D. ${M(`H = ${F('nI','4&pi;R')}&thinsp;tan${F('&pi;','n')}`)}`], ans: 1, exp: `Mỗi cạnh cách tâm ${M(`r<sub>0</sub> = R&thinsp;cos${F('&pi;','n')}`)} và góc nhìn ${M(F('&pi;','n'))} mỗi bên: ${M(`H = n&middot;${F('I','4&pi;r<sub>0</sub>')}&middot;2sin${F('&pi;','n')} = ${F('nI','2&pi;R')}&thinsp;tan${F('&pi;','n')}`)}.` },
+      { q: 'Câu 13 [ID:5342]: Dây dẫn hình trụ đặc dài vô hạn dòng I = 11 A, đường kính d = 2 cm (R = 1 cm). Cường độ từ trường tại điểm cách trục r = 0,4 cm là:', opts: ['A. 69,03 A/m', 'B. 70,03 A/m', 'C. 73,03 A/m', 'D. 68,03 A/m'], ans: 1, exp: `Bên trong dây (r &lt; R): ${M(`H = ${F('Ir','2&pi;R<sup>2</sup>')} = ${F('11 &times; 0,004', '2&pi; &times; (0,01)<sup>2</sup>')} &approx; 70,03&thinsp;A/m`)}.` },
+      { q: 'Câu 14 [ID:5347]: Ống dây thẳng rất dài quấn các vòng sít nhau bằng dây đường kính d = 0,9 mm, dòng I = 0,1 A. Để có H = 1000 A/m trong lòng ống thì số lớp dây cần cuốn là:', opts: ['A. 6 lớp', 'B. 7 lớp', 'C. 9 lớp', 'D. 12 lớp'], ans: 2, exp: `Mỗi lớp có ${M(`n<sub>1</sub> = ${F('1','d')}`)} vòng/m &rArr; ${M(`H = k${F('I','d')} &rArr; k = ${F('Hd','I')} = ${F('1000 &times; 0,9&middot;10<sup>&minus;3</sup>', '0,1')} = 9`)} lớp.` },
+      { q: 'Câu 15 [ID:5348]: Ống dây hình xuyến lõi sắt &mu;<sub>1</sub> = 150, dòng I<sub>1</sub> = 3 A. Thay bằng lõi &mu;<sub>2</sub> = 100, muốn cảm ứng từ B không đổi thì dòng điện phải bằng:', opts: ['A. 5,1 A', 'B. 4,3 A', 'C. 4,1 A', 'D. 4,5 A'], ans: 3, exp: `${M(`B = const &rArr; &mu;<sub>1</sub>I<sub>1</sub> = &mu;<sub>2</sub>I<sub>2</sub> &rArr; I<sub>2</sub> = ${F('150 &times; 3', '100')} = 4,5&thinsp;A`)}.` },
+      { q: 'Câu 16 [ID:5359]: Electron bay vuông góc vào từ trường đều B. Nhận xét nào sau đây là KHÔNG ĐÚNG?', opts: ['A. Chu kỳ quay tỷ lệ nghịch với vận tốc', 'B. Quỹ đạo là đường tròn', 'C. Bán kính quỹ đạo tỷ lệ thuận với vận tốc', 'D. Chu kỳ quay không phụ thuộc vận tốc'], ans: 0, exp: `${M(`T = ${F('2&pi;m','eB')}`)} không phụ thuộc v, nên phát biểu A sai.` },
+      { q: 'Câu 17 [ID:5363]: Điện trường E hướng theo trục Oz, từ trường B dọc trục Ox. Điện tích q &gt; 0 chuyển động dọc trục Oy với vận tốc v (bỏ qua trọng lực). Quỹ đạo hạt là thẳng khi:', opts: [`A. ${M(`v = ${F('EB','m')}`)}`, 'B. v = mEB', `C. ${M(`v = ${F('E','B')}`)}`, `D. ${M(`v = ${SQ(F('2EB','m'))}`)}`], ans: 2, exp: `Lực điện cân bằng lực Lorentz: ${M(`qE = qvB &rArr; v = ${F('E','B')}`)}.` },
+      { q: 'Câu 18 [ID:5714]: Ống dây N = 130 vòng, S = 1 cm<sup>2</sup> đặt trong B = 0,2 T hợp với trục ống góc 60&deg;. Cho từ trường giảm đều về 0 trong &Delta;t = 0,1 s. Suất điện động cảm ứng bằng:', opts: ['A. 12 mV', 'B. 12,5 mV', 'C. 14,5 mV', 'D. 13 mV'], ans: 3, exp: `${M(`|e<sub>c</sub>| = ${F('NBS&thinsp;cos60&deg;', '&Delta;t')} = ${F('130 &times; 0,2 &times; 10<sup>&minus;4</sup> &times; 0,5', '0,1')} = 13&thinsp;mV`)}.` },
+      { q: 'Câu 19 [ID:5721]: Vòng dây kín chuyển động từ vị trí (1) đến (2) hết thời gian &Delta;t<sub>1</sub> ở lần 1 và &Delta;t<sub>2</sub> = 2&Delta;t<sub>1</sub> ở lần 2. So sánh suất điện động &xi; và điện lượng q cảm ứng:', opts: ['A. &xi;<sub>1</sub> = 2&xi;<sub>2</sub>; 2q<sub>1</sub> = q<sub>2</sub>', 'B. 2&xi;<sub>1</sub> = &xi;<sub>2</sub>; q<sub>1</sub> = q<sub>2</sub>', 'C. &xi;<sub>1</sub> = &xi;<sub>2</sub>; q<sub>1</sub> = q<sub>2</sub>', 'D. &xi;<sub>1</sub> = 2&xi;<sub>2</sub>; q<sub>1</sub> = q<sub>2</sub>'], ans: 3, exp: `${M(`&xi; = ${F('|&Delta;&Phi;|','&Delta;t')} &rArr; &xi;<sub>1</sub> = 2&xi;<sub>2</sub>`)}, còn điện lượng ${M(`q = ${F('|&Delta;&Phi;|','R')}`)} không phụ thuộc thời gian &rArr; q<sub>1</sub> = q<sub>2</sub>.` },
+      { q: 'Câu 20 [ID:5790]: Mạch dao động LC có L = 4&middot;10<sup>&minus;6</sup> H, C = 10<sup>&minus;4</sup> F, U<sub>0</sub> = 125 V. Giá trị cực đại của từ thông gửi qua ống dây là:', opts: ['A. 248&middot;10<sup>&minus;5</sup> Wb', 'B. 253&middot;10<sup>&minus;5</sup> Wb', 'C. 251&middot;10<sup>&minus;5</sup> Wb', 'D. 250&middot;10<sup>&minus;5</sup> Wb'], ans: 3, exp: `${M(`I<sub>0</sub> = U<sub>0</sub>${SQ(F('C','L'))} = 125 &times; 5 = 625&thinsp;A &rArr; &Phi;<sub>0</sub> = LI<sub>0</sub> = 4&middot;10<sup>&minus;6</sup> &times; 625 = 250&middot;10<sup>&minus;5</sup>&thinsp;Wb`)}.` }
+    ]
+  }
+};
+
+let currentQuizItems = [];
+let currentQuizKey = 'official20251';
+let qScore = 0, qAnswered = 0;
+
+function selectQuizBank(key, btn) {
+  currentQuizKey = key;
+  document.querySelectorAll('#quizBankChips .chip').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (key === 'random15') {
+    const pool = [...quizBanks.official20251.items, ...quizBanks.theory20.items, ...quizBanks.bkost20.items];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    currentQuizItems = pool.slice(0, 15).map((item, idx) => ({ ...item, q: `Câu ${idx + 1}: ` + item.q.replace(/^Câu \d+[^:]*:\s*/, '') }));
+    document.getElementById('quizBankTitle').innerText = 'Đề Thi Thử Ngẫu Nhiên Tổng Hợp (15 câu)';
+  } else {
+    currentQuizItems = quizBanks[key].items;
+    document.getElementById('quizBankTitle').innerText = quizBanks[key].title;
+  }
+  renderQuiz();
+}
+
+function renderQuiz() {
+  qScore = 0; qAnswered = 0;
+  document.getElementById('scoreVal').innerText = '0';
+  document.getElementById('answeredVal').innerText = '0';
+  document.getElementById('totalVal').innerText = currentQuizItems.length;
+  const box = document.getElementById('quizContainer');
+  box.innerHTML = currentQuizItems.map((item, idx) => `
+    <div class="quiz-q" id="qcard-${idx}">
+      <div class="q-title">${item.q}</div>
+      <div class="opts">
+        ${item.opts.map((opt, oIdx) => `<button class="opt-btn" onclick="pickAns(${idx}, ${oIdx}, this)">${opt}</button>`).join('')}
+      </div>
+      <div class="explain" id="exp-${idx}"><strong>Lời giải nhanh:</strong> ${item.exp}</div>
+    </div>
+  `).join('');
+}
+
+function pickAns(qIdx, oIdx, btn) {
+  const card = document.getElementById('qcard-' + qIdx);
+  if (card.dataset.done) return;
+  card.dataset.done = '1';
+  qAnswered++;
+  const btns = card.querySelectorAll('.opt-btn');
+  const right = currentQuizItems[qIdx].ans;
+  btns[right].classList.add('correct');
+  if (oIdx === right) qScore++;
+  else btn.classList.add('wrong');
+  document.getElementById('exp-' + qIdx).style.display = 'block';
+  document.getElementById('scoreVal').innerText = qScore;
+  document.getElementById('answeredVal').innerText = qAnswered;
+}
+
+function revealAllExplain() {
+  currentQuizItems.forEach((item, idx) => {
+    const card = document.getElementById('qcard-' + idx);
+    const btns = card.querySelectorAll('.opt-btn');
+    btns[item.ans].classList.add('correct');
+    document.getElementById('exp-' + idx).style.display = 'block';
+  });
+}
+
+function resetCurrentQuiz() {
+  selectQuizBank(currentQuizKey, null);
+}
+
+// Keyboard shortcuts in Flashcard deck mode
+document.addEventListener('keydown', (e) => {
+  if (!document.getElementById('tab-flashcards').classList.contains('active') || fcMode !== 'deck') return;
+  if (document.activeElement.tagName === 'INPUT') return;
+  if (e.code === 'Space') { e.preventDefault(); flipDeck(); }
+  else if (e.code === 'ArrowRight') moveDeck(1);
+  else if (e.code === 'ArrowLeft') moveDeck(-1);
+});
+
+/* INIT ALL */
+renderTab1();
+initFormulaChips();
+renderFormulas();
+refreshFlashcards();
+renderEssay20251();
+selectQuizBank('official20251', document.querySelector('#quizBankChips .chip'));
+</script>
+</body>
+</html>
