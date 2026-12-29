@@ -568,6 +568,49 @@
     margin: 12px 0;
     text-align: center;
   }
+
+  /* CHAPTER REVIEW GRID */
+  .ch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 11px;
+    margin-bottom: 18px;
+  }
+  .ch-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.16s;
+    box-shadow: var(--shadow);
+  }
+  .ch-card:hover { border-color: var(--blue); transform: translateY(-1px); }
+  .ch-card.active {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    box-shadow: 0 4px 14px rgba(29, 78, 216, 0.16);
+  }
+  .ch-num { font-size: 0.76rem; font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: 0.04em; }
+  .ch-name { font-size: 0.96rem; font-weight: 700; color: var(--text); margin: 3px 0 6px; line-height: 1.3; }
+  .ch-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--text-soft); }
+  .sub-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .type-item {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+  }
+  .type-item h4 { margin: 0 0 6px; font-size: 0.96rem; color: var(--accent); }
 </style>
 </head>
 <body>
@@ -598,10 +641,11 @@
 <nav>
   <div class="container tabs">
     <button class="tab-btn active" onclick="showTab('tab-fast', this)">1. Chiến Thuật &amp; Bẫy HUST</button>
-    <button class="tab-btn" onclick="showTab('tab-formulas', this)">2. Sổ Tay Công Thức Phân Số</button>
-    <button class="tab-btn" onclick="showTab('tab-flashcards', this)">3. Flashcard 25 Câu Lý Thuyết</button>
-    <button class="tab-btn" onclick="showTab('tab-essay20251', this)">4. Tự Luận Đề 20251 (SVG)</button>
-    <button class="tab-btn" onclick="showTab('tab-quiz', this)">5. Luyện Quiz (55 Câu)</button>
+    <button class="tab-btn" onclick="showTab('tab-chapters', this)">2. Ôn Tập Riêng Từng Chương (6 Chương)</button>
+    <button class="tab-btn" onclick="showTab('tab-formulas', this)">3. Sổ Tay Công Thức Phân Số</button>
+    <button class="tab-btn" onclick="showTab('tab-flashcards', this)">4. Flashcard 25 Câu Lý Thuyết</button>
+    <button class="tab-btn" onclick="showTab('tab-essay20251', this)">5. Tự Luận Đề 20251 (SVG)</button>
+    <button class="tab-btn" onclick="showTab('tab-quiz', this)">6. Quiz Tổng Hợp (55 Câu)</button>
   </div>
 </nav>
 
@@ -641,7 +685,16 @@
     </div>
   </section>
 
-  <!-- ==================== TAB 2: SỔ TAY CÔNG THỨC PHÂN SỐ ==================== -->
+  <!-- ==================== TAB 2: ÔN TẬP RIÊNG TỪNG CHƯƠNG (6 CHƯƠNG BKOST) ==================== -->
+  <section id="tab-chapters" class="section">
+    <div class="callout c-tip" style="margin-top:0; margin-bottom:14px;">
+      <strong>📚 Học cuốn chiếu từng chương chuẩn tài liệu BKOST (70 trang):</strong> Chọn 1 chương bên dưới để ôn trọn gói <strong>(A) Lý thuyết &amp; Công thức phân số</strong> &rarr; <strong>(B) Dạng bài tập &amp; Mẹo giải nhanh</strong> &rarr; <strong>(C) Trắc nghiệm tự luyện riêng của chương (53 câu có lời giải chi tiết)</strong>.
+    </div>
+    <div class="ch-grid" id="chapterGrid"></div>
+    <div id="chapterWorkspace"></div>
+  </section>
+
+  <!-- ==================== TAB 3: SỔ TAY CÔNG THỨC PHÂN SỐ ==================== -->
   <section id="tab-formulas" class="section">
     <div class="toolbar">
       <input type="text" id="formulaSearch" class="search-box" placeholder="Tìm nhanh công thức (VD: cung tròn, trụ đặc, đinh ốc, tụ cầu, khoét lỗ, đĩa quay, Maxwell, tắt dần...)" oninput="renderFormulas()">
@@ -1758,8 +1811,442 @@ document.addEventListener('keydown', (e) => {
   else if (e.code === 'ArrowLeft') moveDeck(-1);
 });
 
+/* =========================================================================
+   TAB 2: ÔN TẬP RIÊNG TỪNG CHƯƠNG (THEO TRỌN BỘ 6 CHƯƠNG BKOST)
+   ========================================================================= */
+const chapterData = [
+  {
+    id: 'c1', num: 'Chương 1', code: 'GQKPPY0V',
+    title: 'Trường Tĩnh Điện',
+    desc: 'Coulomb, Cường độ E, Đường sức, Điện thế V, Mặt đẳng thế, Công lực điện',
+    theory: `
+      <h3>1. Định luật Coulomb &amp; Cường độ điện trường</h3>
+      <div class="fbox">
+        <span class="fitem">F = ${F('|q<sub>1</sub>q<sub>2</sub>|', '4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>2</sup>')} = ${F('k|q<sub>1</sub>q<sub>2</sub>|', '&epsilon;r<sup>2</sup>')}</span>
+        <span class="fitem">${V('E')} = ${F(V('F'), 'q<sub>0</sub>')}</span>
+        <span class="fitem">E<sub>điểm</sub> = ${F('k|q|', '&epsilon;r<sup>2</sup>')}</span>
+        <span class="fitem">Chồng chất: ${V('E')} = ${OP('&Sigma;','i')} ${V('E')}<sub>i</sub></span>
+      </div>
+      <h3>2. Cường độ điện trường các hệ đối xứng đặc biệt</h3>
+      <table>
+        <tr><th>Hệ tích điện</th><th>Biểu thức cường độ điện trường E</th></tr>
+        <tr><td>Dây thẳng (trụ rỗng) dài vô hạn mật độ &lambda;</td><td>${M(`E = ${F('&lambda;', '2&pi;&epsilon;<sub>0</sub>&epsilon;r')} = ${F('2k&lambda;', '&epsilon;r')}`)}</td></tr>
+        <tr><td>Mặt phẳng rộng vô hạn mật độ &sigma;</td><td>${M(`E = ${F('&sigma;', '2&epsilon;<sub>0</sub>&epsilon;')}`)} <em>(đều, không phụ thuộc khoảng cách)</em></td></tr>
+        <tr><td>Đĩa tròn bán kính R, mật độ &sigma; (trên trục cách h)</td><td>${M(`E = ${F('&sigma;', '2&epsilon;<sub>0</sub>&epsilon;')}(1 &minus; ${F('1', SQ('1 + '+F('R<sup>2</sup>','h<sup>2</sup>')))})`)}</td></tr>
+        <tr><td>Vành tròn bán kính R, điện tích q (trên trục cách h)</td><td>${M(`E = ${F('qh', '4&pi;&epsilon;<sub>0</sub>&epsilon;(R<sup>2</sup> + h<sup>2</sup>)<sup>3/2</sup>')}`)}</td></tr>
+        <tr><td>Quả cầu đặc tích điện đều Q, bán kính R</td><td>${SYS([`Trong (r &lt; R): &nbsp; E = ${F('qr', '4&pi;&epsilon;<sub>0</sub>&epsilon;R<sup>3</sup>')}`, `Ngoài (r &gt; R): &nbsp; E = ${F('q', '4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>2</sup>')}`])} <em>(Cầu rỗng: bên trong E = 0)</em></td></tr>
+        <tr><td>Ống trụ đặc tích điện đều mật độ dài &lambda;, bán kính R</td><td>${SYS([`Trong (r &lt; R): &nbsp; E = ${F('&lambda;r', '2&pi;&epsilon;<sub>0</sub>&epsilon;R<sup>2</sup>')}`, `Ngoài (r &gt; R): &nbsp; E = ${F('&lambda;', '2&pi;&epsilon;<sub>0</sub>&epsilon;r')}`])} <em>(Trụ rỗng: bên trong E = 0)</em></td></tr>
+      </table>
+      <h3>3. Đường sức, Điện thế, Hiệu điện thế &amp; Công lực điện</h3>
+      <div class="fbox">
+        <span class="fitem">V<sub>điểm</sub> = ${F('q', '4&pi;&epsilon;<sub>0</sub>&epsilon;r')}</span>
+        <span class="fitem">${V('E')} = &minus;${V('grad')}&thinsp;V</span>
+        <span class="fitem">U<sub>cầu</sub> = ${F('Q(R<sub>2</sub>&minus;R<sub>1</sub>)', '4&pi;&epsilon;<sub>0</sub>&epsilon;R<sub>1</sub>R<sub>2</sub>')}</span>
+        <span class="fitem">U<sub>trụ</sub> = ${F('&lambda;', '2&pi;&epsilon;<sub>0</sub>&epsilon;')}ln${F('R<sub>2</sub>', 'R<sub>1</sub>')}</span>
+        <span class="fitem">A<sub>AB</sub> = q(V<sub>A</sub> &minus; V<sub>B</sub>) = q${OP('&int;','r<sub>A</sub>','r<sub>B</sub>')} E&thinsp;dr</span>
+      </div>
+      <div class="callout c-note"><strong>Lưu ý sửa lỗi tài liệu gốc:</strong> Bên trong mặt cầu rỗng bán kính R tích điện q có ${M(`E = 0`)} nhưng điện thế <strong>KHÔNG bằng 0</strong> mà bằng hằng số: ${M(`V<sub>trong</sub> = V<sub>mặt</sub> = ${F('q', '4&pi;&epsilon;<sub>0</sub>&epsilon;R')}`)}.</div>
+    `,
+    types: `
+      <div class="type-item"><h4>Dạng 1: Hai quả cầu treo bằng dây trong chất điện môi (&rho;<sub>1</sub>, &epsilon;) giữ nguyên góc lệch</h4>
+        <div class="fbox"><span class="fitem">&rho;<sub>quả cầu</sub> = ${F('&epsilon;&rho;<sub>1</sub>', '&epsilon; &minus; 1')}</span></div>
+      </div>
+      <div class="type-item"><h4>Dạng 2: Hạt mang điện rơi tự do có lực cản không khí (v<sub>1</sub> không điện trường, v<sub>2</sub> có điện trường E)</h4>
+        <div class="fbox"><span class="fitem">q = ${F('mg', 'E')}(1 &minus; ${F('v<sub>2</sub>', 'v<sub>1</sub>')})</span></div>
+      </div>
+      <div class="type-item"><h4>Dạng 3: Nửa vòng xuyến, Thanh hữu hạn trên trung trực &amp; Mặt phẳng khoét lỗ tròn</h4>
+        <div class="fbox">
+          <span class="fitem"><span class="lbl">Lực tại tâm nửa vòng xuyến:</span> F = ${F('qQ', '2&pi;<sup>2</sup>&epsilon;<sub>0</sub>&epsilon;R<sup>2</sup>')}</span>
+          <span class="fitem"><span class="lbl">Thanh hữu hạn (cách trung điểm h, cách 2 đầu R):</span> E = ${F('q', '4&pi;&epsilon;<sub>0</sub>&epsilon;hR')}</span>
+          <span class="fitem"><span class="lbl">Mặt phẳng khoét lỗ bán kính a (cách tâm lỗ b):</span> E = ${F('&sigma;', '2&epsilon;<sub>0</sub>&epsilon;' + SQ('1 + ' + F('a<sup>2</sup>','b<sup>2</sup>')))}</span>
+        </div>
+      </div>
+      <div class="type-item"><h4>Dạng 4: Thanh / Đĩa kim loại quay đều với vận tốc góc &omega; (lực quán tính ly tâm)</h4>
+        <div class="fbox">
+          <span class="fitem"><span class="lbl">Giữa tâm (0) và mép (R):</span> U = ${F('m<sub>e</sub>&omega;<sup>2</sup>R<sup>2</sup>', '2|e|')}</span>
+          <span class="fitem"><span class="lbl">Giữa r<sub>1</sub> và r<sub>2</sub>:</span> U<sub>12</sub> = ${F('m<sub>e</sub>&omega;<sup>2</sup>(r<sub>2</sub><sup>2</sup> &minus; r<sub>1</sub><sup>2</sup>)', '2|e|')}</span>
+        </div>
+      </div>
+    `,
+    quiz: [
+      { q: `Câu 1 [ID:5270]: Thanh mảnh mang điện tích q = 2&middot;10<sup>&minus;7</sup> C phân bố đều. Cường độ điện trường tại điểm cách đều 2 đầu thanh R = 315 cm và cách trung điểm h = 10 cm là (k = 9&middot;10<sup>9</sup>):`, opts: ['A. 6,094&middot;10<sup>3</sup> V/m', 'B. 5,904&middot;10<sup>3</sup> V/m', 'C. 5,144&middot;10<sup>3</sup> V/m', 'D. 5,714&middot;10<sup>3</sup> V/m'], ans: 3, exp: `${M(`E = ${F('kq','hR')} = ${F('9&middot;10<sup>9</sup> &times; 2&middot;10<sup>&minus;7</sup>', '0,10 &times; 3,15')} = 5,714&middot;10<sup>3</sup>&thinsp;V/m`)}.` },
+      { q: `Câu 2 [ID:5271]: Hai điện tích điểm q<sub>1</sub> = &minus;q<sub>2</sub> = 4&middot;10<sup>&minus;8</sup> C cách nhau d = 6 cm trong không khí. Dịch chuyển q<sub>2</sub> xa q<sub>1</sub> thêm a = 5 cm thì công của lực điện bằng:`, opts: ['A. &minus;11,409&middot;10<sup>&minus;5</sup> J', 'B. &minus;10,909&middot;10<sup>&minus;5</sup> J', 'C. &minus;9,909&middot;10<sup>&minus;5</sup> J', 'D. &minus;9,409&middot;10<sup>&minus;5</sup> J'], ans: 1, exp: `${M(`A = kq<sub>1</sub>q<sub>2</sub>(${F('1','r<sub>1</sub>')} &minus; ${F('1','r<sub>2</sub>')}) = 9&middot;10<sup>9</sup>(&minus;16&middot;10<sup>&minus;16</sup>)(${F('1','0,06')} &minus; ${F('1','0,11')}) = &minus;10,909&middot;10<sup>&minus;5</sup>&thinsp;J`)}.` },
+      { q: `Câu 3 [ID:5272]: Vòng dây tròn bán kính a = 5 cm tích điện đều q. Cường độ điện trường trên trục cách tâm b = 10 cm là E = 3,22&middot;10<sup>4</sup> V/m. Điện tích q bằng:`, opts: ['A. 4,62&middot;10<sup>&minus;8</sup> C', 'B. 5,57&middot;10<sup>&minus;8</sup> C', 'C. 5&middot;10<sup>&minus;8</sup> C', 'D. 4,81&middot;10<sup>&minus;8</sup> C'], ans: 2, exp: `${M(`q = ${F('E(a<sup>2</sup>+b<sup>2</sup>)<sup>3/2</sup>', 'kb')} = ${F('3,22&middot;10<sup>4</sup> &times; (0,05<sup>2</sup>+0,1<sup>2</sup>)<sup>3/2</sup>', '9&middot;10<sup>9</sup> &times; 0,1')} = 5,00&middot;10<sup>&minus;8</sup>&thinsp;C`)}.` },
+      { q: `Câu 4 [ID:5273]: Tại 3 đỉnh tam giác đều cạnh a đặt 3 điện tích q. Đặt tại tâm tam giác điện tích q&prime; bằng bao nhiêu để hệ cân bằng lực?`, opts: [`A. ${M(`q&prime; = ${SQ('3')}q`)}`, `B. ${M(`q&prime; = &minus;${F('q', SQ('3'))}`)}`, `C. ${M(`q&prime; = ${F('q', SQ('3'))}`)}`, `D. ${M(`q&prime; = &minus;${SQ('3')}q`)}`], ans: 1, exp: `Khoảng cách tâm–đỉnh là ${M(F('a',SQ('3')))}: ${M(`${F('3k|qq&prime;|','a<sup>2</sup>')} = ${F(SQ('3')+'kq<sup>2</sup>','a<sup>2</sup>')} &rArr; q&prime; = &minus;${F('q',SQ('3'))}`)}.` },
+      { q: `Câu 5 [ID:5274]: Hai điện tích q<sub>1</sub> = &minus;4q<sub>2</sub> (q<sub>1</sub> &lt; 0) đặt tại P, Q cách nhau l = 12 cm. Điểm M có điện trường triệt tiêu cách q<sub>1</sub> là:`, opts: ['A. 23,4 cm', 'B. 23,7 cm', 'C. 24 cm', 'D. 24,9 cm'], ans: 2, exp: `Trái dấu nên nằm ngoài PQ, gần q<sub>2</sub> hơn: ${M(`${F('4','r<sub>1</sub><sup>2</sup>')} = ${F('1','(r<sub>1</sub>&minus;12)<sup>2</sup>')} &rArr; r<sub>1</sub> = 24&thinsp;cm`)}.` },
+      { q: `Câu 6 [ID:5276]: Tìm lực tác dụng lên điện tích điểm q = ${M(`${F('5','3')}&middot;10<sup>&minus;9</sup>`)} C đặt ở tâm nửa vòng xuyến bán kính r<sub>0</sub> = 5 cm tích điện đều Q = 3&middot;10<sup>&minus;7</sup> C (chân không):`, opts: ['A. 1,14&middot;10<sup>&minus;3</sup> N', 'B. 2,24&middot;10<sup>&minus;3</sup> N', 'C. 3,14&middot;10<sup>&minus;3</sup> N', 'D. 1,42&middot;10<sup>&minus;3</sup> N'], ans: 0, exp: `${M(`F = ${F('qQ', '2&pi;<sup>2</sup>&epsilon;<sub>0</sub>r<sub>0</sub><sup>2</sup>')} = ${F('(5/3)&middot;10<sup>&minus;9</sup> &times; 3&middot;10<sup>&minus;7</sup>', '2&pi;<sup>2</sup> &times; 8,86&middot;10<sup>&minus;12</sup> &times; 0,05<sup>2</sup>')} &approx; 1,14&middot;10<sup>&minus;3</sup>&thinsp;N`)}.` },
+      { q: `Câu 7 [ID:5277]: Quả cầu đặc đồng tính bán kính R = 5 cm tích điện đều Q = 2,782&middot;10<sup>&minus;6</sup> C. Cường độ điện trường cách tâm r = 2,2 cm là:`, opts: ['A. 4,698&middot;10<sup>6</sup> V/m', 'B. 4,398&middot;10<sup>6</sup> V/m', 'C. 4,598&middot;10<sup>6</sup> V/m', 'D. 4,498&middot;10<sup>6</sup> V/m'], ans: 1, exp: `${M(`E = ${F('Qr', '4&pi;&epsilon;<sub>0</sub>R<sup>3</sup>')} = ${F('2,782&middot;10<sup>&minus;6</sup> &times; 0,022', '4 &times; 3,14 &times; 8,86&middot;10<sup>&minus;12</sup> &times; 0,05<sup>3</sup>')} &approx; 4,398&middot;10<sup>6</sup>&thinsp;V/m`)}.` },
+      { q: `Câu 8 [ID:5278]: Mặt phẳng vô hạn mật độ &sigma; = 4&middot;10<sup>&minus;9</sup> C/cm<sup>2</sup> và quả cầu cùng dấu m = 1 g, q = 10<sup>&minus;9</sup> C treo bằng sợi dây. Góc lệch dây so với phương thẳng đứng là:`, opts: ['A. 16&deg;', 'B. 13&deg;', 'C. 24&deg;', 'D. 10&deg;'], ans: 1, exp: `Đổi &sigma; = 4&middot;10<sup>&minus;5</sup> C/m<sup>2</sup> &rArr; ${M(`tan&alpha; = ${F('q&sigma;', '2&epsilon;<sub>0</sub>mg')} = ${F('10<sup>&minus;9</sup> &times; 4&middot;10<sup>&minus;5</sup>', '2 &times; 8,86&middot;10<sup>&minus;12</sup> &times; 10<sup>&minus;3</sup> &times; 9,8')} &approx; 0,230 &rArr; &alpha; &approx; 13&deg;`)}.` },
+      { q: `Câu 9 [ID:5279]: Hạt bụi q<sub>2</sub> = &minus;1,7&middot;10<sup>&minus;16</sup> C cách dây thẳng dài 150 cm (mang q<sub>1</sub> = 2&middot;10<sup>&minus;7</sup> C) khoảng r = 0,4 cm gần trung trực. Lực tác dụng lên hạt bụi là:`, opts: ['A. 2&middot;10<sup>&minus;10</sup> N', 'B. 1&middot;10<sup>&minus;10</sup> N', 'C. 3&middot;10<sup>&minus;10</sup> N', 'D. 5&middot;10<sup>&minus;10</sup> N'], ans: 1, exp: `Vì r &Lt; l coi dây dài vô hạn: ${M(`&lambda; = ${F('q<sub>1</sub>','l')} = ${F('2&middot;10<sup>&minus;7</sup>','1,5')}`)} &rArr; ${M(`F = |q<sub>2</sub>|${F('2k&lambda;','r')} = 1,7&middot;10<sup>&minus;16</sup> &times; ${F('2 &times; 9&middot;10<sup>9</sup> &times; 2&middot;10<sup>&minus;7</sup>', '1,5 &times; 0,004')} &approx; 1,02&middot;10<sup>&minus;10</sup>&thinsp;N`)}.` },
+      { q: `Câu 10 [ID:5281]: Tụ điện trụ bán kính R<sub>1</sub> = 1 cm, R<sub>2</sub> = 2 cm, hiệu điện thế U = 400 V. Cường độ điện trường cách trục r = 1,5 cm bằng:`, opts: ['A. 40,452 kV/m', 'B. 38,472 kV/m', 'C. 35,502 kV/m', 'D. 39,462 kV/m'], ans: 1, exp: `${M(`E = ${F('U', 'r&thinsp;ln('+F('R<sub>2</sub>','R<sub>1</sub>')+')')} = ${F('400', '0,015 &times; ln(2)')} &approx; 38,472&thinsp;kV/m`)}.` },
+      { q: `Câu 11 [ID:5282]: Thanh đồng dài l quay đều tốc độ &omega; quanh 1 đầu. Đặt ${M(`U = ${F('m&omega;<sup>2</sup>l<sup>2</sup>','e')}`)}. Hiệu điện thế giữa đầu trong và điểm giữa thanh bằng:`, opts: [`A. ${M(F('U','2'))}`, `B. ${M(F('4U','9'))}`, `C. ${M(F('U','8'))}`, `D. ${M(F('3U','8'))}`], ans: 2, exp: `Tại điểm giữa r = l/2: ${M(`&Delta;V = ${F('m&omega;<sup>2</sup>(l/2)<sup>2</sup>', '2e')} = ${F('m&omega;<sup>2</sup>l<sup>2</sup>', '8e')} = ${F('U','8')}`)}.` },
+      { q: `Câu 12 [ID:5291]: Khối cầu điện môi tâm O bán kính R tích điện đều theo thể tích, OM = r. Kết luận nào đúng?`, opts: ['A. E = 0; U<sub>OM</sub> = const với r &lt; R', 'B. E ~ ln(R/r) với r &gt; R', 'C. E ~ r; U<sub>OM</sub> ~ r<sup>2</sup> với r &lt; R', 'D. E ~ 1/r; U<sub>OM</sub> ~ 1/r<sup>2</sup> với r &gt; R'], ans: 2, exp: `Trong khối cầu đặc (r &lt; R): ${M(`E = ${F('&rho;r','3&epsilon;<sub>0</sub>&epsilon;')} &prop; r`)} &rArr; ${M(`U<sub>OM</sub> = ${OP('&int;','0','r')} E&thinsp;dr = ${F('&rho;r<sup>2</sup>','6&epsilon;<sub>0</sub>&epsilon;')} &prop; r<sup>2</sup>`)}.` }
+    ]
+  },
+
+  {
+    id: 'c2', num: 'Chương 2', code: 'ES7XWHCQ',
+    title: 'Vật Dẫn & Tụ Điện',
+    desc: 'Cân bằng tĩnh điện, Điện hưởng, Tụ phẳng/cầu/trụ, Electron trong tụ, Năng lượng',
+    theory: `
+      <h3>1. Vật dẫn cân bằng tĩnh điện &amp; Hiện tượng điện hưởng</h3>
+      <ul>
+        <li>Điều kiện cân bằng: ${M(`${V('E')}<sub>trong</sub> = ${V('0')}`)}, trên bề mặt ${M(`${V('E')} &perp;`)} bề mặt. Vật dẫn là <strong>khối đẳng thế</strong> và điện tích chỉ phân bố ở <strong>bề mặt ngoài</strong>.</li>
+        <li><strong>Định lý các phần tử tương ứng:</strong> ${M(`&Delta;q = &minus;&Delta;q&prime;`)}. <em>Điện hưởng 1 phần:</em> ${M(`|q&prime;| &lt; |q|`)}. <em>Điện hưởng toàn phần:</em> ${M(`|q&prime;| = |q|`)}.</li>
+      </ul>
+      <h3>2. Điện dung tụ điện, Ghép tụ &amp; Lực hút bản tụ</h3>
+      <div class="fbox">
+        <span class="fitem">C = ${F('Q','U')}</span>
+        <span class="fitem"><span class="lbl">Phẳng:</span> C = ${F('&epsilon;<sub>0</sub>&epsilon;S','d')}</span>
+        <span class="fitem"><span class="lbl">Cầu 1 mặt:</span> C = 4&pi;&epsilon;<sub>0</sub>&epsilon;R</span>
+        <span class="fitem"><span class="lbl">Cầu 2 mặt:</span> C = 4&pi;&epsilon;<sub>0</sub>&epsilon;${F('R<sub>1</sub>R<sub>2</sub>','R<sub>2</sub>&minus;R<sub>1</sub>')}</span>
+        <span class="fitem"><span class="lbl">Trụ:</span> C = ${F('2&pi;&epsilon;<sub>0</sub>&epsilon;h','ln('+F('R<sub>2</sub>','R<sub>1</sub>')+')')}</span>
+      </div>
+      <div class="fbox">
+        <span class="fitem"><span class="lbl">Nối tiếp:</span> ${F('1','C')} = ${OP('&Sigma;')} ${F('1','C<sub>i</sub>')}</span>
+        <span class="fitem"><span class="lbl">Song song:</span> C = ${OP('&Sigma;')} C<sub>i</sub></span>
+        <span class="fitem"><span class="lbl">Lực hút 2 bản:</span> F = ${F('W','d')} = ${F('&epsilon;<sub>0</sub>&epsilon;SU<sup>2</sup>','2d<sup>2</sup>')}</span>
+        <span class="fitem"><span class="lbl">Áp suất tĩnh điện:</span> p = ${F('F','S')} = ${F('q<sup>2</sup>','2&epsilon;<sub>0</sub>&epsilon;S<sup>2</sup>')}</span>
+      </div>
+    `,
+    types: `
+      <div class="type-item"><h4>Dạng 1: Công &amp; Vận tốc electron bay từ r<sub>A</sub> &rarr; r<sub>B</sub> trong tụ trụ / tụ cầu (hiệu điện thế U)</h4>
+        <div class="fbox">
+          <span class="fitem"><span class="lbl">Tụ trụ:</span> A = ${F('eU&thinsp;ln('+F('r<sub>A</sub>','r<sub>B</sub>')+')', 'ln('+F('R<sub>2</sub>','R<sub>1</sub>')+')')}, &nbsp; v = ${SQ(F('2eU&thinsp;ln('+F('r<sub>A</sub>','r<sub>B</sub>')+')', 'm&thinsp;ln('+F('R<sub>2</sub>','R<sub>1</sub>')+')'))}</span>
+          <span class="fitem"><span class="lbl">Tụ cầu:</span> A = ${F('eUR<sub>1</sub>R<sub>2</sub>(r<sub>A</sub>&minus;r<sub>B</sub>)', '(R<sub>2</sub>&minus;R<sub>1</sub>)r<sub>A</sub>r<sub>B</sub>')}, &nbsp; v = ${SQ(F('2|A|','m'))}</span>
+        </div>
+      </div>
+      <div class="type-item"><h4>Dạng 2: Năng lượng điện trường bên trong &amp; bên ngoài quả cầu điện môi bán kính R</h4>
+        <div class="fbox">
+          <span class="fitem"><span class="lbl">Bên trong:</span> W<sub>tr</sub> = ${F('Q<sup>2</sup>', '40&pi;&epsilon;<sub>0</sub>&epsilon;R')} = ${F('kQ<sup>2</sup>', '10&epsilon;R')}</span>
+          <span class="fitem"><span class="lbl">Bên ngoài:</span> W<sub>ng</sub> = ${F('Q<sup>2</sup>', '8&pi;&epsilon;<sub>0</sub>&epsilon;R')} = ${F('kQ<sup>2</sup>', '2&epsilon;R')}</span>
+        </div>
+      </div>
+      <div class="type-item"><h4>Dạng 3: Tụ cầu / Tụ trụ một nửa chứa điện môi &epsilon;, nửa còn lại là không khí</h4>
+        <div class="fbox">
+          <span class="fitem">C = ${F('1','2')}C<sub>0</sub>(&epsilon; + 1)</span>
+          <span class="fitem"><span class="lbl">Cầu:</span> C = ${F('2&pi;&epsilon;<sub>0</sub>(&epsilon;+1)R<sub>1</sub>R<sub>2</sub>', 'R<sub>2</sub>&minus;R<sub>1</sub>')}</span>
+          <span class="fitem"><span class="lbl">Trụ:</span> C = ${F('&pi;&epsilon;<sub>0</sub>(&epsilon;+1)l', 'ln('+F('R<sub>2</sub>','R<sub>1</sub>')+')')}</span>
+        </div>
+      </div>
+    `,
+    quiz: [
+      { q: `Câu 1 [ID:5302]: Tụ phẳng không khí nối nguồn U không đổi. Đưa vào giữa 2 bản một tấm kim loại dày d&prime; &lt; d. Điện tích của tụ điện sẽ:`, opts: ['A. Không đổi', 'B. Tăng lên rồi trở lại ban đầu', 'C. Giảm đi', 'D. Tăng lên'], ans: 3, exp: `Khoảng cách hiệu dụng giảm còn d &minus; d&prime; &rArr; ${M(`C&prime; = ${F('&epsilon;<sub>0</sub>S','d&minus;d&prime;')} &gt; C`)}. Vì U = const nên Q = C&prime;U <strong>tăng lên</strong>.` },
+      { q: `Câu 2 [ID:5303]: Hai quả cầu kim loại R<sub>1</sub> = 4 cm, R<sub>2</sub> = 9 cm nối nhau bằng dây dẫn dài, tích tổng điện lượng Q = 13&middot;10<sup>&minus;8</sup> C. Điện tích quả cầu 1 là:`, opts: ['A. 1,09&middot;10<sup>&minus;8</sup> C', 'B. 3,03&middot;10<sup>&minus;8</sup> C', 'C. 2,06&middot;10<sup>&minus;8</sup> C', 'D. 4&middot;10<sup>&minus;8</sup> C'], ans: 3, exp: `Đẳng thế ${M(`V<sub>1</sub> = V<sub>2</sub> &rArr; ${F('q<sub>1</sub>','R<sub>1</sub>')} = ${F('q<sub>2</sub>','R<sub>2</sub>')}`)} &rArr; ${M(`q<sub>1</sub> = Q${F('R<sub>1</sub>','R<sub>1</sub>+R<sub>2</sub>')} = 13&middot;10<sup>&minus;8</sup> &times; ${F('4','13')} = 4&middot;10<sup>&minus;8</sup>&thinsp;C`)}.` },
+      { q: `Câu 3 [ID:5304]: Tụ điện trụ bán kính R<sub>1</sub> = 1 cm, R<sub>2</sub> = 2 cm, hiệu điện thế U = 400 V. Cường độ điện trường cách trục r = 1,5 cm là:`, opts: ['A. 38,472 kV/m', 'B. 39,462 kV/m', 'C. 40,452 kV/m', 'D. 41,442 kV/m'], ans: 0, exp: `${M(`E = ${F('U', 'r&thinsp;ln(R<sub>2</sub>/R<sub>1</sub>)')} = ${F('400', '0,015 &times; ln(2)')} &approx; 38,472&thinsp;kV/m`)}.` },
+      { q: `Câu 4 [ID:5305]: Tụ phẳng S = 120 cm<sup>2</sup>, d = 0,5 cm, điện môi &epsilon; = 2, tích đến U = 300 V. Phóng hết điện qua R = 100 &Omega; thì nhiệt lượng tỏa ra trên R bằng (&epsilon;<sub>0</sub> = 8,86&middot;10<sup>&minus;12</sup>):`, opts: ['A. 1,814&middot;10<sup>&minus;6</sup> J', 'B. 1,964&middot;10<sup>&minus;6</sup> J', 'C. 1,764&middot;10<sup>&minus;6</sup> J', 'D. 1,914&middot;10<sup>&minus;6</sup> J'], ans: 3, exp: `${M(`Q<sub>nhiệt</sub> = W<sub>e</sub> = ${F('&epsilon;<sub>0</sub>&epsilon;SU<sup>2</sup>','2d')} = ${F('8,86&middot;10<sup>&minus;12</sup> &times; 2 &times; 120&middot;10<sup>&minus;4</sup> &times; 300<sup>2</sup>', '2 &times; 0,005')} = 1,914&middot;10<sup>&minus;6</sup>&thinsp;J`)}.` },
+      { q: `Câu 5 [ID:5306]: Tụ phẳng không khí S = 100 cm<sup>2</sup>, d = 0,5 cm, hiệu điện thế U = 300 V. Lực hút tĩnh điện giữa 2 bản bằng:`, opts: ['A. 2,575&middot;10<sup>&minus;4</sup> N', 'B. 1,595&middot;10<sup>&minus;4</sup> N', 'C. 0,125&middot;10<sup>&minus;4</sup> N', 'D. 1,105&middot;10<sup>&minus;4</sup> N'], ans: 1, exp: `${M(`F = ${F('W','d')} = ${F('&epsilon;<sub>0</sub>SU<sup>2</sup>','2d<sup>2</sup>')} = ${F('8,86&middot;10<sup>&minus;12</sup> &times; 10<sup>&minus;2</sup> &times; 300<sup>2</sup>', '2 &times; 0,005<sup>2</sup>')} = 1,595&middot;10<sup>&minus;4</sup>&thinsp;N`)}.` },
+      { q: `Câu 6 [ID:5307]: Các bản cực tụ phẳng không khí (&epsilon; = 1) diện tích S hút nhau do tích điện &plusmn;q. Áp suất tĩnh điện bằng:`, opts: [`A. ${M(F('q<sup>2</sup>','&epsilon;<sub>0</sub>S'))}`, `B. ${M(`${F('1','2')}${F('q<sup>2</sup>','&epsilon;<sub>0</sub>S<sup>2</sup>')}`)}`, `C. ${M(F('q<sup>2</sup>','&epsilon;<sub>0</sub>S<sup>2</sup>'))}`, `D. ${M(`${F('1','2')}${F('q<sup>2</sup>','&epsilon;<sub>0</sub>S')}`)}`], ans: 1, exp: `${M(`p = ${F('F','S')} = ${F('1','2')}${F('q<sup>2</sup>','&epsilon;<sub>0</sub>S<sup>2</sup>')}`)}.` },
+      { q: `Câu 7 [ID:5308]: Một pin, một tụ điện C, một điện kế số 0 (G) và khóa K mắc nối tiếp thành mạch kín. Khi đóng khóa K thì kim điện kế sẽ:`, opts: ['A. Quay một góc rồi trở về số không', 'B. Quay đi quay lại quanh số không', 'C. Quay một góc rồi đứng yên ở đó', 'D. Đứng yên'], ans: 0, exp: `Khi đóng K, xuất hiện dòng điện nạp tụ làm kim lệch một góc; khi tụ tích đầy điện (U<sub>C</sub> = E<sub>pin</sub>), dòng về 0 nên kim trở về số 0.` },
+      { q: `Câu 8 [ID:5309]: Tụ điện cầu bán kính R<sub>1</sub> = 1,2 cm, R<sub>2</sub> = 3,8 cm. Cường độ điện trường tại r = 3 cm là E = 4,44&middot;10<sup>4</sup> V/m. Hiệu điện thế giữa 2 bản tụ là:`, opts: ['A. 2289,1 V', 'B. 2310,5 V', 'C. 2257 V', 'D. 2278,4 V'], ans: 3, exp: `Vì ${M(`E = ${F('kQ','r<sup>2</sup>')} &rArr; kQ = Er<sup>2</sup>`)} &rArr; ${M(`U = Er<sup>2</sup>(${F('1','R<sub>1</sub>')} &minus; ${F('1','R<sub>2</sub>')}) = 4,44&middot;10<sup>4</sup> &times; 0,03<sup>2</sup> &times; (${F('1','0,012')} &minus; ${F('1','0,038')}) &approx; 2278,4&thinsp;V`)}.` },
+      { q: `Câu 9 [ID:5310]: Tụ phẳng không khí tích điện Q, ngắt khỏi nguồn rồi đưa điện môi &epsilon; = 6 lấp đầy giữa 2 bản. Câu nào SAI?`, opts: ['A. Điện tích ở hai bản cực không đổi', 'B. Trị số vectơ điện cảm D giảm đi 6 lần', 'C. Cường độ điện trường trong tụ giảm 6 lần', 'D. Hiệu điện thế giữa hai bản giảm 6 lần'], ans: 1, exp: `Ngắt nguồn &rArr; Q và &sigma; không đổi &rArr; ${M(`D = &sigma;`)} <strong>không đổi</strong>! Nên B sai.` },
+      { q: `Câu 10 [ID:5311]: Tụ điện dung C = 0,5 &mu;F tích điện lượng Q = 3&middot;10<sup>&minus;8</sup> C, phóng hết qua điện trở R = 15 &Omega;. Nhiệt lượng tỏa ra trên R bằng:`, opts: ['A. 8,06&middot;10<sup>&minus;10</sup> J', 'B. 8,53&middot;10<sup>&minus;10</sup> J', 'C. 9&middot;10<sup>&minus;10</sup> J', 'D. 7,59&middot;10<sup>&minus;10</sup> J'], ans: 2, exp: `${M(`Q<sub>nhiệt</sub> = ${F('Q<sup>2</sup>','2C')} = ${F('(3&middot;10<sup>&minus;8</sup>)<sup>2</sup>', '2 &times; 0,5&middot;10<sup>&minus;6</sup>')} = 9&middot;10<sup>&minus;10</sup>&thinsp;J`)}.` }
+    ]
+  },
+
+  {
+    id: 'c3', num: 'Chương 3', code: '39YZGJMD',
+    title: 'Điện Môi',
+    desc: 'Phân cực điện môi, Vectơ Pe, Điện tích liên kết, Điện cảm D, Tấm điện môi trong tụ',
+    theory: `
+      <h3>1. Hiện tượng phân cực điện môi</h3>
+      <ul>
+        <li><strong>Phân tử tự phân cực</strong> (${M(`q<sup>+</sup> &ne; q<sup>&minus;</sup>`)}, VD: H<sub>2</sub>O, HCl): Vốn là lưỡng cực cứng ${M(`${V('p')}<sub>e</sub> = q${V('l')}`)} &rarr; trong ${M(V('E'))} xoay định hướng.</li>
+        <li><strong>Phân tử không phân cực</strong> (${M(`q<sup>+</sup> = q<sup>&minus;</sup>`)}, VD: O<sub>2</sub>, N<sub>2</sub>): Bình thường p<sub>e</sub> = 0 &rarr; trong ${M(V('E'))} bị kéo lệch thành <strong>lưỡng cực cảm ứng (lưỡng cực đàn hồi)</strong> cùng hướng ${M(V('E'))}.</li>
+      </ul>
+      <h3>2. Vectơ phân cực, Điện tích liên kết &amp; Điện trường trong điện môi</h3>
+      <div class="fbox">
+        <span class="fitem">${V('P')}<sub>e</sub> = ${F(OP('&Sigma;')+V('p')+'<sub>ei</sub>','&Delta;V')} = &chi;&epsilon;<sub>0</sub>${V('E')}</span>
+        <span class="fitem">&sigma;&prime; = P<sub>e</sub>cos&alpha; = P<sub>en</sub> = &chi;&epsilon;<sub>0</sub>E = (&epsilon; &minus; 1)&epsilon;<sub>0</sub>E</span>
+        <span class="fitem">E = E<sub>0</sub> &minus; E&prime; = ${F('E<sub>0</sub>','1+&chi;')} = ${F('E<sub>0</sub>','&epsilon;')}</span>
+        <span class="fitem">${V('D')} = &epsilon;<sub>0</sub>${V('E')} + ${V('P')}<sub>e</sub> = &epsilon;<sub>0</sub>&epsilon;${V('E')}</span>
+      </div>
+    `,
+    types: `
+      <div class="type-item"><h4>Dạng 1: Đặt tấm điện môi dày d&prime; (&lt; d), hằng số &epsilon; song song 2 bản tụ phẳng (diện tích S, cách d)</h4>
+        <div class="fbox"><span class="fitem">C&prime; = ${F('&epsilon;<sub>0</sub>&epsilon;S', '&epsilon;d + (1 &minus; &epsilon;)d&prime;')} = ${F('&epsilon;<sub>0</sub>S', '(d &minus; d&prime;) + '+F('d&prime;','&epsilon;'))} &gt; C</span></div>
+      </div>
+      <div class="type-item"><h4>Dạng 2: Tìm mật độ điện tích liên kết &sigma;&prime; hoặc hằng số điện môi &epsilon; trong tụ phẳng</h4>
+        <div class="fbox">
+          <span class="fitem">&sigma;&prime; = (&epsilon; &minus; 1)&epsilon;<sub>0</sub>${F('U','d')}</span>
+          <span class="fitem">&rArr; &epsilon; = 1 + ${F('&sigma;&prime;d', '&epsilon;<sub>0</sub>U')}</span>
+        </div>
+      </div>
+    `,
+    quiz: [
+      { q: `Câu 1 [ID:5501]: Một khối điện môi tâm O bán kính R tích điện đều theo thể tích, OM = r. Kết luận nào đúng?`, opts: ['A. E ~ 1/r; U ~ 1/r<sup>2</sup> với r &gt; R', 'B. E ~ r; U ~ r<sup>2</sup> với r &lt; R', 'C. E = 0; U = const với r &gt; R', 'D. E ~ ln(R/r) với r &gt; R'], ans: 1, exp: `Bên trong khối điện môi đặc (r &lt; R): ${M(`E = ${F('&rho;r','3&epsilon;<sub>0</sub>&epsilon;')} &prop; r`)} và ${M(`U<sub>OM</sub> = ${F('&rho;r<sup>2</sup>','6&epsilon;<sub>0</sub>&epsilon;')} &prop; r<sup>2</sup>`)}.` },
+      { q: `Câu 2 [ID:5502]: Tấm điện môi dày d = 0,02 cm đặt áp sát giữa 2 bản tụ phẳng, U = 390 V. Mật độ điện tích liên kết &sigma;&prime; = 7,09&middot;10<sup>&minus;5</sup> C/m<sup>2</sup> (&epsilon;<sub>0</sub> = 8,86&middot;10<sup>&minus;12</sup>). Hằng số điện môi &epsilon; bằng:`, opts: ['A. 4,764', 'B. 5,274', 'C. 5,104', 'D. 5,614'], ans: 2, exp: `${M(`&epsilon; = 1 + ${F('&sigma;&prime;d','&epsilon;<sub>0</sub>U')} = 1 + ${F('7,09&middot;10<sup>&minus;5</sup> &times; 2&middot;10<sup>&minus;4</sup>', '8,86&middot;10<sup>&minus;12</sup> &times; 390')} = 5,104`)}.` },
+      { q: `Câu 3 [ID:5503]: Tụ phẳng không khí diện tích S, khoảng cách d. Ngắt tụ khỏi nguồn và đưa vào giữa 2 bản tấm điện môi dày b &lt; d, hằng số &epsilon;. Điện dung mới của tụ sẽ:`, opts: ['A. Không đổi', 'B. Tăng lên', 'C. Tăng lên rồi giảm đi', 'D. Giảm đi'], ans: 1, exp: `Điện dung tụ chỉ phụ thuộc cấu tạo hình học &amp; &epsilon;: ${M(`C&prime; = ${F('&epsilon;<sub>0</sub>S', '(d&minus;b) + '+F('b','&epsilon;'))} &gt; ${F('&epsilon;<sub>0</sub>S','d')}`)} nên điện dung <strong>tăng lên</strong>.` },
+      { q: `Câu 4 [ID:5504]: Quả cầu đồng tính bán kính R = 5 cm tích điện Q = 2,782&middot;10<sup>&minus;6</sup> C phân bố đều theo thể tích. Cường độ điện trường cách tâm r = 2,4 cm là (k = 9&middot;10<sup>9</sup>):`, opts: ['A. 4,807&middot;10<sup>6</sup> V/m', 'B. 4,598&middot;10<sup>6</sup> V/m', 'C. 5,098&middot;10<sup>6</sup> V/m', 'D. 4,898&middot;10<sup>6</sup> V/m'], ans: 0, exp: `${M(`E = ${F('kQr','R<sup>3</sup>')} = ${F('9&middot;10<sup>9</sup> &times; 2,782&middot;10<sup>&minus;6</sup> &times; 0,024', '0,05<sup>3</sup>')} = 4,807&middot;10<sup>6</sup>&thinsp;V/m`)}.` },
+      { q: `Câu 5 [ID:5505]: Hai mặt phẳng song song cách 12 cm lấp đầy điện môi &epsilon; = 4, hiệu điện thế U = 350 V (&epsilon;<sub>0</sub> = 8,86&middot;10<sup>&minus;12</sup>). Mật độ điện tích liên kết trên mặt điện môi là:`, opts: ['A. 7,752&middot;10<sup>&minus;8</sup> C/m<sup>2</sup>', 'B. 8,331&middot;10<sup>&minus;8</sup> C/m<sup>2</sup>', 'C. 9,489&middot;10<sup>&minus;8</sup> C/m<sup>2</sup>', 'D. 6,594&middot;10<sup>&minus;8</sup> C/m<sup>2</sup>'], ans: 0, exp: `${M(`&sigma;&prime; = (&epsilon;&minus;1)&epsilon;<sub>0</sub>${F('U','d')} = 3 &times; 8,86&middot;10<sup>&minus;12</sup> &times; ${F('350','0,12')} = 7,752&middot;10<sup>&minus;8</sup>&thinsp;C/m<sup>2</sup>`)}.` }
+    ]
+  },
+
+  {
+    id: 'c4', num: 'Chương 4', code: 'NAKDRXU8',
+    title: 'Từ Trường',
+    desc: 'Dòng điện & Ohm vi phân, Biot–Savart–Laplace, Dây trụ đặc, Lực Lorentz, Từ thông khung dây',
+    theory: `
+      <h3>1. Dòng điện, Mật độ dòng &amp; Định luật Ohm vi phân</h3>
+      <div class="fbox">
+        <span class="fitem">i = ${F('dq','dt')}</span>
+        <span class="fitem">${V('j')} = n<sub>0</sub>q<sub>0</sub>${V('v')}, &nbsp; j = ${F('dI','dS<sub>n</sub>')}</span>
+        <span class="fitem">${V('j')} = &lambda;${V('E')} = ${F(V('E'),'&rho;')}</span>
+        <span class="fitem">&xi; = ${F('A<sub>nguồn</sub>','q')}</span>
+      </div>
+      <h3>2. Cảm ứng từ B &amp; Cường độ từ trường H</h3>
+      <div class="fbox">
+        <span class="fitem">d${V('B')} = ${F('&mu;<sub>0</sub>&mu;','4&pi;')}${F('I(d'+V('l')+' &times; '+V('r')+')','r<sup>3</sup>')}</span>
+        <span class="fitem">${V('H')} = ${F(V('B'),'&mu;<sub>0</sub>&mu;')}</span>
+        <span class="fitem"><span class="lbl">Đoạn thẳng:</span> H = ${F('I(cos&theta;<sub>1</sub>&minus;cos&theta;<sub>2</sub>)', '4&pi;r<sub>0</sub>')}</span>
+        <span class="fitem"><span class="lbl">Dây trụ đặc (r &lt; R):</span> H = ${F('Ir','2&pi;R<sup>2</sup>')}</span>
+      </div>
+      <h3>3. Lực Lorentz &amp; Quỹ đạo hạt điện tích</h3>
+      <div class="fbox">
+        <span class="fitem">${V('F')}<sub>L</sub> = q(${V('v')} &times; ${V('B')})</span>
+        <span class="fitem"><span class="lbl">Bán kính đinh ốc:</span> R = ${F('mv&thinsp;sin&alpha;','|q|B')}</span>
+        <span class="fitem"><span class="lbl">Bước xoắn:</span> h = ${F('2&pi;mv&thinsp;cos&alpha;','|q|B')}</span>
+        <span class="fitem"><span class="lbl">Chu kỳ:</span> T = ${F('2&pi;m','|q|B')}</span>
+        <span class="fitem"><span class="lbl">Bay thẳng trong E&perp;B:</span> B = ${F('E','v')}</span>
+      </div>
+    `,
+    types: `
+      <div class="type-item"><h4>Dạng 1: Khung chữ nhật (a&times;b) &amp; Đa giác đều n cạnh</h4>
+        <div class="fbox">
+          <span class="fitem"><span class="lbl">Tâm khung chữ nhật N vòng (cạnh a, b):</span> H = ${F('2NI', '&pi;')}${F(SQ('a<sup>2</sup>+b<sup>2</sup>'), 'ab')}</span>
+          <span class="fitem"><span class="lbl">Tâm đa giác đều n cạnh nội tiếp (O, R):</span> H = ${F('nI','2&pi;R')}&thinsp;tan${F('&pi;','n')}</span>
+        </div>
+      </div>
+      <div class="type-item"><h4>Dạng 2: Dây thẳng vô hạn uốn góc vuông tại O — Điểm M trên phân giác cách O đoạn a</h4>
+        <div class="fbox">
+          <span class="fitem"><span class="lbl">M nằm trong góc vuông:</span> H = ${F('I(' + SQ('2') + ' + 1)', '2&pi;a')}</span>
+          <span class="fitem"><span class="lbl">M nằm ngoài góc vuông:</span> H = ${F('I(' + SQ('2') + ' &minus; 1)', '2&pi;a')}</span>
+        </div>
+      </div>
+      <div class="type-item"><h4>Dạng 3: Từ thông dây thẳng gửi qua khung chữ nhật a&times;b (cách dây r) &amp; Công quay khung 180&deg;</h4>
+        <div class="fbox">
+          <span class="fitem">&Phi; = ${F('&mu;<sub>0</sub>&mu;I<sub>1</sub>b', '2&pi;')}ln${F('r+a','r')}</span>
+          <span class="fitem"><span class="lbl">Công quay 180&deg;:</span> A = 2I<sub>2</sub>&Phi; = ${F('&mu;<sub>0</sub>&mu;I<sub>1</sub>I<sub>2</sub>b','&pi;')}ln${F('r+a','r')}</span>
+        </div>
+      </div>
+    `,
+    quiz: [
+      { q: `Câu 1 [ID:5333]: Khung dây dẫn bẹt hình chữ nhật cạnh a = 3 cm, b = 4 cm gồm N = 60 vòng, dòng I = 1 mA. Cảm ứng từ tại tâm khung dây là:`, opts: ['A. 0,22&middot;10<sup>&minus;5</sup> T', 'B. 0,24&middot;10<sup>&minus;5</sup> T', 'C. 0,2&middot;10<sup>&minus;5</sup> T', 'D. 0,14&middot;10<sup>&minus;5</sup> T'], ans: 2, exp: `${M(`B = &mu;<sub>0</sub>${F('2NI','&pi;')}${F(SQ('a<sup>2</sup>+b<sup>2</sup>'),'ab')} = 4&pi;&middot;10<sup>&minus;7</sup> &times; ${F('2 &times; 60 &times; 10<sup>&minus;3</sup>','&pi;')} &times; ${F('0,05','0,03 &times; 0,04')} = 0,2&middot;10<sup>&minus;5</sup>&thinsp;T`)}.` },
+      { q: `Câu 2 [ID:5335]: Cuộn dây gồm 5 vòng tròn bán kính R = 10 cm, dòng I = 8 A. Cảm ứng từ trên trục cách tâm h = 10 cm là:`, opts: ['A. 8,886&middot;10<sup>&minus;5</sup> T', 'B. 8,786&middot;10<sup>&minus;5</sup> T', 'C. 8,936&middot;10<sup>&minus;5</sup> T', 'D. 8,736&middot;10<sup>&minus;5</sup> T'], ans: 0, exp: `${M(`B = ${F('&mu;<sub>0</sub>NIR<sup>2</sup>','2(R<sup>2</sup>+h<sup>2</sup>)<sup>3/2</sup>')} = ${F('4&pi;&middot;10<sup>&minus;7</sup> &times; 5 &times; 8 &times; 0,1<sup>2</sup>', '2 &times; (0,02)<sup>3/2</sup>')} = 8,886&middot;10<sup>&minus;5</sup>&thinsp;T`)}.` },
+      { q: `Câu 3 [ID:5336]: Dây dẫn uốn thành tam giác đều cạnh a = 50 cm, dòng I = 3,14 A. Cường độ từ trường tại tâm tam giác là:`, opts: ['A. 6,085 A/m', 'B. 8,025 A/m', 'C. 7,055 A/m', 'D. 8,995 A/m'], ans: 3, exp: `Tam giác đều n = 3, bán kính ngoại tiếp ${M(`R = ${F('a',SQ('3'))}`)}: ${M(`H = ${F('3I','2&pi;R')}&thinsp;tan60&deg; = ${F('9I','2&pi;a')} = ${F('9 &times; 3,14', '2&pi; &times; 0,5')} &approx; 9,00&thinsp;A/m`)}.` },
+      { q: `Câu 4 [ID:5337]: Hai vòng dây tròn đồng tâm có trục vuông góc nhau: R<sub>1</sub> = 3 cm, I<sub>1</sub> = 4 A; R<sub>2</sub> = 5 cm, I<sub>2</sub> = 9 A. Cường độ từ trường tại tâm bằng:`, opts: ['A. 1,21&middot;10<sup>2</sup> A/m', 'B. 1,09&middot;10<sup>2</sup> A/m', 'C. 1,12&middot;10<sup>2</sup> A/m', 'D. 1,06&middot;10<sup>2</sup> A/m'], ans: 2, exp: `${M(`H<sub>1</sub> = ${F('4','0,06')} = 66,67`)}, ${M(`H<sub>2</sub> = ${F('9','0,10')} = 90`)} &rArr; ${M(`H = ${SQ('H<sub>1</sub><sup>2</sup> + H<sub>2</sub><sup>2</sup>')} &approx; 112&thinsp;A/m = 1,12&middot;10<sup>2</sup>&thinsp;A/m`)}.` },
+      { q: `Câu 5 [ID:5339]: Dây thẳng dài vô hạn dòng I = 11 A uốn thành góc vuông đỉnh O. Cường độ từ trường tại M trên phân giác nằm PHÍA NGOÀI góc vuông cách O đoạn a = 10 cm bằng:`, opts: ['A. 7,052 A/m', 'B. 6,852 A/m', 'C. 7,852 A/m', 'D. 7,252 A/m'], ans: 3, exp: `Nằm ngoài góc vuông: ${M(`H = ${F('I('+SQ('2')+'&minus;1)','2&pi;a')} = ${F('11 &times; 0,4142', '2&pi; &times; 0,1')} = 7,252&thinsp;A/m`)}.` },
+      { q: `Câu 6 [ID:5340]: Dây thẳng dài vô hạn uốn góc vuông dòng I = 20 A. Cường độ từ trường tại M trên phân giác TRONG góc vuông cách O đoạn a = 10 cm bằng:`, opts: ['A. 82,76 A/m', 'B. 74,88 A/m', 'C. 76,85 A/m', 'D. 80,79 A/m'], ans: 2, exp: `Nằm trong góc vuông: ${M(`H = ${F('I('+SQ('2')+'+1)','2&pi;a')} = ${F('20 &times; 2,4142', '2&pi; &times; 0,1')} = 76,85&thinsp;A/m`)}.` },
+      { q: `Câu 7 [ID:5341]: Dây dẫn uốn thành đa giác đều n cạnh nội tiếp vòng tròn bán kính R, dòng I. Cường độ từ trường tại tâm đa giác là:`, opts: [`A. ${M(`H = ${F('nI','4&pi;R')}&thinsp;sin${F('&pi;','n')}`)}`, `B. ${M(`H = ${F('nI','2&pi;R')}&thinsp;tan${F('&pi;','n')}`)}`, `C. ${M(`H = ${F('nI','2&pi;R')}&thinsp;sin${F('&pi;','n')}`)}`, `D. ${M(`H = ${F('nI','4&pi;R')}&thinsp;tan${F('&pi;','n')}`)}`], ans: 1, exp: `Mỗi cạnh cách tâm ${M(`R&thinsp;cos${F('&pi;','n')}`)} &rArr; ${M(`H = n&middot;${F('2I&thinsp;sin('+F('&pi;','n')+')','4&pi;R&thinsp;cos('+F('&pi;','n')+')')} = ${F('nI','2&pi;R')}&thinsp;tan${F('&pi;','n')}`)}.` },
+      { q: `Câu 8 [ID:5342]: Dây trụ đặc dài vô hạn dòng I = 11 A, đường kính d = 2 cm (R = 1 cm). Cường độ từ trường tại r = 0,4 cm là:`, opts: ['A. 69,03 A/m', 'B. 70,03 A/m', 'C. 73,03 A/m', 'D. 68,03 A/m'], ans: 1, exp: `${M(`H = ${F('Ir','2&pi;R<sup>2</sup>')} = ${F('11 &times; 0,004', '2&pi; &times; 0,01<sup>2</sup>')} = 70,03&thinsp;A/m`)}.` },
+      { q: `Câu 9 [ID:5347]: Ống dây dài quấn sít nhau bằng dây đường kính d = 0,9 mm, dòng I = 0,1 A. Để H = 1000 A/m cần cuốn bao nhiêu lớp?`, opts: ['A. 6 lớp', 'B. 7 lớp', 'C. 9 lớp', 'D. 12 lớp'], ans: 2, exp: `${M(`H = k${F('I','d')} &rArr; k = ${F('Hd','I')} = ${F('1000 &times; 0,9&middot;10<sup>&minus;3</sup>', '0,1')} = 9`)} lớp.` },
+      { q: `Câu 10 [ID:5348]: Ống xuyến lõi sắt &mu;<sub>1</sub> = 150, I<sub>1</sub> = 3 A. Thay lõi &mu;<sub>2</sub> = 100, giữ B như cũ thì dòng điện I<sub>2</sub> bằng:`, opts: ['A. 5,1 A', 'B. 4,3 A', 'C. 4,1 A', 'D. 4,5 A'], ans: 3, exp: `${M(`I<sub>2</sub> = ${F('&mu;<sub>1</sub>I<sub>1</sub>','&mu;<sub>2</sub>')} = ${F('150 &times; 3','100')} = 4,5&thinsp;A`)}.` },
+      { q: `Câu 11 [ID:5357]: Electron gia tốc bởi U = 1200 V bay vuông góc vào B = 1,19&middot;10<sup>&minus;3</sup> T. Bán kính quỹ đạo tròn là:`, opts: ['A. 98,179&middot;10<sup>&minus;3</sup> m', 'B. 113,72&middot;10<sup>&minus;3</sup> m', 'C. 90,409&middot;10<sup>&minus;3</sup> m', 'D. 74,869&middot;10<sup>&minus;3</sup> m'], ans: 0, exp: `${M(`R = ${F('1','B')}${SQ(F('2m<sub>e</sub>U','e'))} = ${F('1','1,19&middot;10<sup>&minus;3</sup>')}${SQ(F('2 &times; 9,1&middot;10<sup>&minus;31</sup> &times; 1200','1,6&middot;10<sup>&minus;19</sup>'))} = 98,179&middot;10<sup>&minus;3</sup>&thinsp;m`)}.` },
+      { q: `Câu 12 [ID:5361]: Electron gia tốc bởi U = 2 kV bay vào B = 1,3&middot;10<sup>&minus;2</sup> T hợp góc &alpha; = 30&deg; theo đường đinh ốc. Bước xoắn h bằng:`, opts: ['A. 7,313 cm', 'B. 7,813 cm', 'C. 6,813 cm', 'D. 6,313 cm'], ans: 3, exp: `${M(`v = ${SQ(F('2eU','m<sub>e</sub>'))} &approx; 2,652&middot;10<sup>7</sup>&thinsp;m/s`)} &rArr; ${M(`h = ${F('2&pi;m<sub>e</sub>v&thinsp;cos30&deg;','eB')} &approx; 6,313&thinsp;cm`)}.` }
+    ]
+  },
+
+  {
+    id: 'c5', num: 'Chương 5', code: 'JUH0OSQP',
+    title: 'Cảm Ứng Từ',
+    desc: 'Faraday–Lenz, Máy phát xoay chiều, Độ tự cảm L, Mạch RL ngắt K, Thanh/Đĩa quay',
+    theory: `
+      <h3>1. Định luật Faraday–Lenz &amp; Máy phát điện xoay chiều</h3>
+      <div class="fbox">
+        <span class="fitem">e<sub>c</sub> = &minus;${F('d&Phi;<sub>m</sub>','dt')}</span>
+        <span class="fitem">&Delta;q = ${F('|&Delta;&Phi;<sub>m</sub>|','R')}</span>
+        <span class="fitem">&Phi;<sub>m</sub>(t) = NBS&thinsp;cos(&omega;t+&phi;)</span>
+        <span class="fitem">e<sub>c</sub> = NBS&omega;&thinsp;sin(&omega;t+&phi;), &nbsp; E<sub>0</sub> = NBS&omega;</span>
+      </div>
+      <h3>2. Cuộn dây tự cảm, Năng lượng từ trường &amp; Mạch RL ngắt khóa K</h3>
+      <div class="fbox">
+        <span class="fitem">L = ${F('&Phi;','I')} = ${F('&mu;<sub>0</sub>&mu;N<sup>2</sup>S','l')}</span>
+        <span class="fitem">e<sub>tc</sub> = &minus;L${F('dI','dt')}</span>
+        <span class="fitem">W<sub>m</sub> = ${F('1','2')}LI<sup>2</sup>, &nbsp; w<sub>m</sub> = ${F('B<sup>2</sup>','2&mu;<sub>0</sub>&mu;')}</span>
+        <span class="fitem"><span class="lbl">Ngắt khóa K:</span> I(t) = I<sub>0</sub>e<sup>&minus;${F('R+r','L')}t</sup></span>
+      </div>
+    `,
+    types: `
+      <div class="type-item"><h4>Dạng 1: Thanh kim loại chuyển động tịnh tiến / máy bay cắt từ trường</h4>
+        <div class="fbox">
+          <span class="fitem">|e<sub>c</sub>| = Blv&thinsp;sin&alpha;</span>
+          <span class="fitem"><span class="lbl">Máy bay bay ngang:</span> |e<sub>c</sub>| = B<sub>đứng</sub>&middot;d&middot;v</span>
+        </div>
+      </div>
+      <div class="type-item"><h4>Dạng 2: Thanh hoặc Đĩa kim loại quay đều trong từ trường đều B &perp; mặt phẳng quay</h4>
+        <div class="fbox">
+          <span class="fitem"><span class="lbl">Quay quanh 1 đầu:</span> |e<sub>c</sub>| = ${F('B&omega;l<sup>2</sup>','2')}</span>
+          <span class="fitem"><span class="lbl">Quay quanh điểm chia thanh thành l<sub>1</sub>, l<sub>2</sub>:</span> |e<sub>c</sub>| = ${F('1','2')}B&omega;|l<sub>2</sub><sup>2</sup> &minus; l<sub>1</sub><sup>2</sup>|</span>
+        </div>
+      </div>
+    `,
+    quiz: [
+      { q: `Câu 1 [ID:5714]: Ống dây N = 130 vòng, S = 1 cm<sup>2</sup> đặt trong B = 0,2 T hợp trục ống góc 60&deg;. Từ trường giảm đều về 0 trong &Delta;t = 0,1 s. Suất điện động cảm ứng bằng:`, opts: ['A. 12 mV', 'B. 12,5 mV', 'C. 14,5 mV', 'D. 13 mV'], ans: 3, exp: `${M(`|e<sub>c</sub>| = ${F('NBS&thinsp;cos60&deg;','&Delta;t')} = ${F('130 &times; 0,2 &times; 10<sup>&minus;4</sup> &times; 0,5', '0,1')} = 13&thinsp;mV`)}.` },
+      { q: `Câu 2 [ID:5715]: Ống dây N = 200 vòng, S = 120 cm<sup>2</sup> quay đều với tốc độ 6 vòng/s trong B = 0,2 T (trục quay &perp; B). Suất điện động sau 1/4 chu kỳ là (&pi; = 3,14):`, opts: ['A. 21,086 V', 'B. 16,086 V', 'C. 18,086 V', 'D. 17,086 V'], ans: 2, exp: `Sau T/4 thì sin(&omega;t) = 1 &rArr; ${M(`e<sub>max</sub> = NBS&middot;2&pi;f = 200 &times; 0,2 &times; 120&middot;10<sup>&minus;4</sup> &times; 2 &times; 3,14 &times; 6 = 18,086&thinsp;V`)}.` },
+      { q: `Câu 3 [ID:5717]: Đĩa kim loại bán kính R = 25 cm quay 1400 vòng/phút (không từ trường). Hiệu điện thế giữa tâm và mép đĩa do lực ly tâm là (&pi; = 3,14):`, opts: ['A. 4,316&middot;10<sup>&minus;9</sup> V', 'B. 3,816&middot;10<sup>&minus;9</sup> V', 'C. 3,316&middot;10<sup>&minus;9</sup> V', 'D. 2,316&middot;10<sup>&minus;9</sup> V'], ans: 1, exp: `${M(`&omega; = ${F('1400 &times; 2 &times; 3,14','60')} = 146,53&thinsp;rad/s`)} &rArr; ${M(`U = ${F('m<sub>e</sub>&omega;<sup>2</sup>R<sup>2</sup>','2e')} = ${F('9,1&middot;10<sup>&minus;31</sup> &times; 146,53<sup>2</sup> &times; 0,25<sup>2</sup>', '2 &times; 1,6&middot;10<sup>&minus;19</sup>')} = 3,816&middot;10<sup>&minus;9</sup>&thinsp;V`)}.` },
+      { q: `Câu 4 [ID:5718]: Thanh đồng dài l quay quanh 1 đầu, đặt ${M(`U = ${F('m&omega;<sup>2</sup>l<sup>2</sup>','e')}`)}. Hiệu điện thế giữa đầu trong và điểm giữa thanh bằng:`, opts: [`A. ${M(F('4U','9'))}`, `B. ${M(F('3U','8'))}`, `C. ${M(F('U','2'))}`, `D. ${M(F('U','8'))}`], ans: 3, exp: `${M(`U<sub>0, l/2</sub> = ${F('m&omega;<sup>2</sup>(l/2)<sup>2</sup>','2e')} = ${F('U','8')}`)}.` },
+      { q: `Câu 5 [ID:5720]: Máy bay sải cánh d = 25 m bay ngang vận tốc v = 720 km/h (200 m/s). Thành phần thẳng đứng cảm ứng từ B = 5,0&middot;10<sup>&minus;4</sup> T, thành phần ngang B<sub>h</sub> = 4,5&middot;10<sup>&minus;4</sup> T. Hiệu điện thế 2 đầu cánh là:`, opts: ['A. 2,2 V', 'B. 2,4 V', 'C. 2,5 V', 'D. 2,6 V'], ans: 2, exp: `Chỉ thành phần B thẳng đứng (vuông góc cánh &amp; v) sinh sđđ: ${M(`U = B<sub>đứng</sub>dv = 5&middot;10<sup>&minus;4</sup> &times; 25 &times; 200 = 2,5&thinsp;V`)}.` },
+      { q: `Câu 6 [ID:5721]: Vòng dây kín chuyển từ vị trí (1) sang (2) lần 1 hết &Delta;t<sub>1</sub>, lần 2 hết &Delta;t<sub>2</sub> = 2&Delta;t<sub>1</sub>. Kết luận đúng về suất điện động &xi; và điện lượng q là:`, opts: ['A. &xi;<sub>1</sub> = 2&xi;<sub>2</sub>; 2q<sub>1</sub> = q<sub>2</sub>', 'B. 2&xi;<sub>1</sub> = &xi;<sub>2</sub>; q<sub>1</sub> = q<sub>2</sub>', 'C. &xi;<sub>1</sub> = &xi;<sub>2</sub>; q<sub>1</sub> = q<sub>2</sub>', 'D. &xi;<sub>1</sub> = 2&xi;<sub>2</sub>; q<sub>1</sub> = q<sub>2</sub>'], ans: 3, exp: `${M(`&xi; = ${F('|&Delta;&Phi;|','&Delta;t')} &rArr; &xi;<sub>1</sub> = 2&xi;<sub>2</sub>`)}; ${M(`q = ${F('|&Delta;&Phi;|','R')}`)} không phụ thuộc &Delta;t &rArr; q<sub>1</sub> = q<sub>2</sub>.` },
+      { q: `Câu 7 [ID:5722]: Khung vuông cạnh l = 3 cm đặt cùng mặt phẳng với dây thẳng dài I = 30 A, cạnh gần nhất cách dây r = 1 cm. Từ thông qua khung bằng:`, opts: ['A. 7,2&middot;10<sup>&minus;7</sup> Wb', 'B. 0 Wb', 'C. 2,5&middot;10<sup>&minus;7</sup> Wb', 'D. 5,1&middot;10<sup>&minus;7</sup> Wb'], ans: 2, exp: `${M(`&Phi; = ${F('&mu;<sub>0</sub>Il','2&pi;')}ln${F('r+l','r')} = 2&middot;10<sup>&minus;7</sup> &times; 30 &times; 0,03 &times; ln${F('4','1')} &approx; 2,5&middot;10<sup>&minus;7</sup>&thinsp;Wb`)}.` }
+    ]
+  },
+
+  {
+    id: 'c6', num: 'Chương 6', code: 'BZ3LTT2B',
+    title: 'Trường & Dao Động Điện Từ',
+    desc: '2 Luận điểm Maxwell, Dòng điện dịch, 4 PT Maxwell, Mạch LC / RLC tắt dần / Cưỡng bức, Sóng ĐT',
+    theory: `
+      <h3>1. Hai Luận Điểm &amp; Hệ 4 Phương Trình Maxwell</h3>
+      <div class="fbox">
+        <span class="fitem">${OP('&oint;','(C)')}${V('E')}&middot;d${V('l')} = &minus;${F('d','dt')}${OP('&int;','S')}${V('B')}&middot;d${V('S')}</span>
+        <span class="fitem">${OP('&oint;','(C)')}${V('H')}&middot;d${V('l')} = ${OP('&int;','S')}(${V('j')} + ${F('&part;'+V('D'),'&part;t')})&middot;d${V('S')}</span>
+        <span class="fitem">${OP('&oint;','(S)')}${V('D')}&middot;d${V('S')} = ${OP('&int;','V')}&rho;&thinsp;dV</span>
+        <span class="fitem">${OP('&oint;','(S)')}${V('B')}&middot;d${V('S')} = 0</span>
+      </div>
+      <h3>2. Dao động điện từ (LC, Tắt dần RLC, Cưỡng bức) &amp; Sóng điện từ</h3>
+      <div class="fbox">
+        <span class="fitem"><span class="lbl">LC:</span> &omega;<sub>0</sub> = ${F('1',SQ('LC'))}, &nbsp; T = 2&pi;${SQ('LC')}, &nbsp; I<sub>0</sub> = Q<sub>0</sub>&omega;<sub>0</sub> = U<sub>0</sub>${SQ(F('C','L'))}</span>
+        <span class="fitem"><span class="lbl">Tắt dần:</span> &beta; = ${F('R','2L')}, &nbsp; &omega; = ${SQ(F('1','LC') + ' &minus; (' + F('R','2L') + ')<sup>2</sup>')}, &nbsp; &delta; = &beta;T</span>
+        <span class="fitem"><span class="lbl">Cưỡng bức:</span> I<sub>0</sub> = ${F('&xi;<sub>0</sub>', SQ('R<sup>2</sup> + (&Omega;L &minus; '+F('1','&Omega;C')+')<sup>2</sup>'))}</span>
+        <span class="fitem"><span class="lbl">Sóng ĐT:</span> v = ${F('c',SQ('&epsilon;&mu;'))}, &nbsp; &lambda; = v&middot;2&pi;${SQ('LC')}</span>
+      </div>
+    `,
+    types: `
+      <div class="type-item"><h4>Dạng 1: Tỉ số dòng điện dẫn &amp; dòng điện dịch trong kim loại (điện dẫn suất &sigma;)</h4>
+        <div class="fbox">
+          <span class="fitem">j<sub>dẫn,max</sub> = &sigma;E<sub>0</sub>, &nbsp; j<sub>dịch,max</sub> = &epsilon;<sub>0</sub>&epsilon;&omega;E<sub>0</sub></span>
+          <span class="fitem">&rArr; ${F('I<sub>dẫn,max</sub>', 'I<sub>dịch,max</sub>')} = ${F('&sigma;', '&epsilon;<sub>0</sub>&epsilon;&omega;')} = ${F('&sigma;T', '2&pi;&epsilon;<sub>0</sub>&epsilon;')}</span>
+          <span class="fitem"><span class="lbl">Trong tụ phẳng:</span> I<sub>d,max</sub> = C&omega;U<sub>0</sub> = C&omega;E<sub>0</sub>d</span>
+        </div>
+      </div>
+      <div class="type-item"><h4>Dạng 2: Thời gian năng lượng mạch RLC giảm đi (100 &minus; &gamma;)% (còn lại &gamma;%)</h4>
+        <div class="fbox">
+          <span class="fitem">W(t) = W<sub>0</sub>e<sup>&minus;2&beta;t</sup> &rArr; t = ${F('ln('+F('100','&gamma;')+')', '2&beta;')} = ${F('T&thinsp;ln('+F('100','&gamma;')+')', '2&delta;')}</span>
+        </div>
+      </div>
+    `,
+    quiz: [
+      { q: `Câu 1 [ID:5785]: Phóng dòng cao tần vào thanh natri (&sigma; = 0,23&middot;10<sup>8</sup> &Omega;<sup>&minus;1</sup>m<sup>&minus;1</sup>), dòng dẫn cực đại gấp 54 triệu lần dòng dịch cực đại. Chu kỳ T của dòng điện là (&epsilon;<sub>0</sub> = 8,86&middot;10<sup>&minus;12</sup>):`, opts: ['A. 132,7&middot;10<sup>&minus;12</sup> s', 'B. 133,7&middot;10<sup>&minus;12</sup> s', 'C. 130,7&middot;10<sup>&minus;12</sup> s', 'D. 131,7&middot;10<sup>&minus;12</sup> s'], ans: 2, exp: `${M(`T = ${F('2&pi;&epsilon;<sub>0</sub> &times; 54&middot;10<sup>6</sup>', '&sigma;')} = ${F('2&pi; &times; 8,86&middot;10<sup>&minus;12</sup> &times; 54&middot;10<sup>6</sup>', '0,23&middot;10<sup>8</sup>')} = 130,7&middot;10<sup>&minus;12</sup>&thinsp;s`)}.` },
+      { q: `Câu 2 [ID:5786]: Điện trường trong tụ phẳng biến đổi E = E<sub>0</sub>sin(&omega;t) với E<sub>0</sub> = 208 V/m, f = 50 Hz, d = 2,6 mm, C = 0,2 &mu;F. Dòng điện dịch cực đại qua tụ là:`, opts: ['A. 2,601&middot;10<sup>&minus;5</sup> A', 'B. 1,804&middot;10<sup>&minus;5</sup> A', 'C. 3,398&middot;10<sup>&minus;5</sup> A', 'D. 5,789&middot;10<sup>&minus;5</sup> A'], ans: 2, exp: `${M(`I<sub>d,max</sub> = C&omega;E<sub>0</sub>d = 0,2&middot;10<sup>&minus;6</sup> &times; (2&pi; &times; 50) &times; 208 &times; 2,6&middot;10<sup>&minus;3</sup> = 3,398&middot;10<sup>&minus;5</sup>&thinsp;A`)}.` },
+      { q: `Câu 3 [ID:5787]: Dòng xoay chiều I<sub>0</sub> = 2 A, T = 0,01 s chạy qua dây đồng tiết diện S = 0,6 mm<sup>2</sup>, điện dẫn suất &sigma; = 6&middot;10<sup>7</sup> &Omega;<sup>&minus;1</sup>m<sup>&minus;1</sup>. Mật độ dòng điện dịch cực đại là:`, opts: ['A. 3,093&middot;10<sup>&minus;10</sup> A/m<sup>2</sup>', 'B. 3,143&middot;10<sup>&minus;10</sup> A/m<sup>2</sup>', 'C. 2,993&middot;10<sup>&minus;10</sup> A/m<sup>2</sup>', 'D. 2,943&middot;10<sup>&minus;10</sup> A/m<sup>2</sup>'], ans: 0, exp: `${M(`j<sub>d,max</sub> = &epsilon;<sub>0</sub>${F('I<sub>0</sub>','S&sigma;')}${F('2&pi;','T')} = 8,86&middot;10<sup>&minus;12</sup> &times; ${F('2','0,6&middot;10<sup>&minus;6</sup> &times; 6&middot;10<sup>7</sup>')} &times; ${F('2&pi;','0,01')} = 3,093&middot;10<sup>&minus;10</sup>&thinsp;A/m<sup>2</sup>`)}.` },
+      { q: `Câu 4 [ID:5788]: Tụ điện dung C = 0,5 &mu;F tích điện lượng Q = 3&middot;10<sup>&minus;8</sup> C phóng hết qua R = 15 &Omega;. Nhiệt lượng tỏa ra trên R là:`, opts: ['A. 8,06&middot;10<sup>&minus;10</sup> J', 'B. 8,53&middot;10<sup>&minus;10</sup> J', 'C. 9&middot;10<sup>&minus;10</sup> J', 'D. 7,59&middot;10<sup>&minus;10</sup> J'], ans: 2, exp: `${M(`Q<sub>nhiệt</sub> = ${F('Q<sup>2</sup>','2C')} = ${F('(3&middot;10<sup>&minus;8</sup>)<sup>2</sup>', '2 &times; 0,5&middot;10<sup>&minus;6</sup>')} = 9&middot;10<sup>&minus;10</sup>&thinsp;J`)}.` },
+      { q: `Câu 5 [ID:5789]: Mạch LC có L = 2&middot;10<sup>&minus;3</sup> H, điện dung C biến thiên từ 6,76&middot;10<sup>&minus;11</sup> F đến 5,24&middot;10<sup>&minus;10</sup> F. Dải bước sóng mạch thu được là:`, opts: ['A. Từ 693 m đến 1929 m', 'B. Từ 693 m đến 1829 m', 'C. Từ 683 m đến 1829 m', 'D. Từ 683 m đến 1929 m'], ans: 0, exp: `${M(`&lambda; = 2&pi;c${SQ('LC')}`)} &rArr; ${M(`&lambda;<sub>1</sub> &approx; 693&thinsp;m`)}, ${M(`&lambda;<sub>2</sub> &approx; 1929&thinsp;m`)}.` },
+      { q: `Câu 6 [ID:5790]: Mạch LC có L = 4&middot;10<sup>&minus;6</sup> H, C = 10<sup>&minus;4</sup> F, hiệu điện thế cực đại U<sub>0</sub> = 125 V. Giá trị cực đại của từ thông qua ống dây là:`, opts: ['A. 248&middot;10<sup>&minus;5</sup> Wb', 'B. 253&middot;10<sup>&minus;5</sup> Wb', 'C. 251&middot;10<sup>&minus;5</sup> Wb', 'D. 250&middot;10<sup>&minus;5</sup> Wb'], ans: 3, exp: `${M(`I<sub>0</sub> = U<sub>0</sub>${SQ(F('C','L'))} = 625&thinsp;A &rArr; &Phi;<sub>0</sub> = LI<sub>0</sub> = 250&middot;10<sup>&minus;5</sup>&thinsp;Wb`)}.` },
+      { q: `Câu 7 [ID:5791]: Mạch dao động có C = 1,5&middot;10<sup>&minus;9</sup> F, L = 4&middot;10<sup>&minus;5</sup> H, giảm lượng lôga &delta; = 0,005. Thời gian để năng lượng điện từ giảm đi 99% là:`, opts: ['A. 0,729&middot;10<sup>&minus;3</sup> s', 'B. 0,669&middot;10<sup>&minus;3</sup> s', 'C. 0,769&middot;10<sup>&minus;3</sup> s', 'D. 0,709&middot;10<sup>&minus;3</sup> s'], ans: 3, exp: `Giảm đi 99% tức còn lại 1% (${M(`&gamma; = 1`)}): ${M(`T = 2&pi;${SQ('LC')} = 1,539&middot;10<sup>&minus;6</sup>&thinsp;s`)} &rArr; ${M(`t = ${F('T&thinsp;ln(100)', '2&delta;')} = ${F('1,539&middot;10<sup>&minus;6</sup> &times; 4,605', '0,01')} = 0,709&middot;10<sup>&minus;3</sup>&thinsp;s`)}.` }
+    ]
+  }
+];
+
+let activeChapterId = 'c1';
+let activeChapterSub = 'theory';
+let chScores = JSON.parse(localStorage.getItem('ph1120_ch_scores') || '{}');
+let chRunScore = 0, chRunAnswered = 0;
+
+function renderChapterGrid() {
+  const grid = document.getElementById('chapterGrid');
+  grid.innerHTML = chapterData.map(ch => {
+    const best = chScores[ch.id] !== undefined ? chScores[ch.id] : 0;
+    const isAct = ch.id === activeChapterId;
+    return `
+      <div class="ch-card ${isAct ? 'active' : ''}" onclick="selectChapter('${ch.id}')">
+        <div class="ch-num">${ch.num} &bull; ${ch.code}</div>
+        <div class="ch-name">${ch.title}</div>
+        <div class="ch-meta">
+          <span>${ch.quiz.length} câu tự luyện</span>
+          <span class="badge ${best === ch.quiz.length ? 'b-green' : 'b-blue'}">Kỷ lục: ${best}/${ch.quiz.length}</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function selectChapter(id) {
+  activeChapterId = id;
+  renderChapterGrid();
+  renderChapterWorkspace();
+}
+
+function setChapterSub(sub) {
+  activeChapterSub = sub;
+  renderChapterWorkspace();
+}
+
+function renderChapterWorkspace() {
+  const ch = chapterData.find(x => x.id === activeChapterId);
+  const ws = document.getElementById('chapterWorkspace');
+  chRunScore = 0; chRunAnswered = 0;
+  let inner = '';
+  if (activeChapterSub === 'theory') {
+    inner = ch.theory;
+  } else if (activeChapterSub === 'types') {
+    inner = ch.types;
+  } else {
+    inner = `
+      <div class="quiz-header" style="position:static; margin-bottom:14px;">
+        <div><strong>Trắc nghiệm ${ch.num}: ${ch.title}</strong> &nbsp;|&nbsp; Điểm: <span id="chScoreVal" style="color:var(--green); font-weight:800; font-size:1.12rem;">0</span> / ${ch.quiz.length} (<span id="chAnsVal">0</span> đã làm)</div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" onclick="revealChapterQuiz()">Xem tất cả đáp án</button>
+          <button class="btn btn-danger" onclick="renderChapterWorkspace()">Làm lại chương này</button>
+        </div>
+      </div>
+      ${ch.quiz.map((item, idx) => `
+        <div class="quiz-q" id="chq-${idx}">
+          <div class="q-title">${item.q}</div>
+          <div class="opts">
+            ${item.opts.map((opt, oIdx) => `<button class="opt-btn" onclick="pickChapterAns(${idx}, ${oIdx}, this)">${opt}</button>`).join('')}
+          </div>
+          <div class="explain" id="chexp-${idx}"><strong>Lời giải nhanh:</strong> ${item.exp}</div>
+        </div>
+      `).join('')}
+    `;
+  }
+  ws.innerHTML = `
+    <div class="card">
+      <h2>${ch.num}: ${ch.title} <span class="badge b-amber">BKOST ${ch.code}</span></h2>
+      <p style="margin:-4px 0 12px; color:var(--text-soft); font-size:0.9rem;">${ch.desc}</p>
+      <div class="sub-nav">
+        <button class="chip ${activeChapterSub === 'theory' ? 'active' : ''}" onclick="setChapterSub('theory')">A. Tổng Quan Lý Thuyết &amp; Công Thức</button>
+        <button class="chip ${activeChapterSub === 'types' ? 'active' : ''}" onclick="setChapterSub('types')">B. Dạng Bài Tập &amp; Mẹo Giải Nhanh</button>
+        <button class="chip ${activeChapterSub === 'quiz' ? 'active' : ''}" onclick="setChapterSub('quiz')">C. Tự Luyện Trắc Nghiệm (${ch.quiz.length} câu)</button>
+      </div>
+      <div>${inner}</div>
+    </div>`;
+}
+
+function pickChapterAns(qIdx, oIdx, btn) {
+  const ch = chapterData.find(x => x.id === activeChapterId);
+  const card = document.getElementById('chq-' + qIdx);
+  if (card.dataset.done) return;
+  card.dataset.done = '1';
+  chRunAnswered++;
+  const btns = card.querySelectorAll('.opt-btn');
+  const right = ch.quiz[qIdx].ans;
+  btns[right].classList.add('correct');
+  if (oIdx === right) chRunScore++;
+  else btn.classList.add('wrong');
+  document.getElementById('chexp-' + qIdx).style.display = 'block';
+  document.getElementById('chScoreVal').innerText = chRunScore;
+  document.getElementById('chAnsVal').innerText = chRunAnswered;
+  if (chRunScore > (chScores[ch.id] || 0)) {
+    chScores[ch.id] = chRunScore;
+    localStorage.setItem('ph1120_ch_scores', JSON.stringify(chScores));
+    renderChapterGrid();
+  }
+}
+
+function revealChapterQuiz() {
+  const ch = chapterData.find(x => x.id === activeChapterId);
+  ch.quiz.forEach((item, idx) => {
+    const card = document.getElementById('chq-' + idx);
+    if (!card) return;
+    card.querySelectorAll('.opt-btn')[item.ans].classList.add('correct');
+    document.getElementById('chexp-' + idx).style.display = 'block';
+  });
+}
+
 /* INIT ALL */
 renderTab1();
+renderChapterGrid();
+renderChapterWorkspace();
 initFormulaChips();
 renderFormulas();
 refreshFlashcards();
