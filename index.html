@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ôn Thi Nhanh VLĐC 2 (PH1120 - HUST) | Công Thức Phân Số, 25 Flashcard &amp; 55 Quiz</title>
+<title>Ôn Thi Nhanh VLĐC 2 (PH1120 - HUST) | Đề 20241–20251 (6 Chương + 16 Hình SVG), Công Thức Phân Số &amp; Quiz</title>
 <style>
   :root {
     --bg: #f4f6fb;
@@ -611,16 +611,130 @@
     margin-bottom: 10px;
   }
   .type-item h4 { margin: 0 0 6px; font-size: 0.96rem; color: var(--accent); }
+
+  /* EXAM BANK 20241-20251 */
+  .ex-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .ex-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .ex-title { margin: 0; font-size: 1.06rem; color: var(--blue); font-weight: 800; }
+  .ex-method {
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    border-radius: 9px;
+    padding: 10px 14px;
+    margin: 10px 0 12px;
+    font-size: 0.92rem;
+  }
+  .ex-svg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 12px;
+    margin: 10px 0 12px;
+  }
+  .ex-svg-box {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px 8px;
+    text-align: center;
+  }
+  .ex-svg-cap {
+    color: #cbd5e1;
+    font-size: 0.8rem;
+    margin-top: 6px;
+    line-height: 1.35;
+  }
+  .ex-prob {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+  }
+  .ex-prob-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .ex-code {
+    font-size: 0.77rem;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 6px;
+    background: var(--purple-soft);
+    color: var(--purple);
+    border: 1px solid var(--purple);
+  }
+  .ex-sol-btn {
+    background: var(--surface);
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    border-radius: 7px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ex-sol-btn:hover { background: var(--blue); color: #fff; }
+  .ex-sol {
+    display: block;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.93rem;
+  }
+  .ex-sol.hidden { display: none; }
+  .err-banner {
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .err-banner summary {
+    cursor: pointer;
+    font-weight: 800;
+    color: var(--accent);
+    font-size: 1rem;
+  }
 </style>
 </head>
 <body>
+<!-- SHARED SVG ARROW MARKERS FOR ALL 16 PHYSICS DIAGRAMS -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <marker id="ma-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#facc15"/></marker>
+    <marker id="ma-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#f87171"/></marker>
+    <marker id="ma-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#38bdf8"/></marker>
+    <marker id="ma-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4ade80"/></marker>
+    <marker id="ma-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#c084fc"/></marker>
+    <marker id="ma-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#fb923c"/></marker>
+    <marker id="ma-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#e2e8f0"/></marker>
+  </defs>
+</svg>
 
 <header>
   <div class="container">
     <div class="header-top">
       <div>
         <h1>TỔNG ÔN CẤP TỐC VẬT LÝ ĐẠI CƯƠNG 2 — PH1120 (HUST)</h1>
-        <p class="subtitle">Chuẩn giáo trình Lương Duyên Bình + Trọn bộ 25 Câu Lý thuyết IDQUIZ + Công thức nhanh BKOST + Đề Chính thức 20251</p>
+        <p class="subtitle">Chuẩn giáo trình Lương Duyên Bình + 25 Câu Lý thuyết IDQUIZ + BKOST 6 Chương + Kho Đề 20241–20251 (16 Hình SVG)</p>
       </div>
       <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙 Chế độ Tối</button>
     </div>
@@ -641,11 +755,12 @@
 <nav>
   <div class="container tabs">
     <button class="tab-btn active" onclick="showTab('tab-fast', this)">1. Chiến Thuật &amp; Bẫy HUST</button>
-    <button class="tab-btn" onclick="showTab('tab-chapters', this)">2. Ôn Tập Riêng Từng Chương (6 Chương)</button>
-    <button class="tab-btn" onclick="showTab('tab-formulas', this)">3. Sổ Tay Công Thức Phân Số</button>
-    <button class="tab-btn" onclick="showTab('tab-flashcards', this)">4. Flashcard 25 Câu Lý Thuyết</button>
-    <button class="tab-btn" onclick="showTab('tab-essay20251', this)">5. Tự Luận Đề 20251 (SVG)</button>
-    <button class="tab-btn" onclick="showTab('tab-quiz', this)">6. Quiz Tổng Hợp (55 Câu)</button>
+    <button class="tab-btn" onclick="showTab('tab-exams', this)">🔥 2. Đề 20241–20251 (6 Chương + Hình SVG)</button>
+    <button class="tab-btn" onclick="showTab('tab-chapters', this)">3. Ôn Tập Riêng Từng Chương (BKOST)</button>
+    <button class="tab-btn" onclick="showTab('tab-formulas', this)">4. Sổ Tay Công Thức Phân Số</button>
+    <button class="tab-btn" onclick="showTab('tab-flashcards', this)">5. Flashcard 25 Câu Lý Thuyết</button>
+    <button class="tab-btn" onclick="showTab('tab-essay20251', this)">6. Tự Luận Đề 20251</button>
+    <button class="tab-btn" onclick="showTab('tab-quiz', this)">7. Quiz Tổng Hợp (55 Câu)</button>
   </div>
 </nav>
 
@@ -685,7 +800,39 @@
     </div>
   </section>
 
-  <!-- ==================== TAB 2: ÔN TẬP RIÊNG TỪNG CHƯƠNG (6 CHƯƠNG BKOST) ==================== -->
+  <!-- ==================== TAB 2: KHO ĐỀ THI 20241-20251 PHÂN LOẠI 6 CHƯƠNG + 16 HÌNH SVG ==================== -->
+  <section id="tab-exams" class="section">
+    <details class="err-banner" open>
+      <summary>⚠️ CẢNH BÁO ĐỎ: 7 Lỗi Sai Đã Phát Hiện &amp; Đính Chính Trong File Lời Giải "TUẤN TEO TÓP" (Bấm để thu gọn/mở)</summary>
+      <div style="overflow-x:auto; margin-top:10px;">
+        <table>
+          <thead>
+            <tr><th>Mã đề – Câu</th><th>Lỗi trong file PDF trên mạng</th><th>Kết quả ĐÚNG (kiểm chứng ảnh đề gốc)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>20251-23 · TL Câu 2</strong></td><td>Đọc nhầm đường thẳng qua góc (60; 1,50 mm) &rarr; sai 0,135 T &amp; 0,60 mm</td><td><strong>ĐÚNG:</strong> Nút lưới (24; 0,50 mm) &rarr; <strong>B &approx; 0,162 T</strong> &amp; <strong>R = 0,50 mm</strong></td></tr>
+            <tr><td><strong>20251-25 · TN Câu 6</strong></td><td>Copy sai đề "từ trên xuống dưới" &rarr; khoanh B (&minus;3,1 pC)</td><td><strong>ĐÚNG:</strong> Ảnh gốc ghi "từ dưới lên trên" &rarr; q &gt; 0 &rarr; <strong>D (+3,1 pC)</strong></td></tr>
+            <tr><td><strong>20241-11204 · TN Câu 3</strong></td><td>Chọn nhầm C (Công của lực tĩnh điện không phụ thuộc môi trường)</td><td><strong>ĐÚNG:</strong> <strong>B. Cảm ứng điện (D)</strong> (không chứa &epsilon;)</td></tr>
+            <tr><td><strong>20241-11206 · TN Câu 4</strong></td><td>Tính ra đúng 0,04 mN nhưng khoanh nhầm C (0,42 mN)</td><td><strong>ĐÚNG:</strong> <strong>D (0,04 mN)</strong></td></tr>
+            <tr><td><strong>20251-23 C10 &amp; 25 C5</strong></td><td>Bỏ trống chữ cái đáp án cuối câu</td><td><strong>ĐÚNG:</strong> <strong>20251-23 C10 &rarr; C</strong>; <strong>20251-25 C5 &rarr; A</strong></td></tr>
+            <tr><td><strong>20251-25 C10 &amp; 11204 C16</strong></td><td>Gõ nhầm số mũ: 5&middot;10<sup>8</sup> Hz và 13,5&middot;10<sup>&minus;14</sup> N</td><td><strong>ĐÚNG:</strong> <strong>5&middot;10<sup>6</sup> Hz</strong> (C) và <strong>13,5&middot;10<sup>&minus;15</sup> N</strong> (D)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <div class="toolbar">
+      <input type="text" id="examSearch" class="search-box" placeholder="Tìm theo mã đề hoặc từ khóa (VD: 20251, 11201, 11204, 11206, hạt bụi, trụ đặc, đinh ốc, đồ thị, lọc vận tốc, nghiêng...)" oninput="renderExamsTab()">
+      <div style="display:flex; gap:8px;">
+        <button class="btn" onclick="toggleAllExamSolutions(true)">👁️ Hiện tất cả lời giải</button>
+        <button class="btn" onclick="toggleAllExamSolutions(false)">🙈 Ẩn lời giải để tự làm</button>
+      </div>
+    </div>
+    <div class="chip-group" id="examChapterChips" style="margin-bottom:14px;"></div>
+    <div id="examBankContainer"></div>
+  </section>
+
+  <!-- ==================== TAB 3: ÔN TẬP RIÊNG TỪNG CHƯƠNG (6 CHƯƠNG BKOST) ==================== -->
   <section id="tab-chapters" class="section">
     <div class="callout c-tip" style="margin-top:0; margin-bottom:14px;">
       <strong>📚 Học cuốn chiếu từng chương chuẩn tài liệu BKOST (70 trang):</strong> Chọn 1 chương bên dưới để ôn trọn gói <strong>(A) Lý thuyết &amp; Công thức phân số</strong> &rarr; <strong>(B) Dạng bài tập &amp; Mẹo giải nhanh</strong> &rarr; <strong>(C) Trắc nghiệm tự luyện riêng của chương (53 câu có lời giải chi tiết)</strong>.
@@ -2243,8 +2390,1025 @@ function revealChapterQuiz() {
   });
 }
 
+/* =========================================================================
+   TAB 2: KHO ĐỀ THI 20241-20251 PHÂN LOẠI 6 CHƯƠNG + 16 HÌNH VẼ SVG MINH HỌA
+   ========================================================================= */
+const EXAM_SVGS = {
+  /* 1. Hạt bụi cân bằng trong tụ phẳng: Mã 21/23 vs Mã 25 */
+  dustCapacitor: `
+    <div class="ex-svg-grid">
+      <div class="ex-svg-box">
+        <svg viewBox="0 0 320 200" width="100%" style="max-width:340px;">
+          <text x="160" y="18" fill="#facc15" font-size="12" font-weight="bold" text-anchor="middle">MÃ 21 &amp; 23: E hướng XUỐNG &rArr; q &lt; 0 (&minus;3,1 pC)</text>
+          <rect x="45" y="32" width="230" height="10" rx="2" fill="#f87171"/>
+          <text x="160" y="40" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">+  +  +  +  +  +  +  +  +</text>
+          <rect x="45" y="168" width="230" height="10" rx="2" fill="#38bdf8"/>
+          <text x="160" y="176" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">&minus;  &minus;  &minus;  &minus;  &minus;  &minus;  &minus;  &minus;  &minus;</text>
+          <line x1="80" y1="48" x2="80" y2="158" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ma-b)"/>
+          <line x1="240" y1="48" x2="240" y2="158" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ma-b)"/>
+          <text x="64" y="108" fill="#38bdf8" font-size="13" font-weight="bold">E</text>
+          <circle cx="160" cy="105" r="11" fill="#c084fc" stroke="#fff" stroke-width="1.5"/>
+          <text x="160" y="109" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">q&minus;</text>
+          <line x1="160" y1="94" x2="160" y2="54" stroke="#4ade80" stroke-width="2.6" marker-end="url(#ma-g)"/>
+          <text x="170" y="68" fill="#4ade80" font-size="12" font-weight="bold">F&#273; = qE (lên)</text>
+          <line x1="160" y1="116" x2="160" y2="156" stroke="#f87171" stroke-width="2.6" marker-end="url(#ma-r)"/>
+          <text x="170" y="150" fill="#f87171" font-size="12" font-weight="bold">P = mg (xuống)</text>
+          <text x="160" y="194" fill="#94a3b8" font-size="10.5" text-anchor="middle">F&#273; ngược chiều E &rArr; q âm (&minus;3,1 pC &rarr; B)</text>
+        </svg>
+      </div>
+      <div class="ex-svg-box">
+        <svg viewBox="0 0 320 200" width="100%" style="max-width:340px;">
+          <text x="160" y="18" fill="#4ade80" font-size="12" font-weight="bold" text-anchor="middle">MÃ 25 (Sửa lỗi PDF): E hướng LÊN &rArr; q &gt; 0 (+3,1 pC)</text>
+          <rect x="45" y="32" width="230" height="10" rx="2" fill="#38bdf8"/>
+          <text x="160" y="40" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">&minus;  &minus;  &minus;  &minus;  &minus;  &minus;  &minus;  &minus;  &minus;</text>
+          <rect x="45" y="168" width="230" height="10" rx="2" fill="#f87171"/>
+          <text x="160" y="176" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">+  +  +  +  +  +  +  +  +</text>
+          <line x1="80" y1="160" x2="80" y2="50" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ma-b)"/>
+          <line x1="240" y1="160" x2="240" y2="50" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ma-b)"/>
+          <text x="64" y="108" fill="#38bdf8" font-size="13" font-weight="bold">E</text>
+          <circle cx="160" cy="105" r="11" fill="#facc15" stroke="#fff" stroke-width="1.5"/>
+          <text x="160" y="109" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">q+</text>
+          <line x1="160" y1="94" x2="160" y2="54" stroke="#4ade80" stroke-width="2.6" marker-end="url(#ma-g)"/>
+          <text x="170" y="68" fill="#4ade80" font-size="12" font-weight="bold">F&#273; = qE (lên)</text>
+          <line x1="160" y1="116" x2="160" y2="156" stroke="#f87171" stroke-width="2.6" marker-end="url(#ma-r)"/>
+          <text x="170" y="150" fill="#f87171" font-size="12" font-weight="bold">P = mg (xuống)</text>
+          <text x="160" y="194" fill="#94a3b8" font-size="10.5" text-anchor="middle">F&#273; cùng chiều E &rArr; q dương (+3,1 pC &rarr; D)</text>
+        </svg>
+      </div>
+    </div>`,
+
+  /* 2. Cung tròn & Dây uốn đối xứng 11201 C9 */
+  chargedArc: `
+    <div class="ex-svg-grid">
+      <div class="ex-svg-box">
+        <svg viewBox="0 0 320 200" width="100%" style="max-width:340px;">
+          <text x="160" y="16" fill="#facc15" font-size="11.5" font-weight="bold" text-anchor="middle">Cung tròn chắn góc 2&alpha; (20251 C7)</text>
+          <path d="M 85 112 A 85 85 0 0 1 235 112" fill="none" stroke="#f87171" stroke-width="5" stroke-linecap="round"/>
+          <line x1="160" y1="150" x2="85" y2="112" stroke="#94a3b8" stroke-dasharray="3 3"/>
+          <line x1="160" y1="150" x2="235" y2="112" stroke="#94a3b8" stroke-dasharray="3 3"/>
+          <line x1="160" y1="55" x2="160" y2="188" stroke="#64748b" stroke-dasharray="4 3"/>
+          <path d="M 140 138 A 24 24 0 0 1 180 138" fill="none" stroke="#facc15" stroke-width="1.5"/>
+          <text x="160" y="128" fill="#facc15" font-size="11" text-anchor="middle">2&alpha;</text>
+          <circle cx="160" cy="150" r="3.5" fill="#fff"/>
+          <text x="172" y="154" fill="#fff" font-size="12" font-weight="bold">O</text>
+          <text x="115" y="138" fill="#cbd5e1" font-size="11">R</text>
+          <text x="160" y="54" fill="#f87171" font-size="11" font-weight="bold" text-anchor="middle">+ + + &lambda; + + +</text>
+          <line x1="160" y1="150" x2="160" y2="192" stroke="#4ade80" stroke-width="2.6" marker-end="url(#ma-g)"/>
+          <text x="170" y="186" fill="#4ade80" font-size="12" font-weight="bold">E = (2k&lambda;/R)sin&alpha;</text>
+        </svg>
+      </div>
+      <div class="ex-svg-box">
+        <svg viewBox="0 0 320 200" width="100%" style="max-width:340px;">
+          <text x="160" y="16" fill="#38bdf8" font-size="11.5" font-weight="bold" text-anchor="middle">Dây 2 đoạn thẳng 2R + Nửa vòng tròn (11201 C9)</text>
+          <line x1="22" y1="120" x2="105" y2="120" stroke="#fb923c" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="215" y1="120" x2="298" y2="120" stroke="#fb923c" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M 105 120 A 55 55 0 0 1 215 120" fill="none" stroke="#f87171" stroke-width="4.5"/>
+          <circle cx="160" cy="120" r="3.5" fill="#fff"/>
+          <text x="160" y="110" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">O</text>
+          <line x1="160" y1="120" x2="124" y2="120" stroke="#fb923c" stroke-width="2" marker-end="url(#ma-o)"/>
+          <line x1="160" y1="120" x2="196" y2="120" stroke="#fb923c" stroke-width="2" marker-end="url(#ma-o)"/>
+          <text x="64" y="108" fill="#fb923c" font-size="10.5" text-anchor="middle">Đoạn 1 (2R)</text>
+          <text x="256" y="108" fill="#fb923c" font-size="10.5" text-anchor="middle">Đoạn 2 (2R)</text>
+          <text x="160" y="140" fill="#fb923c" font-size="10.5" text-anchor="middle">E₁ + E₂ = 0 (tự triệt tiêu!)</text>
+          <line x1="160" y1="120" x2="160" y2="178" stroke="#4ade80" stroke-width="2.8" marker-end="url(#ma-g)"/>
+          <text x="172" y="176" fill="#4ade80" font-size="11.5" font-weight="bold">E_O = &lambda;/(2&pi;&epsilon;₀R)</text>
+        </svg>
+      </div>
+    </div>`,
+
+  /* 3. Đồ thị Đường đẳng thế 11201 C4-5-6 */
+  equipotential: `
+    <div class="ex-svg-box">
+      <svg viewBox="0 0 420 210" width="100%" style="max-width:460px;">
+        <text x="210" y="18" fill="#facc15" font-size="12" font-weight="bold" text-anchor="middle">HỌ ĐƯỜNG ĐẲNG THẾ 8V &rarr; 0V (Mã 11201 · Câu 4–5–6)</text>
+        <g stroke="#1e293b" stroke-width="1">
+          <line x1="50" y1="30" x2="50" y2="185"/><line x1="90" y1="30" x2="90" y2="185"/><line x1="130" y1="30" x2="130" y2="185"/>
+          <line x1="170" y1="30" x2="170" y2="185"/><line x1="210" y1="30" x2="210" y2="185"/><line x1="250" y1="30" x2="250" y2="185"/>
+          <line x1="290" y1="30" x2="290" y2="185"/><line x1="330" y1="30" x2="330" y2="185"/><line x1="370" y1="30" x2="370" y2="185"/>
+          <line x1="40" y1="50" x2="380" y2="50"/><line x1="40" y1="90" x2="380" y2="90"/><line x1="40" y1="130" x2="380" y2="130"/><line x1="40" y1="170" x2="380" y2="170"/>
+        </g>
+        <path d="M 70 35 C 95 75, 95 140, 75 182" fill="none" stroke="#f87171" stroke-width="2.2"/>
+        <text x="64" y="45" fill="#f87171" font-size="11" font-weight="bold">8V</text>
+        <path d="M 105 35 C 122 80, 140 135, 130 182" fill="none" stroke="#fb923c" stroke-width="2.2"/>
+        <text x="108" y="45" fill="#fb923c" font-size="11" font-weight="bold">6V</text>
+        <path d="M 135 35 C 148 80, 190 135, 195 182" fill="none" stroke="#facc15" stroke-width="2.2"/>
+        <text x="142" y="45" fill="#facc15" font-size="11" font-weight="bold">4V</text>
+        <path d="M 162 35 C 174 82, 248 135, 272 182" fill="none" stroke="#4ade80" stroke-width="3"/>
+        <text x="172" y="45" fill="#4ade80" font-size="11.5" font-weight="bold">2V (chứa A &amp; B)</text>
+        <path d="M 188 35 C 202 82, 315 135, 355 182" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+        <text x="275" y="45" fill="#38bdf8" font-size="11" font-weight="bold">0V</text>
+        <circle cx="176" cy="78" r="5.5" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+        <text x="187" y="76" fill="#ffffff" font-size="12.5" font-weight="bold">A</text>
+        <circle cx="246" cy="144" r="5.5" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
+        <text x="229" y="156" fill="#ffffff" font-size="12.5" font-weight="bold">B</text>
+        <rect x="260" y="60" width="146" height="44" rx="6" fill="#1e293b" stroke="#facc15" stroke-width="1"/>
+        <text x="333" y="77" fill="#facc15" font-size="10.5" font-weight="bold" text-anchor="middle">Quanh A dày hơn (&Delta;n nhỏ)</text>
+        <text x="333" y="94" fill="#4ade80" font-size="10.5" font-weight="bold" text-anchor="middle">&rArr; E_A &gt; E_B &amp; U_AB = 0</text>
+      </svg>
+      <div class="ex-svg-cap">A và B nằm trên CÙNG đường đẳng thế 2V &rArr; U<sub>AB</sub> = 0 và A<sub>AB</sub> = 0. Quanh A các đường đẳng thế sít nhau hơn quanh B &rArr; E = |&Delta;V/&Delta;n| lớn hơn tại A.</div>
+    </div>`,
+
+  /* 4. Lưỡng cực điện trên trung trực 20251-21 TL1 */
+  dipole: `
+    <div class="ex-svg-box">
+      <svg viewBox="0 0 380 215" width="100%" style="max-width:410px;">
+        <text x="190" y="17" fill="#facc15" font-size="12" font-weight="bold" text-anchor="middle">LƯỠNG CỰC ĐIỆN TRÊN TRUNG TRỰC (20251-21 · TL Câu 1)</text>
+        <line x1="70" y1="180" x2="310" y2="180" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="190" y1="45" x2="190" y2="186" stroke="#64748b" stroke-dasharray="4 3"/>
+        <circle cx="110" cy="180" r="11" fill="#38bdf8"/>
+        <text x="110" y="184" fill="#0f172a" font-size="11.5" font-weight="bold" text-anchor="middle">&minus;q</text>
+        <circle cx="270" cy="180" r="11" fill="#f87171"/>
+        <text x="270" y="184" fill="#0f172a" font-size="11.5" font-weight="bold" text-anchor="middle">+q</text>
+        <line x1="125" y1="196" x2="255" y2="196" stroke="#facc15" stroke-width="2.4" marker-end="url(#ma-y)"/>
+        <text x="190" y="210" fill="#facc15" font-size="11.5" font-weight="bold" text-anchor="middle">p_e = q&middot;l (hướng từ &minus;q sang +q)</text>
+        <line x1="110" y1="180" x2="190" y2="70" stroke="#94a3b8" stroke-dasharray="3 3"/>
+        <line x1="270" y1="180" x2="190" y2="70" stroke="#94a3b8" stroke-dasharray="3 3"/>
+        <circle cx="190" cy="70" r="4" fill="#fff"/>
+        <text x="202" y="74" fill="#fff" font-size="12" font-weight="bold">M</text>
+        <text x="198" y="132" fill="#cbd5e1" font-size="11">r</text>
+        <text x="242" y="128" fill="#cbd5e1" font-size="11">r₁</text>
+        <line x1="190" y1="70" x2="152" y2="18" stroke="#f87171" stroke-width="2.2" marker-end="url(#ma-r)"/>
+        <text x="165" y="34" fill="#f87171" font-size="11.5" font-weight="bold">E+</text>
+        <line x1="190" y1="70" x2="152" y2="122" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ma-b)"/>
+        <text x="162" y="114" fill="#38bdf8" font-size="11.5" font-weight="bold">E&minus;</text>
+        <line x1="152" y1="18" x2="114" y2="70" stroke="#64748b" stroke-dasharray="3 2"/>
+        <line x1="152" y1="122" x2="114" y2="70" stroke="#64748b" stroke-dasharray="3 2"/>
+        <line x1="190" y1="70" x2="114" y2="70" stroke="#4ade80" stroke-width="3" marker-end="url(#ma-g)"/>
+        <text x="64" y="64" fill="#4ade80" font-size="12" font-weight="bold">E_M ngược p_e</text>
+        <text x="60" y="82" fill="#4ade80" font-size="10.5">E_M = p_e/(4&pi;&epsilon;₀r³)</text>
+      </svg>
+    </div>`,
+
+  /* 5. Hai mặt cầu đồng tâm 11206 C7-8-9 */
+  concentricSpheres: `
+    <div class="ex-svg-box">
+      <svg viewBox="0 0 380 215" width="100%" style="max-width:410px;">
+        <text x="190" y="17" fill="#facc15" font-size="12" font-weight="bold" text-anchor="middle">HAI MẶT CẦU ĐỒNG TÂM (Mã 11206 · Câu 7–8–9)</text>
+        <circle cx="155" cy="115" r="82" fill="none" stroke="#38bdf8" stroke-width="3"/>
+        <circle cx="155" cy="115" r="61" fill="none" stroke="#facc15" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <circle cx="155" cy="115" r="40" fill="rgba(248,113,113,0.12)" stroke="#f87171" stroke-width="3"/>
+        <circle cx="155" cy="115" r="3" fill="#fff"/>
+        <text x="145" y="112" fill="#fff" font-size="11" font-weight="bold">O</text>
+        <!-- Radial field lines only between R1 and R2 -->
+        <line x1="195" y1="115" x2="233" y2="115" stroke="#4ade80" stroke-width="1.6" marker-end="url(#ma-g)"/>
+        <line x1="115" y1="115" x2="77" y2="115" stroke="#4ade80" stroke-width="1.6" marker-end="url(#ma-g)"/>
+        <line x1="155" y1="75" x2="155" y2="37" stroke="#4ade80" stroke-width="1.6" marker-end="url(#ma-g)"/>
+        <line x1="155" y1="155" x2="155" y2="193" stroke="#4ade80" stroke-width="1.6" marker-end="url(#ma-g)"/>
+        <circle cx="198" cy="72" r="4.5" fill="#facc15"/>
+        <text x="206" y="69" fill="#facc15" font-size="12" font-weight="bold">M (r=3cm)</text>
+        <text x="255" y="64" fill="#f87171" font-size="11" font-weight="bold">Vỏ trong: R₁=2cm, Q₁=+3nC</text>
+        <text x="255" y="84" fill="#38bdf8" font-size="11" font-weight="bold">Vỏ ngoài: R₂=4cm, Q₂=&minus;3nC</text>
+        <text x="255" y="112" fill="#4ade80" font-size="10.8">• E_M chỉ do Q₁ (E₂=0)</text>
+        <text x="255" y="132" fill="#facc15" font-size="10.8">• V_M = V₁(r) + V₂(R₂)</text>
+        <text x="255" y="152" fill="#c084fc" font-size="10.8">• W = năng lượng tụ cầu!</text>
+        <text x="155" y="132" fill="#94a3b8" font-size="9.5" text-anchor="middle">E = 0</text>
+        <text x="48" y="62" fill="#94a3b8" font-size="9.5">Ngoài: E = 0</text>
+      </svg>
+    </div>`,
+
+  /* 6. Khối trụ xiên điện môi 20251-23 TL1 */
+  dielectricCylinder: `
+    <div class="ex-svg-box">
+      <svg viewBox="0 0 400 200" width="100%" style="max-width:440px;">
+        <text x="200" y="17" fill="#facc15" font-size="12" font-weight="bold" text-anchor="middle">KHỐI TRỤ XIÊN ĐIỆN MÔI: CHỨNG MINH &sigma;&apos; = P_e&middot;cos&alpha; (20251-23 TL1)</text>
+        <polygon points="80,155 150,55 310,55 240,155" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="2"/>
+        <ellipse cx="115" cy="105" rx="16" ry="52" transform="rotate(35 115 105)" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2"/>
+        <ellipse cx="275" cy="105" rx="16" ry="52" transform="rotate(35 275 105)" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="2"/>
+        <text x="90" y="90" fill="#38bdf8" font-size="12" font-weight="bold">&minus;&sigma;&apos;</text>
+        <text x="292" y="88" fill="#f87171" font-size="12" font-weight="bold">+&sigma;&apos;</text>
+        <!-- Vector Pe along cylinder axis -->
+        <line x1="160" y1="105" x2="235" y2="105" stroke="#facc15" stroke-width="2.6" marker-end="url(#ma-y)"/>
+        <text x="195" y="96" fill="#facc15" font-size="12" font-weight="bold" text-anchor="middle">P_e, E</text>
+        <!-- Normal n to right end face -->
+        <line x1="275" y1="105" x2="345" y2="105" stroke="#facc15" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ma-y)"/>
+        <line x1="275" y1="105" x2="330" y2="145" stroke="#4ade80" stroke-width="2.4" marker-end="url(#ma-g)"/>
+        <text x="336" y="152" fill="#4ade80" font-size="12" font-weight="bold">n</text>
+        <path d="M 308 105 A 33 33 0 0 1 302 124" fill="none" stroke="#fff" stroke-width="1.5"/>
+        <text x="318" y="121" fill="#fff" font-size="11.5" font-weight="bold">&alpha;</text>
+        <text x="195" y="176" fill="#cbd5e1" font-size="11" text-anchor="middle">Thể tích V = S&middot;L&middot;cos&alpha; &nbsp;|&nbsp; &sigma;&apos;SL = P_e&middot;(SLcos&alpha;) &rArr; &sigma;&apos; = P_e cos&alpha;</text>
+      </svg>
+    </div>`,
+
+  /* 7. Hai dây song song vuông góc 11201 C12 & Dây góc vuông PH1121 C5 */
+  twoWires: `
+    <div class="ex-svg-grid">
+      <div class="ex-svg-box">
+        <svg viewBox="0 0 320 200" width="100%" style="max-width:340px;">
+          <text x="160" y="16" fill="#facc15" font-size="11.5" font-weight="bold" text-anchor="middle">2 dây song song tam giác vuông cân (11201 C12)</text>
+          <circle cx="80" cy="155" r="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="80" cy="155" r="3" fill="#38bdf8"/>
+          <text x="68" y="182" fill="#38bdf8" font-size="11" font-weight="bold">I₁ = 15A (&odot;)</text>
+          <circle cx="240" cy="155" r="10" fill="#1e293b" stroke="#f87171" stroke-width="2"/>
+          <circle cx="240" cy="155" r="3" fill="#f87171"/>
+          <text x="208" y="182" fill="#f87171" font-size="11" font-weight="bold">I₂ = 32A (&odot;)</text>
+          <line x1="90" y1="155" x2="230" y2="155" stroke="#64748b" stroke-dasharray="4 3"/>
+          <text x="160" y="170" fill="#cbd5e1" font-size="10.5" text-anchor="middle">d = 5,30 cm</text>
+          <line x1="80" y1="155" x2="160" y2="75" stroke="#94a3b8" stroke-dasharray="3 3"/>
+          <line x1="240" y1="155" x2="160" y2="75" stroke="#94a3b8" stroke-dasharray="3 3"/>
+          <circle cx="160" cy="75" r="4" fill="#fff"/>
+          <text x="160" y="96" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">P (90°)</text>
+          <line x1="160" y1="75" x2="122" y2="37" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#ma-b)"/>
+          <text x="102" y="45" fill="#38bdf8" font-size="11" font-weight="bold">B₁</text>
+          <line x1="160" y1="75" x2="218" y2="17" stroke="#f87171" stroke-width="2.4" marker-end="url(#ma-r)"/>
+          <text x="225" y="34" fill="#f87171" font-size="11" font-weight="bold">B₂</text>
+          <line x1="160" y1="75" x2="180" y2="20" stroke="#4ade80" stroke-width="2.8" marker-end="url(#ma-g)"/>
+          <text x="184" y="54" fill="#4ade80" font-size="11" font-weight="bold">B_P = &radic;(B₁²+B₂²)</text>
+        </svg>
+      </div>
+      <div class="ex-svg-box">
+        <svg viewBox="0 0 320 200" width="100%" style="max-width:340px;">
+          <text x="160" y="16" fill="#38bdf8" font-size="11.5" font-weight="bold" text-anchor="middle">Dây uốn góc vuông 90° (PH1121 C5)</text>
+          <line x1="65" y1="165" x2="65" y2="38" stroke="#facc15" stroke-width="3.5" marker-end="url(#ma-y)"/>
+          <line x1="255" y1="165" x2="65" y2="165" stroke="#facc15" stroke-width="3.5" marker-end="url(#ma-y)"/>
+          <text x="52" y="176" fill="#fff" font-size="12" font-weight="bold">O</text>
+          <line x1="65" y1="165" x2="170" y2="60" stroke="#94a3b8" stroke-dasharray="4 3"/>
+          <circle cx="155" cy="75" r="5" fill="#4ade80"/>
+          <text x="166" y="74" fill="#4ade80" font-size="12" font-weight="bold">M (phân giác, a=10cm)</text>
+          <line x1="155" y1="75" x2="65" y2="75" stroke="#38bdf8" stroke-dasharray="3 2"/>
+          <line x1="155" y1="75" x2="155" y2="165" stroke="#38bdf8" stroke-dasharray="3 2"/>
+          <text x="110" y="69" fill="#38bdf8" font-size="10.5" text-anchor="middle">r = a/&radic;2</text>
+          <text x="195" y="128" fill="#cbd5e1" font-size="10.5">2 nhánh gây H cùng chiều (&times;)</text>
+          <text x="195" y="146" fill="#4ade80" font-size="11" font-weight="bold">H = I(&radic;2+1)/(2&pi;a)</text>
+        </svg>
+      </div>
+    </div>`,
+
+  /* 8. Dây trụ đặc phân bố đều + Đồ thị H(r) */
+  solidCylinderWire: `
+    <div class="ex-svg-grid">
+      <div class="ex-svg-box">
+        <svg viewBox="0 0 300 195" width="100%" style="max-width:320px;">
+          <text x="150" y="16" fill="#facc15" font-size="11.5" font-weight="bold" text-anchor="middle">Mặt cắt dây trụ đặc (Định lý Ampere)</text>
+          <circle cx="150" cy="108" r="66" fill="rgba(251,146,60,0.2)" stroke="#fb923c" stroke-width="3"/>
+          <circle cx="150" cy="108" r="36" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3"/>
+          <circle cx="150" cy="108" r="3" fill="#fff"/>
+          <line x1="150" y1="108" x2="186" y2="108" stroke="#38bdf8" stroke-width="2"/>
+          <text x="168" y="102" fill="#38bdf8" font-size="11" font-weight="bold">r</text>
+          <line x1="150" y1="108" x2="103" y2="62" stroke="#fb923c" stroke-width="1.8"/>
+          <text x="116" y="88" fill="#fb923c" font-size="11" font-weight="bold">R</text>
+          <line x1="186" y1="108" x2="186" y2="75" stroke="#4ade80" stroke-width="2.5" marker-end="url(#ma-g)"/>
+          <text x="194" y="82" fill="#4ade80" font-size="11.5" font-weight="bold">H</text>
+          <text x="150" y="190" fill="#cbd5e1" font-size="10.5" text-anchor="middle">Bên trong r &lt; R: I_trong = I(r²/R²) &rArr; H = Ir/(2&pi;R²)</text>
+        </svg>
+      </div>
+      <div class="ex-svg-box">
+        <svg viewBox="0 0 320 195" width="100%" style="max-width:340px;">
+          <text x="160" y="16" fill="#4ade80" font-size="11.5" font-weight="bold" text-anchor="middle">Đồ thị H(r) &amp; 2 nghiệm H = H₀/2 (11206 C13)</text>
+          <line x1="38" y1="162" x2="300" y2="162" stroke="#e2e8f0" stroke-width="1.6" marker-end="url(#ma-w)"/>
+          <line x1="38" y1="162" x2="38" y2="28" stroke="#e2e8f0" stroke-width="1.6" marker-end="url(#ma-w)"/>
+          <text x="294" y="177" fill="#e2e8f0" font-size="11">r</text>
+          <text x="22" y="36" fill="#e2e8f0" font-size="11">H</text>
+          <!-- Linear from (38,162) to (128,46), then 1/r curve to (288,128) -->
+          <line x1="38" y1="162" x2="128" y2="46" stroke="#38bdf8" stroke-width="2.8"/>
+          <path d="M 128 46 Q 170 96, 218 104 T 292 128" fill="none" stroke="#f87171" stroke-width="2.8"/>
+          <line x1="38" y1="104" x2="225" y2="104" stroke="#facc15" stroke-dasharray="4 3"/>
+          <text x="10" y="108" fill="#facc15" font-size="10" font-weight="bold">H₀/2</text>
+          <text x="15" y="50" fill="#fff" font-size="10">H₀</text>
+          <line x1="128" y1="46" x2="128" y2="162" stroke="#64748b" stroke-dasharray="3 3"/>
+          <text x="128" y="177" fill="#fff" font-size="10.5" text-anchor="middle">a</text>
+          <circle cx="83" cy="104" r="4.5" fill="#4ade80"/>
+          <line x1="83" y1="104" x2="83" y2="162" stroke="#4ade80" stroke-dasharray="3 2"/>
+          <text x="83" y="177" fill="#4ade80" font-size="10.5" font-weight="bold" text-anchor="middle">a/2</text>
+          <circle cx="218" cy="104" r="4.5" fill="#4ade80"/>
+          <line x1="218" y1="104" x2="218" y2="162" stroke="#4ade80" stroke-dasharray="3 2"/>
+          <text x="218" y="177" fill="#4ade80" font-size="10.5" font-weight="bold" text-anchor="middle">2a = 6mm</text>
+        </svg>
+      </div>
+    </div>`,
+
+  /* 9. Quỹ đạo đường đinh ốc 20251 C13-15 */
+  helixOrbit: `
+    <div class="ex-svg-box">
+      <svg viewBox="0 0 430 195" width="100%" style="max-width:470px;">
+        <text x="215" y="17" fill="#facc15" font-size="12" font-weight="bold" text-anchor="middle">QUỸ ĐẠO ĐƯỜNG ĐINH ỐC CỦA ELECTRON (20251 · Câu 13–14–15)</text>
+        <line x1="25" y1="105" x2="405" y2="105" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#ma-b)"/>
+        <text x="394" y="95" fill="#38bdf8" font-size="13" font-weight="bold">B</text>
+        <!-- Helix curve -->
+        <path d="M 55 105 C 70 42, 115 42, 130 105 C 145 168, 175 168, 190 105 C 205 42, 250 42, 265 105 C 280 168, 310 168, 325 105 C 335 65, 360 55, 375 82" fill="none" stroke="#4ade80" stroke-width="2.8"/>
+        <!-- Velocity decomposition at start -->
+        <circle cx="55" cy="105" r="5" fill="#facc15"/>
+        <line x1="55" y1="105" x2="105" y2="55" stroke="#facc15" stroke-width="2.4" marker-end="url(#ma-y)"/>
+        <text x="108" y="54" fill="#facc15" font-size="11.5" font-weight="bold">v</text>
+        <line x1="55" y1="105" x2="55" y2="58" stroke="#f87171" stroke-width="2" marker-end="url(#ma-r)"/>
+        <text x="16" y="68" fill="#f87171" font-size="10.5" font-weight="bold">v&perp;=vsin&alpha;</text>
+        <line x1="55" y1="105" x2="102" y2="105" stroke="#c084fc" stroke-width="2" marker-end="url(#ma-p)"/>
+        <text x="68" y="122" fill="#c084fc" font-size="10.5" font-weight="bold">v//=vcos&alpha;</text>
+        <text x="82" y="96" fill="#fff" font-size="11">&alpha;</text>
+        <!-- Radius R -->
+        <line x1="230" y1="105" x2="230" y2="58" stroke="#fb923c" stroke-width="2" marker-end="url(#ma-o)"/>
+        <text x="236" y="84" fill="#fb923c" font-size="12" font-weight="bold">R</text>
+        <!-- Pitch h -->
+        <line x1="92" y1="42" x2="228" y2="42" stroke="#facc15" stroke-width="1.6" marker-start="url(#ma-y)" marker-end="url(#ma-y)"/>
+        <text x="160" y="36" fill="#facc15" font-size="11.5" font-weight="bold" text-anchor="middle">Bước xoắn h = v//&middot;T</text>
+        <text x="215" y="184" fill="#cbd5e1" font-size="10.8" text-anchor="middle">R = (mv sin&alpha;)/(eB) &nbsp;|&nbsp; T = 2&pi;m/(eB) (không phụ thuộc v, &alpha;) &nbsp;|&nbsp; h = v cos&alpha;&middot;T</text>
+      </svg>
+    </div>`,
+
+  /* 10. Đồ thị R theo sqrt(U) lưới 5x3 (20251-21 & 23 TL2) */
+  graphRSqrtU: `
+    <div class="ex-svg-box">
+      <svg viewBox="0 0 430 235" width="100%" style="max-width:480px;">
+        <text x="215" y="17" fill="#facc15" font-size="12" font-weight="bold" text-anchor="middle">LƯỚI 5&times;3 Ô ĐỒ THỊ R THEO &radic;U (20251-21 &amp; 23 · TL Câu 2)</text>
+        <!-- 5 columns x 3 rows: x from 65 to 365 (step 60), y from 185 up to 50 (step 45) -->
+        <g stroke="#334155" stroke-width="1.2">
+          <line x1="65" y1="50" x2="365" y2="50"/><line x1="65" y1="95" x2="365" y2="95"/>
+          <line x1="65" y1="140" x2="365" y2="140"/><line x1="65" y1="185" x2="365" y2="185"/>
+          <line x1="65" y1="50" x2="65" y2="185"/><line x1="125" y1="50" x2="125" y2="185"/>
+          <line x1="185" y1="50" x2="185" y2="185"/><line x1="245" y1="50" x2="245" y2="185"/>
+          <line x1="305" y1="50" x2="305" y2="185"/><line x1="365" y1="50" x2="365" y2="185"/>
+        </g>
+        <!-- Axes -->
+        <line x1="65" y1="185" x2="388" y2="185" stroke="#e2e8f0" stroke-width="2" marker-end="url(#ma-w)"/>
+        <line x1="65" y1="185" x2="65" y2="30" stroke="#e2e8f0" stroke-width="2" marker-end="url(#ma-w)"/>
+        <text x="54" y="198" fill="#e2e8f0" font-size="11">0</text>
+        <text x="365" y="203" fill="#e2e8f0" font-size="11.5" font-weight="bold" text-anchor="middle">&radic;U_s (5 ô)</text>
+        <text x="34" y="54" fill="#e2e8f0" font-size="11.5" font-weight="bold">R_s</text>
+        <!-- WRONG dashed red line to (5,3) -->
+        <line x1="65" y1="185" x2="365" y2="50" stroke="#f87171" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <text x="275" y="64" fill="#f87171" font-size="10" font-weight="bold">SAI (PDF đọc nhầm 3 ô!)</text>
+        <!-- TRUE line through (2,1) -> (185,140), (4,2) -> (305,95), ends at (5,2.5) -> (365,72.5) -->
+        <line x1="65" y1="185" x2="365" y2="72.5" stroke="#4ade80" stroke-width="3"/>
+        <circle cx="185" cy="140" r="5.5" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+        <circle cx="305" cy="95" r="5.5" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+        <text x="195" y="156" fill="#facc15" font-size="10.5" font-weight="bold">Nút chuẩn (2 ô ; 1 ô)</text>
+        <text x="312" y="110" fill="#facc15" font-size="10.5" font-weight="bold">(4 ô ; 2 ô)</text>
+        <text x="185" y="202" fill="#4ade80" font-size="10" text-anchor="middle">20 / 24</text>
+        <text x="305" y="202" fill="#4ade80" font-size="10" text-anchor="middle">40 / 48</text>
+        <text x="30" y="144" fill="#4ade80" font-size="10">1/3 R_s</text>
+        <text x="215" y="224" fill="#cbd5e1" font-size="10.5" text-anchor="middle">Mã 21: (20; 1,00mm) &rArr; B = 0,0675 T | Mã 23: (24; 0,50mm) &rArr; B = 0,162 T</text>
+      </svg>
+    </div>`,
+
+  /* 11. Đồ thị T theo 1/B (20251 bổ sung) */
+  graphTInvB: `
+    <div class="ex-svg-box">
+      <svg viewBox="0 0 360 215" width="100%" style="max-width:390px;">
+        <text x="180" y="17" fill="#38bdf8" font-size="11.5" font-weight="bold" text-anchor="middle">ĐỒ THỊ T THEO B⁻¹ (Lưới 20&times;20 · 20251 bổ sung)</text>
+        <g stroke="#1e293b" stroke-width="1">
+          <line x1="65" y1="35" x2="295" y2="35"/><line x1="65" y1="70" x2="295" y2="70"/>
+          <line x1="65" y1="105" x2="295" y2="105"/><line x1="65" y1="140" x2="295" y2="140"/>
+          <line x1="65" y1="175" x2="295" y2="175"/>
+          <line x1="65" y1="35" x2="65" y2="175"/><line x1="122.5" y1="35" x2="122.5" y2="175"/>
+          <line x1="180" y1="35" x2="180" y2="175"/><line x1="237.5" y1="35" x2="237.5" y2="175"/>
+          <line x1="295" y1="35" x2="295" y2="175"/>
+        </g>
+        <line x1="65" y1="175" x2="315" y2="175" stroke="#e2e8f0" stroke-width="1.8" marker-end="url(#ma-w)"/>
+        <line x1="65" y1="175" x2="65" y2="24" stroke="#e2e8f0" stroke-width="1.8" marker-end="url(#ma-w)"/>
+        <!-- 1:1 diagonal stopping at (19/20, 19/20) -->
+        <line x1="65" y1="175" x2="283.5" y2="42" stroke="#4ade80" stroke-width="2.8"/>
+        <circle cx="157" cy="119" r="4.5" fill="#facc15"/>
+        <line x1="157" y1="119" x2="157" y2="175" stroke="#facc15" stroke-dasharray="3 2"/>
+        <line x1="65" y1="119" x2="157" y2="119" stroke="#facc15" stroke-dasharray="3 2"/>
+        <text x="157" y="191" fill="#facc15" font-size="10.5" font-weight="bold" text-anchor="middle">2,0 T⁻¹</text>
+        <text x="34" y="123" fill="#facc15" font-size="10.5" font-weight="bold">16 ns</text>
+        <text x="20" y="40" fill="#e2e8f0" font-size="10.5">T_s=40ns</text>
+        <text x="295" y="191" fill="#e2e8f0" font-size="10.5" text-anchor="middle">B_s⁻¹=5,0</text>
+        <text x="180" y="209" fill="#cbd5e1" font-size="10.5" text-anchor="middle">Đường chéo tỉ lệ 1:1 &rArr; k = 40/5 = 8,0 ns&middot;T &rArr; m/q = 1,27&middot;10⁻⁹ kg/C</text>
+      </svg>
+    </div>`,
+
+  /* 12. Thanh dẫn trên mặt phẳng nghiêng 20251-25 & 11206 TL2 */
+  inclinedRod: `
+    <div class="ex-svg-grid">
+      <div class="ex-svg-box">
+        <svg viewBox="0 0 320 205" width="100%" style="max-width:340px;">
+          <text x="160" y="16" fill="#facc15" font-size="11.5" font-weight="bold" text-anchor="middle">Mặt cắt 2D: Chiếu lực lên MP nghiêng (góc &theta;)</text>
+          <polygon points="35,175 265,175 265,58" fill="rgba(148,163,184,0.14)" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M 78 175 A 43 43 0 0 0 73 155" fill="none" stroke="#facc15" stroke-width="1.6"/>
+          <text x="86" y="168" fill="#facc15" font-size="12" font-weight="bold">&theta;</text>
+          <!-- B straight up -->
+          <line x1="65" y1="125" x2="65" y2="38" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ma-b)"/>
+          <text x="48" y="62" fill="#38bdf8" font-size="12.5" font-weight="bold">B</text>
+          <!-- Rod cross-section with dot (out of page -> right to left in 3D) -->
+          <circle cx="165" cy="109" r="9" fill="#fb923c" stroke="#fff" stroke-width="1.8"/>
+          <circle cx="165" cy="109" r="2.6" fill="#0f172a"/>
+          <!-- Forces -->
+          <line x1="165" y1="118" x2="165" y2="174" stroke="#f87171" stroke-width="2.6" marker-end="url(#ma-r)"/>
+          <text x="174" y="168" fill="#f87171" font-size="12" font-weight="bold">P = mg</text>
+          <line x1="161" y1="101" x2="128" y2="44" stroke="#c084fc" stroke-width="2.4" marker-end="url(#ma-p)"/>
+          <text x="115" y="48" fill="#c084fc" font-size="12" font-weight="bold">N</text>
+          <line x1="174" y1="109" x2="255" y2="109" stroke="#4ade80" stroke-width="2.8" marker-end="url(#ma-g)"/>
+          <text x="208" y="102" fill="#4ade80" font-size="11.5" font-weight="bold">F = BIL (ngang)</text>
+          <text x="160" y="196" fill="#cbd5e1" font-size="10.5" text-anchor="middle">Cân bằng dọc dốc: F cos&theta; = mg sin&theta; &rArr; I = mg tan&theta; / (BL)</text>
+        </svg>
+      </div>
+      <div class="ex-svg-box">
+        <svg viewBox="0 0 320 205" width="100%" style="max-width:340px;">
+          <text x="160" y="16" fill="#4ade80" font-size="11.5" font-weight="bold" text-anchor="middle">Phối cảnh 3D (như hình đề): I chạy Phải &rarr; Trái</text>
+          <polygon points="45,165 245,165 280,75 80,75" fill="rgba(148,163,184,0.16)" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="45" y1="165" x2="80" y2="132" stroke="#64748b" stroke-dasharray="3 2"/>
+          <line x1="80" y1="75" x2="80" y2="132" stroke="#64748b" stroke-dasharray="3 2"/>
+          <text x="58" y="142" fill="#facc15" font-size="11.5" font-weight="bold">&theta;</text>
+          <!-- Horizontal bar across incline -->
+          <rect x="62" y="112" width="200" height="10" rx="3" fill="#fb923c" stroke="#fff" stroke-width="1.2"/>
+          <!-- Current arrow right to left -->
+          <line x1="230" y1="117" x2="100" y2="117" stroke="#0f172a" stroke-width="2.5" marker-end="url(#ma-r)"/>
+          <line x1="235" y1="138" x2="95" y2="138" stroke="#facc15" stroke-width="2.4" marker-end="url(#ma-y)"/>
+          <text x="165" y="154" fill="#facc15" font-size="11.5" font-weight="bold" text-anchor="middle">Chiều dòng I: Phải &rarr; Trái</text>
+          <!-- B straight up -->
+          <line x1="162" y1="112" x2="162" y2="34" stroke="#38bdf8" stroke-width="2.6" marker-end="url(#ma-b)"/>
+          <text x="174" y="48" fill="#38bdf8" font-size="12.5" font-weight="bold">B (lên)</text>
+          <!-- Force into incline -->
+          <line x1="162" y1="112" x2="205" y2="80" stroke="#4ade80" stroke-width="2.5" marker-end="url(#ma-g)"/>
+          <text x="212" y="88" fill="#4ade80" font-size="11" font-weight="bold">F (vào dốc)</text>
+          <text x="160" y="196" fill="#cbd5e1" font-size="10.5" text-anchor="middle">Quy tắc bàn tay trái: B lên, F vào trong &rArr; I từ phải sang trái!</text>
+        </svg>
+      </div>
+    </div>`,
+
+  /* 13. Bộ lọc vận tốc 11204 TL2 */
+  velocityFilter: `
+    <div class="ex-svg-box">
+      <svg viewBox="0 0 430 215" width="100%" style="max-width:475px;">
+        <text x="215" y="17" fill="#facc15" font-size="12" font-weight="bold" text-anchor="middle">BỘ LỌC VẬN TỐC E &perp; B (Mã 11204 · TL Câu 2)</text>
+        <rect x="75" y="34" width="280" height="10" rx="2" fill="#38bdf8"/>
+        <text x="215" y="42" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">&minus;   &minus;   &minus;   &minus;   &minus;   Bản âm (&minus;)   &minus;   &minus;   &minus;   &minus;</text>
+        <rect x="75" y="174" width="280" height="10" rx="2" fill="#f87171"/>
+        <text x="215" y="182" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">+   +   +   +   +   Bản dương (+)   +   +   +   +</text>
+        <!-- B dots out of page -->
+        <g fill="none" stroke="#94a3b8" stroke-width="1.2">
+          <circle cx="110" cy="68" r="6"/><circle cx="110" cy="68" r="1.8" fill="#94a3b8"/>
+          <circle cx="110" cy="148" r="6"/><circle cx="110" cy="148" r="1.8" fill="#94a3b8"/>
+          <circle cx="290" cy="68" r="6"/><circle cx="290" cy="68" r="1.8" fill="#94a3b8"/>
+          <circle cx="290" cy="148" r="6"/><circle cx="290" cy="148" r="1.8" fill="#94a3b8"/>
+        </g>
+        <text x="304" y="72" fill="#94a3b8" font-size="11" font-weight="bold">B (&odot; ra)</text>
+        <!-- E vector up -->
+        <line x1="92" y1="164" x2="92" y2="54" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ma-b)"/>
+        <text x="80" y="114" fill="#38bdf8" font-size="12" font-weight="bold">E</text>
+        <!-- Incoming ion +q -->
+        <line x1="18" y1="109" x2="180" y2="109" stroke="#facc15" stroke-width="2.2" marker-end="url(#ma-y)"/>
+        <circle cx="185" cy="109" r="9" fill="#facc15" stroke="#fff" stroke-width="1.4"/>
+        <text x="185" y="113" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">q+</text>
+        <!-- Forces on ion -->
+        <line x1="185" y1="99" x2="185" y2="58" stroke="#4ade80" stroke-width="2.6" marker-end="url(#ma-g)"/>
+        <text x="195" y="68" fill="#4ade80" font-size="11" font-weight="bold">F_E = qE (lên)</text>
+        <line x1="185" y1="119" x2="185" y2="160" stroke="#f87171" stroke-width="2.6" marker-end="url(#ma-r)"/>
+        <text x="195" y="158" fill="#f87171" font-size="11" font-weight="bold">F_B = qvB (xuống)</text>
+        <!-- 3 trajectories -->
+        <line x1="194" y1="109" x2="395" y2="109" stroke="#4ade80" stroke-width="2.4" marker-end="url(#ma-g)"/>
+        <text x="366" y="102" fill="#4ade80" font-size="10.2" font-weight="bold">v = E/B (thẳng)</text>
+        <path d="M 194 109 Q 290 105, 368 56" fill="none" stroke="#c084fc" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ma-p)"/>
+        <text x="342" y="54" fill="#c084fc" font-size="10" font-weight="bold">v chậm &rarr; lên</text>
+        <path d="M 194 109 Q 290 113, 368 164" fill="none" stroke="#fb923c" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ma-o)"/>
+        <text x="342" y="170" fill="#fb923c" font-size="10" font-weight="bold">v nhanh &rarr; xuống</text>
+        <text x="215" y="205" fill="#cbd5e1" font-size="10.5" text-anchor="middle">Bay thẳng: v = E/B = 5600 m/s &nbsp;|&nbsp; Tắt E: R = mv/(qB) = 1,162 mm</text>
+      </svg>
+    </div>`,
+
+  /* 14. Máy cấy ion phân tách 10B+ và 11B+ (11201 TL2) */
+  ionImplanter: `
+    <div class="ex-svg-box">
+      <svg viewBox="0 0 430 215" width="100%" style="max-width:475px;">
+        <text x="215" y="17" fill="#facc15" font-size="12" font-weight="bold" text-anchor="middle">MÁY CẤY ION PHÂN TÁCH ¹⁰B⁺ &amp; ¹¹B⁺ (Mã 11201 · TL Câu 2)</text>
+        <!-- Accelerating region -->
+        <rect x="28" y="138" width="105" height="44" rx="6" fill="rgba(250,204,21,0.12)" stroke="#facc15" stroke-width="1.6"/>
+        <text x="80" y="158" fill="#facc15" font-size="11" font-weight="bold" text-anchor="middle">Tăng tốc U</text>
+        <text x="80" y="173" fill="#cbd5e1" font-size="10" text-anchor="middle">U = 20 kV</text>
+        <line x1="133" y1="160" x2="178" y2="160" stroke="#facc15" stroke-width="2.4" marker-end="url(#ma-y)"/>
+        <text x="156" y="152" fill="#facc15" font-size="11" font-weight="bold" text-anchor="middle">v</text>
+        <!-- Magnetic chamber -->
+        <rect x="180" y="30" width="230" height="162" rx="8" fill="rgba(56,189,248,0.10)" stroke="#38bdf8" stroke-width="1.8"/>
+        <text x="372" y="48" fill="#38bdf8" font-size="11.5" font-weight="bold" text-anchor="middle">B (&times; vào)</text>
+        <!-- Two circular arcs bending UP -->
+        <path d="M 180 160 A 68 68 0 0 0 248 92" fill="none" stroke="#4ade80" stroke-width="3" marker-end="url(#ma-g)"/>
+        <text x="242" y="80" fill="#4ade80" font-size="11" font-weight="bold">¹⁰B⁺ (R₁ nhỏ hơn)</text>
+        <path d="M 180 160 A 104 104 0 0 0 284 56" fill="none" stroke="#f87171" stroke-width="3" marker-end="url(#ma-r)"/>
+        <text x="294" y="64" fill="#f87171" font-size="11" font-weight="bold">¹¹B⁺ (R₂ lớn hơn)</text>
+        <!-- Delta R indicator -->
+        <line x1="252" y1="92" x2="286" y2="92" stroke="#facc15" stroke-width="1.8" marker-start="url(#ma-y)" marker-end="url(#ma-y)"/>
+        <text x="295" y="108" fill="#facc15" font-size="11" font-weight="bold">&Delta;R = R₂ &minus; R₁ = 2,5 cm</text>
+        <text x="215" y="208" fill="#cbd5e1" font-size="10.5" text-anchor="middle">v = 6,21&middot;10⁵ m/s &nbsp;|&nbsp; R₁ = 21,5 cm &nbsp;|&nbsp; Cùng v: B&apos; = v(m₂&minus;m₁)/(q&Delta;R) = 0,264 T</text>
+      </svg>
+    </div>`,
+
+  /* 15. Điện trường xoáy & Quy tắc Lenz (11201 C14-15) */
+  eddyEField: `
+    <div class="ex-svg-box">
+      <svg viewBox="0 0 400 205" width="100%" style="max-width:440px;">
+        <text x="200" y="17" fill="#facc15" font-size="12" font-weight="bold" text-anchor="middle">ĐIỆN TRƯỜNG XOÁY &amp; QUY TẮC LENZ (Mã 11201 · Câu 14–15)</text>
+        <circle cx="150" cy="112" r="68" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3"/>
+        <circle cx="150" cy="112" r="46" fill="none" stroke="#4ade80" stroke-width="2.5"/>
+        <!-- B crosses (into page) -->
+        <g stroke="#38bdf8" stroke-width="1.6">
+          <path d="M126,88 l8,8 M134,88 l-8,8"/><path d="M166,88 l8,8 M174,88 l-8,8"/>
+          <path d="M126,128 l8,8 M134,128 l-8,8"/><path d="M166,128 l8,8 M174,128 l-8,8"/>
+          <path d="M146,108 l8,8 M154,108 l-8,8"/>
+        </g>
+        <!-- CCW arrows on loop: from b (3h) to a (12h) -->
+        <path d="M 196 112 A 46 46 0 0 0 154 66" fill="none" stroke="#facc15" stroke-width="3" marker-end="url(#ma-y)"/>
+        <circle cx="150" cy="66" r="5" fill="#f87171"/>
+        <text x="150" y="56" fill="#f87171" font-size="12.5" font-weight="bold" text-anchor="middle">a (12h)</text>
+        <circle cx="196" cy="112" r="5" fill="#f87171"/>
+        <text x="210" y="116" fill="#f87171" font-size="12.5" font-weight="bold">b (3h)</text>
+        <!-- Tangential E vector at a -->
+        <line x1="150" y1="66" x2="105" y2="66" stroke="#facc15" stroke-width="2.4" marker-end="url(#ma-y)"/>
+        <text x="98" y="61" fill="#facc15" font-size="11.5" font-weight="bold">E_xoáy</text>
+        <!-- Explanation block -->
+        <text x="242" y="68" fill="#38bdf8" font-size="11" font-weight="bold">1. B (&times; vào) đang TĂNG</text>
+        <text x="242" y="88" fill="#c084fc" font-size="11" font-weight="bold">2. Lenz &rArr; B_c (&odot; ra ngoài)</text>
+        <text x="242" y="108" fill="#4ade80" font-size="11" font-weight="bold">3. Nắm tay phải: Ngược KĐH</text>
+        <text x="242" y="128" fill="#facc15" font-size="11" font-weight="bold">&rArr; Dòng chạy từ b &rarr; a (B)</text>
+        <text x="242" y="156" fill="#cbd5e1" font-size="10.8">E = (r/2)(dB/dt) &rArr; F = ½qr(dB/dt)</text>
+      </svg>
+    </div>`,
+
+  /* 16. Tam diện thuận sóng điện từ 20251-21/23 C4 */
+  emWaveTriad: `
+    <div class="ex-svg-box">
+      <svg viewBox="0 0 380 205" width="100%" style="max-width:420px;">
+        <text x="190" y="17" fill="#facc15" font-size="12" font-weight="bold" text-anchor="middle">TAM DIỆN THUẬN SÓNG ĐIỆN TỪ (20251-21 &amp; 23 · Câu 4)</text>
+        <!-- Horizontal compass plane -->
+        <polygon points="90,145 180,108 295,125 205,165" fill="rgba(148,163,184,0.12)" stroke="#64748b" stroke-width="1.2"/>
+        <circle cx="192" cy="136" r="4" fill="#fff"/>
+        <!-- v straight UP (+k) -->
+        <line x1="192" y1="136" x2="192" y2="42" stroke="#4ade80" stroke-width="3" marker-end="url(#ma-g)"/>
+        <text x="204" y="54" fill="#4ade80" font-size="12.5" font-weight="bold">v (Thẳng đứng LÊN: +k)</text>
+        <!-- B South (-j) -->
+        <line x1="192" y1="136" x2="132" y2="174" stroke="#38bdf8" stroke-width="3" marker-end="url(#ma-b)"/>
+        <text x="68" y="182" fill="#38bdf8" font-size="12" font-weight="bold">B (Nam: &minus;j)</text>
+        <!-- E West (-i) -->
+        <line x1="192" y1="136" x2="108" y2="116" stroke="#f87171" stroke-width="3" marker-end="url(#ma-r)"/>
+        <text x="25" y="114" fill="#f87171" font-size="12" font-weight="bold">E (Tây: &minus;i)</text>
+        <!-- East & North dashed references -->
+        <line x1="192" y1="136" x2="270" y2="154" stroke="#64748b" stroke-dasharray="3 3"/>
+        <text x="275" y="159" fill="#94a3b8" font-size="10.5">Đông (+i)</text>
+        <line x1="192" y1="136" x2="245" y2="104" stroke="#64748b" stroke-dasharray="3 3"/>
+        <text x="250" y="106" fill="#94a3b8" font-size="10.5">Bắc (+j)</text>
+        <text x="190" y="198" fill="#cbd5e1" font-size="10.8" text-anchor="middle">Kiểm tra: E &times; B = (&minus;i) &times; (&minus;j) = +k (hướng lên) &amp; cùng pha cực đại &rarr; B</text>
+      </svg>
+    </div>`
+};
+
+const EXAM_BANK = [
+  /* ===================== CHƯƠNG 1 ===================== */
+  {
+    ch: 'c1', chLabel: 'Chương 1: Trường Tĩnh Điện', isTL2: false,
+    title: 'Dạng 1.1 – Lý thuyết phản xạ 10 giây Chương 1 (12 câu trải đều 7 đề)',
+    tags: 'lý thuyết đơn vị điện thế thế năng mặt đẳng thế gauss lưu số 20251 11201 11204 11206 ph1121',
+    method: `<strong>Mẹo loại trừ nhanh:</strong> (1) Đặc trưng về <em>lực</em> là ${M(V('E'))} (đơn vị V/m), đặc trưng về <em>dự trữ năng lượng</em> là <strong>điện thế V</strong>; (2) ${M(`V = ${F('q','4&pi;&epsilon;<sub>0</sub>&epsilon;r')}`)} <strong>giữ dấu q, mẫu r<sup>1</sup></strong>; (3) Mặt đẳng thế: công bằng 0 chỉ trên <strong>CÙNG 1 mặt đẳng thế</strong>; (4) Định luật Gauss: ${M(`${OP('&oint;','S')}${V('D')}&middot;d${V('S')} = &Sigma;q<sub>i</sub>`)} không phụ thuộc bán kính mặt kín; (5) Trường tĩnh điện là trường thế nên ${M(`${OP('&oint;','')}${V('E')}&middot;d${V('l')} = 0`)}.`,
+    svg: '',
+    probs: [
+      {
+        code: '20251-21/23/25 · C1–C3',
+        q: 'Đơn vị E, đại lượng đặc trưng năng lượng/lực, công thức điện thế & thế năng tương tác.',
+        sol: `<ul>
+          <li><strong>20251-21/23 C1:</strong> Đơn vị SI của E &rarr; <strong>B (V/m)</strong>. &nbsp;|&nbsp; <strong>20251-25 C1:</strong> Đơn vị SI thế năng điện &rarr; <strong>D (J)</strong>.</li>
+          <li><strong>20251-21/23 C2:</strong> Đặc trưng dự trữ năng lượng &rarr; <strong>B (điện thế)</strong>. &nbsp;|&nbsp; <strong>20251-25 C2 &amp; PH1121 C13:</strong> Đặc trưng tác dụng lực &rarr; <strong>cường độ điện trường</strong>.</li>
+          <li><strong>20251-21/23 C3:</strong> Điện thế điện tích điểm &rarr; <strong>A</strong> (${M(`V = ${F('q','4&pi;&epsilon;<sub>0</sub>&epsilon;r')}`)}). &nbsp;|&nbsp; <strong>20251-25 C3:</strong> Thế năng 2 điện tích &rarr; <strong>C</strong> (${M(`W = ${F('qq<sub>0</sub>','4&pi;&epsilon;<sub>0</sub>&epsilon;r')} + C`)}).</li>
+        </ul>`
+      },
+      {
+        code: '11201 · 11204 · 11206 · PH1121',
+        q: 'Lực Coulomb vs Hấp dẫn, Mặt đẳng thế, Định luật Gauss, Lưu số trường tĩnh điện.',
+        sol: `<ul>
+          <li><strong>11204 C1:</strong> Lực tĩnh điện &amp; hấp dẫn giống nhau: <strong>A (độ lớn tỉ lệ nghịch bình phương khoảng cách)</strong>.</li>
+          <li><strong>11204 C2 &amp; PH1121 C4:</strong> Phát biểu KHÔNG đúng về mặt đẳng thế &rarr; <strong>A (Công dịch chuyển giữa HAI mặt đẳng thế bằng 0 &mdash; SAI!)</strong>.</li>
+          <li><strong>11201 C1:</strong> Định luật Gauss &rarr; <strong>D</strong> (${M(`${OP('&oint;','S')}${V('D')}&middot;d${V('S')} = &Sigma;q<sub>i</sub>`)}). &nbsp;|&nbsp; <strong>11201 C3:</strong> Tăng gấp đôi bán kính mặt cầu Gauss &rarr; điện thông <strong>B (Không đổi)</strong>.</li>
+          <li><strong>11206 C1:</strong> Độ lớn E &rarr; <strong>A</strong> (${M(`${F('|q|','4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>2</sup>')}`)}). &nbsp;|&nbsp; <strong>11206 C2:</strong> Lưu số ${M(V('E'))} dọc đường cong kín &rarr; <strong>D (bằng không)</strong>.</li>
+        </ul>`
+      }
+    ]
+  },
+  {
+    ch: 'c1', chLabel: 'Chương 1: Trường Tĩnh Điện', isTL2: false,
+    title: 'Dạng 1.2 – Hạt bụi cân bằng trong tụ phẳng & Tổng hợp lực Coulomb',
+    tags: 'hạt bụi cân bằng tụ phẳng coulomb thẳng hàng 20251 11206 11204 ph1121',
+    method: `<strong>Quy trình 3 bước:</strong> (1) Trọng lực luôn hướng xuống &rArr; lực điện ${M(`${V('F')}<sub>đ</sub> = q${V('E')}`)} phải hướng lên; (2) <strong>Kiểm tra chiều ${M(V('E'))} để chốt DẤU q:</strong> E hướng xuống &rArr; q &lt; 0; E hướng lên &rArr; q &gt; 0; (3) Tính độ lớn ${M(`|q| = ${F('mgd','U')}`)} (nhớ đổi gam &rarr; 10<sup>&minus;3</sup> kg!).`,
+    svg: EXAM_SVGS.dustCapacitor,
+    probs: [
+      {
+        code: '20251-21, 23, 25 · Câu 6 (ĐÍNH CHÍNH MÃ 25)',
+        q: 'Tụ phẳng nằm ngang d = 1,2 cm, U = 8,4 V, hạt bụi m = 2,2&middot;10<sup>&minus;7</sup> g nằm cân bằng. Tìm điện tích q.',
+        sol: `Đổi ${M(`m = 2,2&middot;10<sup>&minus;10</sup> kg`)}, ${M(`d = 0,012 m`)}. Độ lớn: ${M(`|q| = ${F('mgd','U')} = ${F('2,2&middot;10<sup>&minus;10</sup>&middot;9,81&middot;0,012','8,4')} &approx; 3,1&middot;10<sup>&minus;12</sup> C = 3,1 pC`)}.<br>
+        &bull; <strong>Mã 21 &amp; 23:</strong> Đề cho E hướng <em>từ trên xuống dưới</em> &rArr; <strong>q = &minus;3,1 pC &rarr; Đáp án B</strong>.<br>
+        &bull; <strong>Mã 25 (Sửa lỗi PDF Tuấn Teo Tóp):</strong> Ảnh đề gốc cho E hướng <em>từ dưới lên trên</em> &rArr; <strong>q = +3,1 pC &rarr; Đáp án D</strong>!`
+      },
+      {
+        code: '11206 · Câu 4 (ĐÍNH CHÍNH) & 11204 · Câu 5',
+        q: 'Tổng hợp lực Coulomb thẳng hàng (11206 C4) &amp; tìm khoảng cách l khi biết điểm E = 0 (11204 C5, PH1121 C12).',
+        sol: `&bull; <strong>11206 C4:</strong> q<sub>1</sub>=14 nC, q<sub>2</sub>=&minus;26 nC, q<sub>3</sub>=21 nC; AO=120 mm, OB=160 mm. Hai lực hút ngược chiều: ${M(`F<sub>12</sub> = 0,227 mN`)}, ${M(`F<sub>32</sub> = 0,1915 mN`)} &rArr; ${M(`F<sub>2</sub> = |F<sub>12</sub> &minus; F<sub>32</sub>| = 0,0355 &approx; 0,04 mN`)} &rarr; <strong>Đáp án D</strong> (PDF khoanh nhầm C).<br>
+        &bull; <strong>11204 C5 &amp; PH1121 C12:</strong> q<sub>1</sub>=16 &mu;C, q<sub>2</sub>=1 &mu;C cùng dấu &rArr; điểm E=0 nằm trong AB: ${M(`${F('r<sub>1</sub>','r<sub>2</sub>')} = ${SQ(F('16','1'))} = 4`)} &rArr; r<sub>2</sub> = 9,6/4 = 2,4 cm &rArr; <strong>l = 9,6 + 2,4 = 12 cm &rarr; Đáp án D</strong>.`
+      }
+    ]
+  },
+  {
+    ch: 'c1', chLabel: 'Chương 1: Trường Tĩnh Điện', isTL2: false,
+    title: 'Dạng 1.3 – Cung tròn, Dây đối xứng & Mặt cầu/Khối cầu (Định lý O-G)',
+    tags: 'cung tròn nửa vòng tròn đối xứng mặt cầu khối cầu gauss 20251 11201 11204 ph1121',
+    method: `<strong>3 công thức gốc:</strong> Cung tròn chắn góc 2&alpha;: ${M(`E = ${F('2k&lambda;','R')}sin&alpha; = ${F('&lambda;','2&pi;&epsilon;<sub>0</sub>R')}sin&alpha;`)}; Vỏ cầu rỗng: E<sub>trong</sub> = 0, E<sub>ngoài</sub> = ${M(`${F('k|Q|','r<sup>2</sup>')}`)} (nhớ cộng bán kính R nếu đề cho "cách mặt cầu"); Khối cầu đặc: ${M(`E<sub>trong</sub> = ${F('&rho;r','3&epsilon;<sub>0</sub>')}`)}.`,
+    svg: EXAM_SVGS.chargedArc,
+    probs: [
+      {
+        code: '20251-21/23/25 · Câu 7 & 11201 · Câu 9',
+        q: 'Cung tròn chắn góc 2&alpha; tại tâm O và dây gồm 2 đoạn thẳng 2R + nửa vòng tròn R = 11,3 cm, &lambda; = 3,14 nC/m.',
+        sol: `&bull; <strong>20251-21/23 C7:</strong> ${M(`E = ${F('2k&lambda;','R')}sin&alpha;`)} &rarr; <strong>A</strong>. &nbsp;|&nbsp; <strong>20251-25 C7:</strong> ${M(`E = ${F('&lambda;','2&pi;&epsilon;<sub>0</sub>R')}sin&alpha;`)} &rarr; <strong>B</strong>.<br>
+        &bull; <strong>11201 C9:</strong> Hai đoạn thẳng đối xứng hai bên qua O <strong>tự triệt tiêu hoàn toàn</strong>! Chỉ còn nửa vòng tròn (&alpha; = 90&deg;): ${M(`E<sub>O</sub> = ${F('&lambda;','2&pi;&epsilon;<sub>0</sub>R')} = ${F('3,14&middot;10<sup>&minus;9</sup>','2&middot;3,14&middot;8,86&middot;10<sup>&minus;12</sup>&middot;0,113')} &approx; 500 V/m`)} &rarr; <strong>Đáp án A</strong>.`
+      },
+      {
+        code: '11204 C7–8 · 11201 C7 · PH1121 C9, C11',
+        q: 'Mặt cầu tích điện đều &amp; Khối cầu đặc tích điện đều.',
+        sol: `<ul>
+          <li><strong>11204 C7–8</strong> (R=4 cm, Q=4 nC): tại tâm O &rarr; <strong>E = 0 (D)</strong>; tại M cách <em>mặt cầu</em> 6 cm &rArr; r = 4+6 = 10 cm = 0,1 m &rArr; ${M(`E = ${F('8,98&middot;10<sup>9</sup>&middot;4&middot;10<sup>&minus;9</sup>','0,1<sup>2</sup>')} &approx; 3600 V/m`)} &rarr; <strong>D</strong>.</li>
+          <li><strong>11201 C7</strong> (R=14 cm, Q=26 &mu;C, r=20 cm): ${M(`E = 5,84&middot;10<sup>6</sup> V/m`)} &rarr; <strong>A</strong>.</li>
+          <li><strong>PH1121 C9</strong> (R=4,33 cm, V=100 V): ${M(`&sigma; = ${F('&epsilon;<sub>0</sub>V','R')} &approx; 2&middot;10<sup>&minus;8</sup> C/m<sup>2</sup>`)} &rarr; <strong>D</strong>.</li>
+          <li><strong>PH1121 C11</strong> (Khối cầu đặc bán kính a, tại r = a/2): ${M(`E = ${F('&rho;(a/2)','3&epsilon;<sub>0</sub>')} = ${F('&rho;a','6&epsilon;<sub>0</sub>')}`)} &rarr; <strong>C</strong>.</li>
+        </ul>`
+      }
+    ]
+  },
+  {
+    ch: 'c1', chLabel: 'Chương 1: Trường Tĩnh Điện', isTL2: false,
+    title: 'Dạng 1.4 – Công, Thế năng & Đọc đồ thị Đường đẳng thế (11201 C4–5–6)',
+    tags: 'đường đẳng thế công thế năng đồ thị 11201 11204 ph1121',
+    method: `<strong>Quy tắc đọc hình đẳng thế:</strong> (1) Điểm trên cùng 1 đường đẳng thế thì U = 0 &rArr; A = 0; (2) ${M(`E = |${F('&Delta;V','&Delta;n')}|`)} &rArr; <strong>chỗ nào các đường đẳng thế sít nhau hơn (dày hơn) thì E lớn hơn</strong>.`,
+    svg: EXAM_SVGS.equipotential,
+    probs: [
+      {
+        code: '11201 · Cụm Câu 4–5–6 & 11204 C4 & PH1121 C10',
+        q: 'Đồ thị đường đẳng thế 8V–0V (11201 C4–6), tính U = A/q (11204 C4) và thế năng tương tác (PH1121 C10).',
+        sol: `<ul>
+          <li><strong>11201 C4–5–6:</strong> A, B cùng trên đường 2V &rArr; <strong>C4: U<sub>AB</sub> = 0 V (C)</strong>; <strong>C5: A<sub>AB</sub> = 0 eV (B)</strong>; quanh A đường đẳng thế dày hơn quanh B &rArr; <strong>C6: E<sub>A</sub> &gt; E<sub>B</sub> (C)</strong>.</li>
+          <li><strong>11204 C4:</strong> ${M(`U = ${F('A','q')} = ${F('45 &mu;J','1,5 &mu;C')} = 30 V`)} &rarr; <strong>C</strong>.</li>
+          <li><strong>PH1121 C10:</strong> ${M(`W = ${F('q<sub>1</sub>q<sub>2</sub>','4&pi;&epsilon;<sub>0</sub>r')} = ${F('3,14&middot;(&minus;8,86)&middot;10<sup>&minus;12</sup>','4&middot;3,14&middot;8,86&middot;10<sup>&minus;12</sup>&middot;0,1')} = &minus;2,5 J`)} &rarr; <strong>B</strong>.</li>
+        </ul>`
+      }
+    ]
+  },
+  {
+    ch: 'c1', chLabel: 'Chương 1: Trường Tĩnh Điện', isTL2: false,
+    title: 'Tự luận Chương 1 (Câu 1 Lý thuyết): Lưỡng cực điện, Điện thông & Trường thế',
+    tags: 'tự luận câu 1 lưỡng cực điện thông công thế năng 20251-21 11206 11201',
+    method: `<strong>3 câu lý thuyết Chương 1 đã ra thi chính thức:</strong> Luôn có <strong>hình vẽ vectơ chuẩn</strong> + viết đúng ký hiệu vectơ và tích phân kín ${M(OP('&oint;','S'))}.`,
+    svg: EXAM_SVGS.dipole,
+    probs: [
+      {
+        code: '20251-21 · TL Câu 1 (Lưỡng cực điện)',
+        q: 'Định nghĩa lưỡng cực, p<sub>e</sub>, lưỡng cực đàn hồi; vẽ hình &amp; tính E<sub>M</sub> trên trung trực.',
+        sol: `&bull; ${M(`${V('p')}<sub>e</sub> = q${V('l')}`)} hướng từ <strong>&minus;q sang +q</strong>. Phân tử không phân cực bị dịch chuyển trọng tâm điện tích &plusmn; tạo lưỡng cực đàn hồi (cân bằng lực điện với lực đàn hồi nội phân tử).<br>
+        &bull; Trên trung trực cách trung điểm đoạn r (${M(`l &ll; r`)}): ${M(`E<sub>+</sub> = E<sub>&minus;</sub> = ${F('q','4&pi;&epsilon;<sub>0</sub>r<sub>1</sub><sup>2</sup>')}`)}, hình bình hành cho ${M(`${V('E')}<sub>M</sub>`)} song song trục, <strong>ngược chiều ${M(`${V('p')}<sub>e</sub>`)}</strong>: ${M(`E<sub>M</sub> = 2E<sub>+</sub>cos&alpha; = 2${F('q','4&pi;&epsilon;<sub>0</sub>r<sub>1</sub><sup>2</sup>')}${F('l/2','r<sub>1</sub>')} &approx; ${F('p<sub>e</sub>','4&pi;&epsilon;<sub>0</sub>r<sup>3</sup>')}`)}.`
+      },
+      {
+        code: '11206 · TL Câu 1 & 11201 · TL Câu 1',
+        q: 'Đường sức &amp; điện thông qua mặt cầu (11206 TL1); Công của lực tĩnh điện &amp; chứng minh trường thế (11201 TL1).',
+        sol: `&bull; <strong>11206 TL1:</strong> ${M(`&Phi;<sub>e</sub> = ${OP('&int;','S')}${V('D')}&middot;d${V('S')}`)}. Qua mặt cầu bán kính R bao quanh q: ${M(`&Phi;<sub>e</sub> = ${F('q','4&pi;R<sup>2</sup>')}&middot;4&pi;R<sup>2</sup> = q`)}.<br>
+        &bull; <strong>11201 TL1:</strong> ${M(`A<sub>MN</sub> = ${OP('&int;','r<sub>M</sub>','r<sub>N</sub>')}${F('qq<sub>0</sub>','4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>2</sup>')}dr = ${F('qq<sub>0</sub>','4&pi;&epsilon;<sub>0</sub>&epsilon;')}(${F('1','r<sub>M</sub>')} &minus; ${F('1','r<sub>N</sub>')})`)} &rArr; không phụ thuộc đường đi (trường thế) &rArr; ${M(`W(r) = ${F('qq<sub>0</sub>','4&pi;&epsilon;<sub>0</sub>&epsilon;r')} + C`)}.`
+      }
+    ]
+  },
+
+  /* ===================== CHƯƠNG 2 ===================== */
+  {
+    ch: 'c2', chLabel: 'Chương 2: Vật Dẫn & Tụ Điện', isTL2: false,
+    title: 'Dạng 2.1 – Tụ phẳng, Tụ cầu, Nối 2 quả cầu đẳng thế & Hai mặt cầu đồng tâm',
+    tags: 'vật dẫn tụ điện tụ phẳng tụ cầu mật độ năng lượng mặt cầu đồng tâm điện hưởng 20251 11201 11204 11206 ph1121',
+    method: `<strong>Bộ công thức vàng Chương 2:</strong> (1) Nối 2 quả cầu xa nhau: ${M(`V<sub>A</sub>=V<sub>B</sub> &rArr; ${F('Q<sub>A</sub>','Q<sub>B</sub>')} = ${F('R<sub>A</sub>','R<sub>B</sub>')}`)}; (2) Tụ phẳng: ${M(`U = ${F('&sigma;d','&epsilon;<sub>0</sub>&epsilon;')}`)}, ${M(`w<sub>e</sub> = ${F('&sigma;<sup>2</sup>','2&epsilon;<sub>0</sub>&epsilon;')}`)}; (3) Hai mặt cầu đồng tâm (${M(`R<sub>1</sub> &lt; r &lt; R<sub>2</sub>`)}): <strong>E<sub>M</sub> chỉ do vỏ trong Q<sub>1</sub></strong>, còn <strong>V<sub>M</sub> = V<sub>1</sub>(r) + V<sub>2</sub>(R<sub>2</sub>) do cả hai vỏ</strong>, năng lượng là năng lượng tụ cầu!`,
+    svg: EXAM_SVGS.concentricSpheres,
+    probs: [
+      {
+        code: '11206 · Cụm Câu 7–8–9 (2 mặt cầu đồng tâm)',
+        q: 'R<sub>1</sub> = 2 cm (Q<sub>1</sub> = +3 nC), R<sub>2</sub> = 4 cm (Q<sub>2</sub> = &minus;3 nC). Tại M cách tâm r = 3 cm: tìm E<sub>M</sub>, V<sub>M</sub> và năng lượng W giữa hai mặt cầu.',
+        sol: `<ul>
+          <li><strong>Câu 7 (E<sub>M</sub>):</strong> Vỏ ngoài không gây trường bên trong &rArr; ${M(`E<sub>M</sub> = k${F('|Q<sub>1</sub>|','r<sup>2</sup>')} = 8,98&middot;10<sup>9</sup>&middot;${F('3&middot;10<sup>&minus;9</sup>','0,03<sup>2</sup>')} &approx; 30 kV/m`)} &rarr; <strong>C</strong>.</li>
+          <li><strong>Câu 8 (V<sub>M</sub>):</strong> ${M(`V<sub>M</sub> = k(${F('Q<sub>1</sub>','r')} + ${F('Q<sub>2</sub>','R<sub>2</sub>')}) = 26,94(${F('1','0,03')} &minus; ${F('1','0,04')}) &approx; 225 V`)} &rarr; <strong>A</strong>.</li>
+          <li><strong>Câu 9 (W):</strong> Năng lượng tụ cầu: ${M(`W = ${F('kQ<sub>1</sub><sup>2</sup>','2')}(${F('1','R<sub>1</sub>')} &minus; ${F('1','R<sub>2</sub>')}) = 10,1&middot;10<sup>&minus;7</sup> J`)} &rarr; <strong>D</strong>.</li>
+        </ul>`
+      },
+      {
+        code: '20251-21/23/25 C11–12 · 11204 C6 · 11206 C3, C5 · 11201 C2 · PH1121 C3',
+        q: 'Tụ phẳng có điện môi (&sigma;, U, w<sub>e</sub>), điện dung tụ cầu/tụ phẳng &amp; lý thuyết vật dẫn.',
+        sol: `<ul>
+          <li><strong>20251-21 C11–12</strong> (&epsilon;=3, d=1mm, &sigma;=16 nC/m<sup>2</sup>): <strong>U = 0,602 V (A)</strong>; <strong>w<sub>e</sub> = 4,82&middot;10<sup>&minus;6</sup> J/m<sup>3</sup> (A)</strong>.</li>
+          <li><strong>20251-23/25 C11–12</strong> (&epsilon;=5, d=1mm, &sigma;=12 nC/m<sup>2</sup>): <strong>U = 0,27 V</strong> (Mã 23: C, Mã 25: D); <strong>w<sub>e</sub> = 1,63&middot;10<sup>&minus;6</sup> J/m<sup>3</sup></strong> (Mã 23: A, Mã 25: D).</li>
+          <li><strong>11204 C6</strong> (S=7,5 mm<sup>2</sup>, d=1,5 mm): ${M(`C = ${F('&epsilon;<sub>0</sub>S','d')} = 44,3&middot;10<sup>&minus;3</sup> pF`)} &rarr; <strong>C</strong>. &nbsp;|&nbsp; <strong>PH1121 C3</strong> (tụ cầu 5 cm, 6 cm): <strong>C = 33,38 pF (A)</strong>.</li>
+          <li><strong>11206 C5:</strong> Nối 2 quả cầu R và 2R &rArr; Q<sub>A</sub>/Q<sub>B</sub> = <strong>1/2 (B)</strong>. &nbsp;|&nbsp; <strong>11206 C3:</strong> Góc giữa E và pháp tuyến vật dẫn &rarr; <strong>0&deg; (A)</strong>. &nbsp;|&nbsp; <strong>11201 C2:</strong> Phát biểu sai về điện hưởng &rarr; <strong>C (|q&apos;| &gt; |q|)</strong>.</li>
+        </ul>`
+      },
+      {
+        code: '20251-25 · TL Câu 1 (Dẫn công thức U, C tụ phẳng & tụ cầu)',
+        q: 'Thiết lập công thức hiệu điện thế và điện dung của tụ phẳng và tụ cầu.',
+        sol: `Quy trình 3 bước: (1) Viết E(r) từ O-G &rarr; (2) Tính ${M(`U = ${OP('&int;','(1)','(2)')}E dr`)} &rarr; (3) Suy ra ${M(`C = ${F('Q','U')}`)}:<br>
+        &bull; <strong>Tụ phẳng:</strong> ${M(`E = ${F('Q','&epsilon;<sub>0</sub>&epsilon;S')}`)} &rArr; ${M(`U = ${F('Qd','&epsilon;<sub>0</sub>&epsilon;S')}`)} &rArr; ${M(`C = ${F('&epsilon;<sub>0</sub>&epsilon;S','d')}`)}.<br>
+        &bull; <strong>Tụ cầu:</strong> ${M(`E(r) = ${F('Q','4&pi;&epsilon;<sub>0</sub>&epsilon;r<sup>2</sup>')}`)} &rArr; ${M(`U = ${F('Q','4&pi;&epsilon;<sub>0</sub>&epsilon;')}(${F('1','R<sub>1</sub>')} &minus; ${F('1','R<sub>2</sub>')})`)} &rArr; ${M(`C = ${F('4&pi;&epsilon;<sub>0</sub>&epsilon;R<sub>1</sub>R<sub>2</sub>','R<sub>2</sub> &minus; R<sub>1</sub>')}`)}.`
+      }
+    ]
+  },
+
+  /* ===================== CHƯƠNG 3 ===================== */
+  {
+    ch: 'c3', chLabel: 'Chương 3: Điện Môi', isTL2: false,
+    title: 'Dạng 3.1 – Phân cực điện môi, Mật độ điện tích liên kết &sigma;\' & Đính chính 11204 C3',
+    tags: 'điện môi phân cực mật độ điện tích liên kết cảm ứng điện 20251-23 11201 11204 11206',
+    method: `<strong>Công thức 1 dòng:</strong> ${M(`&sigma;&apos; = P<sub>e</sub> = (&epsilon; &minus; 1)&epsilon;<sub>0</sub>E = (&epsilon; &minus; 1)&epsilon;<sub>0</sub>${F('U','d')}`)} (nhớ trừ 1 trong ${M(`&chi;<sub>e</sub> = &epsilon; &minus; 1`)}!). Và <strong>vectơ cảm ứng điện ${M(V('D'))} không phụ thuộc môi trường</strong>.`,
+    svg: EXAM_SVGS.dielectricCylinder,
+    probs: [
+      {
+        code: '11204 C3 (ĐÍNH CHÍNH) · 11201 C8 · 11206 C6',
+        q: 'Đại lượng không phụ thuộc môi trường (11204 C3) &amp; tính mật độ điện tích liên kết &sigma;&apos; trong tụ phẳng.',
+        sol: `<ul>
+          <li><strong>11204 C3 (Sửa lỗi PDF chọn nhầm C):</strong> Đại lượng KHÔNG phụ thuộc &epsilon; là <strong>B. Cảm ứng điện (${M(V('D'))})</strong>.</li>
+          <li><strong>11201 C8</strong> (&epsilon;=2,60, d=2 mm, U=300 V): ${M(`&sigma;&apos; = (2,60&minus;1)&middot;8,86&middot;10<sup>&minus;12</sup>&middot;${F('300','2&middot;10<sup>&minus;3</sup>')} = 2,13&middot;10<sup>&minus;6</sup> C/m<sup>2</sup>`)} &rarr; <strong>C</strong>.</li>
+          <li><strong>11206 C6</strong> (&epsilon;=6, d=4 mm, U=1200 V): ${M(`&sigma;&apos; = (6&minus;1)&middot;8,86&middot;10<sup>&minus;12</sup>&middot;${F('1200','4&middot;10<sup>&minus;3</sup>')} = 1,33&middot;10<sup>&minus;5</sup> C/m<sup>2</sup>`)} &rarr; <strong>A</strong>.</li>
+        </ul>`
+      },
+      {
+        code: '20251-23 · TL Câu 1 (Chứng minh &sigma;\' = P_e cos&alpha;)',
+        q: 'Trình bày phân cực điện môi, định nghĩa P<sub>e</sub> và chứng minh &sigma;&apos; = P<sub>e</sub>cos&alpha;.',
+        sol: `Xét khối trụ xiên đáy S, đường sinh L song song ${M(`${V('P')}<sub>e</sub>`)}, hợp với pháp tuyến ${M(V('n'))} góc &alpha;. Thể tích ${M(`V = SLcos&alpha;`)}. Tổng mômen điện tính theo 2 cách: ${M(`p = P<sub>e</sub>V = P<sub>e</sub>SLcos&alpha;`)} và ${M(`p = q&apos;L = &sigma;&apos;SL`)} &rArr; <strong>${M(`&sigma;&apos; = P<sub>e</sub>cos&alpha; = P<sub>en</sub>`)}</strong>.`
+      }
+    ]
+  },
+
+  /* ===================== CHƯƠNG 4 ===================== */
+  {
+    ch: 'c4', chLabel: 'Chương 4: Từ Trường Không Đổi', isTL2: false,
+    title: 'Dạng 4.1 – Lý thuyết Từ trường, Dây hữu hạn, Dây góc vuông & 2 dây song song',
+    tags: 'từ trường dây thẳng góc vuông hai dây song song biot savart 11201 11204 11206 ph1121',
+    method: `<strong>Quy tắc tổng hợp:</strong> Dùng <em>quy tắc nắm tay phải</em> tìm chiều từng vectơ ${M(V('B'))} (vuông góc bán kính nối từ dây tới điểm xét). Dây hữu hạn: ${M(`H = ${F('I','4&pi;r')}(cos&theta;<sub>1</sub> &minus; cos&theta;<sub>2</sub>)`)}; tia bán vô hạn: ${M(`H = ${F('I','4&pi;r')}(cos&theta;<sub>1</sub> + 1)`)}.`,
+    svg: EXAM_SVGS.twoWires,
+    probs: [
+      {
+        code: '11201 C12 · PH1121 C2, C5 · Lý thuyết 11204/11206',
+        q: 'Tính từ trường dây thẳng/góc vuông/2 dây song song và nhóm câu lý thuyết từ trường.',
+        sol: `<ul>
+          <li><strong>11201 C12:</strong> Tam giác vuông cân cạnh huyền d=5,30 cm &rArr; ${M(`R = d/${SQ('2')} = 3,748 cm`)}, ${M(`${V('B')}<sub>1</sub> &perp; ${V('B')}<sub>2</sub>`)}. Tính B<sub>1</sub>=80,05 &mu;T, B<sub>2</sub>=170,77 &mu;T &rArr; ${M(`B<sub>P</sub> = ${SQ('B<sub>1</sub><sup>2</sup>+B<sub>2</sub><sup>2</sup>')} &approx; 189 &mu;T`)} &rarr; <strong>A</strong>.</li>
+          <li><strong>PH1121 C2:</strong> Đoạn dây nhìn góc 60&deg; (&beta;=30&deg;), r=5 cm, I=6,28 A &rArr; ${M(`H = ${F('I','2&pi;r')}sin30&deg; = 10 A/m`)} &rarr; <strong>A</strong>.</li>
+          <li><strong>PH1121 C5:</strong> Dây góc vuông I=2 A, M trên phân giác a=10 cm &rArr; ${M(`H = ${F('I('+SQ('2')+'+1)','2&pi;a')} &approx; 7,73 A/m`)} &rarr; <strong>C</strong>.</li>
+          <li><strong>Lý thuyết nhanh:</strong> 11204 C9 &amp; PH1121 C1 &rarr; <strong>D (2 điện tích đứng yên không phải tương tác từ)</strong>; 11204 C12 &rarr; <strong>A (cảm ứng từ)</strong>; 11206 C10 &rarr; <strong>D (lực từ trùng tiếp tuyến là SAI)</strong>; 11206 C11 &rarr; <strong>D (${M(`&mu;<sub>0</sub>&mu;${F('I','2&pi;r')}`)})</strong>.</li>
+        </ul>`
+      }
+    ]
+  },
+  {
+    ch: 'c4', chLabel: 'Chương 4: Từ Trường Không Đổi', isTL2: false,
+    title: 'Dạng 4.2 – Dây trụ đặc phân bố đều (Ra ở 5/6 đề!) & Lực Ampere giữ dây "nổi"',
+    tags: 'dây trụ đặc ampere dây nổi lực từ mômen từ 20251 11201 11204 11206',
+    method: `<strong>2 công thức ăn điểm tức thì:</strong> (1) Bên trong dây trụ đặc (r &le; R): ${M(`H = ${F('Ir','2&pi;R<sup>2</sup>')}`)}; bên ngoài (r &ge; R): ${M(`H = ${F('I','2&pi;r')}`)}. Tìm vị trí có ${M(`H = ${F('1','n')}H<sub>0</sub>`)} luôn có 2 nghiệm <strong>r<sub>1</sub> = R/n</strong> và <strong>r<sub>2</sub> = nR</strong>! (2) Dây "nổi": ${M(`BIl = mg &rArr; I<sub>min</sub> = ${F('mg','Bl')}`)}.`,
+    svg: EXAM_SVGS.solidCylinderWire,
+    probs: [
+      {
+        code: '20251-21/23/25 C8 · 11201 C10 · 11206 C12–13',
+        q: 'Cường độ từ trường H bên trong dây trụ đặc và vị trí H = H<sub>0</sub>/2.',
+        sol: `<ul>
+          <li><strong>20251-21 C8</strong> (I=3,14 mA, R=0,2 mm, r=0,1 mm): <strong>H = 1,25 A/m (B)</strong>.</li>
+          <li><strong>20251-23 C8</strong> (r = R/4): ${M(`H = ${F('I','8&pi;R')}`)} &rarr; <strong>C</strong>. &nbsp;|&nbsp; <strong>20251-25 C8</strong> (I=2,45 mA, R=0,3 mm, r=0,15 mm): <strong>H = 0,65 A/m (A)</strong>.</li>
+          <li><strong>11201 C10</strong> (I=5 A, R=5 mm, r=2 mm): <strong>H = 63,7 A/m (A)</strong>.</li>
+          <li><strong>11206 C12–13</strong> (a=3,0 mm, I=25 A): tại r=1,5 mm &rarr; <strong>H = 663 A/m (A)</strong>; điểm thứ hai có H = H<sub>0</sub>/2 là <strong>r = 2a = 6,0 mm (A)</strong>.</li>
+        </ul>`
+      },
+      {
+        code: '20251-21/23/25 C9 · 11204 C13 · 11201 C13',
+        q: 'Dây dẫn "nổi" trong từ trường, lực Ampere F = BIl &amp; mômen từ lõi Trái Đất.',
+        sol: `<ul>
+          <li><strong>20251-21 C9</strong> (24 cm, 15 g, 0,15 T): <strong>I<sub>min</sub> = 4,1 A (A)</strong>. &nbsp;|&nbsp; <strong>20251-23 C9</strong> (92 cm, 50 g, 5,3 A): <strong>B<sub>min</sub> = 0,10 T (B)</strong>. &nbsp;|&nbsp; <strong>20251-25 C9</strong> (92 cm, 50 g, 0,10 T): <strong>I<sub>min</sub> = 5,3 A (C)</strong>.</li>
+          <li><strong>11204 C13:</strong> F = BIl = 1,5 mT &middot; 2 A &middot; 3 m = <strong>9 mN (A)</strong>. &nbsp;|&nbsp; <strong>11201 C13:</strong> ${M(`I = ${F('p<sub>m</sub>','&pi;R<sup>2</sup>')} = ${F('8&middot;10<sup>22</sup>','3,14&middot;(3,5&middot;10<sup>6</sup>)<sup>2</sup>')} = 2,08&middot;10<sup>9</sup> A`)} &rarr; <strong>C</strong>.</li>
+        </ul>`
+      }
+    ]
+  },
+  {
+    ch: 'c4', chLabel: 'Chương 4: Từ Trường Không Đổi', isTL2: false,
+    title: 'Dạng 4.3 – Lực Lorentz 3D, Chu kỳ quay & Cụm 3 câu Quỹ đạo Đinh ốc (100% đề 20251!)',
+    tags: 'lorentz đinh ốc quỹ đạo bán kính chu kỳ bước xoắn electron proton 20251 11201 11204 11206 ph1121',
+    method: `<strong>Bộ 4 công thức nối tiếp:</strong> (1) ${M(`W<sub>đ</sub> = |q|U &rArr; v = ${SQ(F('2|q|U','m'))}`)}; (2) ${M(`R = ${F('mv sin&alpha;','|q|B')}`)}; (3) ${M(`T = ${F('2&pi;m','|q|B')}`)} (<em>độc lập với v và &alpha;</em>); (4) Bước xoắn ${M(`h = (v cos&alpha;)&middot;T`)}.`,
+    svg: EXAM_SVGS.helixOrbit,
+    probs: [
+      {
+        code: '20251-21, 23, 25 · Cụm Câu 13–14–15 (B = 0,01 T)',
+        q: 'Electron tăng tốc qua U rồi bay xiên góc &alpha; vào B = 0,01 T theo đường đinh ốc.',
+        sol: `<ul>
+          <li><strong>Mã 21</strong> (U=17,5 V, &alpha;=30&deg;): <strong>C13: v = 2,48&middot;10<sup>6</sup> m/s (A)</strong> &rarr; <strong>C14: R = 0,71 mm (B)</strong> &rarr; <strong>C15: T = 3,6&middot;10<sup>&minus;9</sup> s (A)</strong>.</li>
+          <li><strong>Mã 23</strong> (U=15,8 V, &alpha;=60&deg;): <strong>C13: v = 2,36&middot;10<sup>6</sup> m/s (A)</strong> &rarr; <strong>C14: R = 1,16 mm (A)</strong> &rarr; <strong>C15: h = 4,2 mm (D)</strong>.</li>
+          <li><strong>Mã 25</strong> (U=22,5 V, &alpha;=60&deg;): <strong>C13: W<sub>đ</sub> = eU = 36&middot;10<sup>&minus;19</sup> J (B)</strong> &rarr; <strong>C14: R = 1,39 mm (D)</strong> &rarr; <strong>C15: h = 5,0 mm (C)</strong>.</li>
+        </ul>`
+      },
+      {
+        code: '11206 C15 (ĐÍNH CHÍNH) · 11201 C11 · 11204 C14 · PH1121 C15',
+        q: 'Lực Lorentz 3D tích có hướng, khối lượng ion iot từ chu kỳ &amp; bán kính quỹ đạo proton.',
+        sol: `<ul>
+          <li><strong>11206 C15:</strong> ${M(`${V('v')}&times;${V('B')} = (&minus;38,4i &minus; 52,8j &minus; 52,8k)&middot;10<sup>3</sup>`)} &rArr; ${M(`F = e|${V('v')}&times;${V('B')}| &approx; 13,43&middot;10<sup>&minus;15</sup> &approx; 13,5&middot;10<sup>&minus;15</sup> N`)} &rarr; <strong>D</strong> (sửa lỗi số mũ 10<sup>&minus;14</sup> ở tr.20 PDF).</li>
+          <li><strong>11201 C11:</strong> 7 chu kỳ trong 1,29 ms, B=45 mT &rArr; ${M(`m = ${F('t&middot;eB','2&pi;n')} = 2,11&middot;10<sup>&minus;25</sup> kg`)} &rarr; <strong>A</strong>.</li>
+          <li><strong>11204 C14</strong> (proton 4,8&middot;10<sup>6</sup> m/s, 0,2 T): <strong>R = 25,05 cm (C)</strong>. &nbsp;|&nbsp; <strong>PH1121 C15</strong> (proton U=17,25 V, 10 T, 30&deg;): <strong>R = 0,03 mm (C)</strong>.</li>
+        </ul>`
+      }
+    ]
+  },
+  {
+    ch: 'c4', chLabel: 'Chương 4: Từ Trường Không Đổi', isTL2: true,
+    title: '🎯 TỰ LUẬN CÂU 2 (Dạng 1 & 2) – Đọc Đồ thị R theo √U & T theo B⁻¹',
+    tags: 'tự luận câu 2 đồ thị lưới 5x3 bán kính chu kỳ 20251-21 20251-23 đính chính',
+    method: `<strong>CẤM ĐỌC NHẦM Ô LƯỚI!</strong> Luôn đếm số ô lưới và tìm <strong>nút lưới chính xác (x<sub>0</sub>, y<sub>0</sub>)</strong> mà đường thẳng cắt qua. Với đồ thị R theo ${M(SQ('U'))}: ${M(`R = ${F('1','B')}${SQ(F('2m','e'))}${SQ('U')} &rArr; B = ${F('1','k')}${SQ(F('2m','e'))}`)}. Với đồ thị T theo B<sup>&minus;1</sup>: ${M(`T = ${F('2&pi;m','q')}B<sup>&minus;1</sup> &rArr; ${F('m','q')} = ${F('k','2&pi;')}`)}.`,
+    svg: `<div class="ex-svg-grid">${EXAM_SVGS.graphRSqrtU}${EXAM_SVGS.graphTInvB}</div>`,
+    probs: [
+      {
+        code: '20251-21 · TL Câu 2 & 20251-23 · TL Câu 2 (ĐÍNH CHÍNH QUAN TRỌNG!)',
+        q: 'Từ lưới 5&times;3 ô, xác định cảm ứng từ B (câu a) và bán kính R ở hiệu điện thế U mới (câu b).',
+        sol: `&bull; <strong>Mã 21</strong> (R<sub>s</sub> = 3,00 mm &rArr; 1,00 mm/ô; &radic;U<sub>s</sub> = 50 &rArr; 10/ô): Nút (2 ô; 1 ô) = (20; 1,00 mm) &rArr; k = 5&middot;10<sup>&minus;5</sup> &rArr; <strong>a) B &approx; 0,0675 T</strong>; <strong>b) U = 400 V (&radic;U=20) &rArr; R = 1,00 mm</strong>.<br>
+        &bull; <strong>Mã 23 (Sửa lỗi sai nặng file Tuấn Teo Tóp!):</strong> R<sub>s</sub> = 1,50 mm &rArr; 0,50 mm/ô; &radic;U<sub>s</sub> = 60 &rArr; 12/ô. Nút (2 ô; 1 ô) = (24; 0,50 mm) &rArr; k = 2,0833&middot;10<sup>&minus;5</sup> &rArr; <strong>a) B &approx; 0,162 T</strong>; <strong>b) U = 576 V (&radic;U=24) &rArr; R = 0,50 mm</strong>!`
+      },
+      {
+        code: '20251 Bổ sung · TL Câu 2 (Đồ thị T theo B⁻¹)',
+        q: 'Lưới 20&times;20 ô với T<sub>s</sub> = 40,0 ns, B<sub>s</sub><sup>&minus;1</sup> = 5,0 T<sup>&minus;1</sup>. Tìm m/q và chu kỳ khi B = 0,50 T.',
+        sol: `Đường thẳng trùng chính xác đường chéo các nút (1;1)...(19;19) &rArr; k = 40,0/5,0 = 8,0 ns&middot;T.<br>
+        &bull; <strong>a)</strong> ${M(`${F('m','q')} = ${F('k','2&pi;')} = ${F('8,0&middot;10<sup>&minus;9</sup>','2&middot;3,14')} &approx; 1,27&middot;10<sup>&minus;9</sup> kg/C`)}.<br>
+        &bull; <strong>b)</strong> B = 0,50 T &rArr; B<sup>&minus;1</sup> = 2,0 T<sup>&minus;1</sup> &rArr; <strong>T = 8,0 &middot; 2,0 = 16,0 ns</strong>.`
+      }
+    ]
+  },
+  {
+    ch: 'c4', chLabel: 'Chương 4: Từ Trường Không Đổi', isTL2: true,
+    title: '🎯 TỰ LUẬN CÂU 2 (Dạng 3) – Thanh dẫn trên mặt phẳng nghiêng không ma sát',
+    tags: 'tự luận câu 2 mặt phẳng nghiêng thanh dẫn lực ampere 20251-25 11206',
+    method: `<strong>Bẫy dễ mất nửa số điểm:</strong> Vì ${M(V('B'))} thẳng đứng lên trên nên lực từ ${M(`${V('F')} = I(${V('L')}&times;${V('B')})`)} <strong>nằm ngang</strong> (KHÔNG song song mặt phẳng nghiêng!). Do đó khi chiếu lên phương dốc phải có <strong>${M(`F cos&theta; = mg sin&theta;`)}</strong>.`,
+    svg: EXAM_SVGS.inclinedRod,
+    probs: [
+      {
+        code: '20251-25 · TL Câu 2 & 11206 · TL Câu 2',
+        q: 'Thanh dẫn khối lượng m, dài L đặt trên mặt phẳng nghiêng góc &theta; không ma sát trong từ trường B thẳng đứng lên. Xác định chiều và cường độ dòng điện I.',
+        sol: `&bull; <strong>a) Chiều dòng điện:</strong> Để giữ thanh không trượt xuống, lực từ nằm ngang ${M(V('F'))} phải hướng vào phía trong mặt phẳng nghiêng (về phía đỉnh dốc). Theo quy tắc bàn tay trái (${M(V('B'))} lên, ${M(V('F'))} vào trong), dòng điện chạy <strong>từ phải sang trái</strong> trên hình vẽ.<br>
+        &bull; <strong>b) Cường độ dòng điện:</strong> ${M(`F = BIL`)}. Chiếu cân bằng dọc mặt phẳng nghiêng: ${M(`BIL cos&theta; = mg sin&theta; &rArr; I = ${F('mg tan&theta;','BL')}`)}.`
+      }
+    ]
+  },
+  {
+    ch: 'c4', chLabel: 'Chương 4: Từ Trường Không Đổi', isTL2: true,
+    title: '🎯 TỰ LUẬN CÂU 2 (Dạng 4) – Bộ lọc vận tốc E ⊥ B (Mã 11204)',
+    tags: 'tự luận câu 2 bộ lọc vận tốc bay thẳng lực điện lực từ 11204',
+    method: `<strong>Nguyên lý:</strong> Lực điện ${M(`F<sub>E</sub> = qE`)} không đổi, lực từ ${M(`F<sub>B</sub> = qvB`)} tỉ lệ theo v. Bay thẳng khi ${M(`F<sub>E</sub> = F<sub>B</sub> &rArr; v = ${F('E','B')}`)}. Hạt nhanh hơn lệch về phía ${M(`${V('F')}<sub>B</sub>`)}, chậm hơn lệch về phía ${M(`${V('F')}<sub>E</sub>`)}.`,
+    svg: EXAM_SVGS.velocityFilter,
+    probs: [
+      {
+        code: '20241-11204 · TL Câu 2',
+        q: 'Ion dương m = 1,66&middot;10<sup>&minus;26</sup> kg, q = 1,6&middot;10<sup>&minus;19</sup> C vào vùng E = 2,8 kV/m (hướng lên), B = 0,5 T (&odot; ra ngoài).',
+        sol: `&bull; <strong>a)</strong> ${M(`${V('F')}<sub>E</sub> = q${V('E')}`)} hướng lên; ${M(`${V('F')}<sub>B</sub> = q(${V('v')}&times;${V('B')})`)} hướng xuống (quy tắc bàn tay trái).<br>
+        &bull; <strong>b)</strong> Bay thẳng: ${M(`v = ${F('E','B')} = ${F('2800','0,5')} = 5600 m/s`)}.<br>
+        &bull; <strong>c)</strong> Nhanh hơn (v &gt; 5600 m/s) &rArr; F<sub>B</sub> &gt; F<sub>E</sub> &rArr; <strong>lệch xuống</strong>; chậm hơn &rArr; F<sub>E</sub> &gt; F<sub>B</sub> &rArr; <strong>lệch lên</strong>.<br>
+        &bull; <strong>d)</strong> Tắt điện trường: ${M(`R = ${F('mv','qB')} = ${F('1,66&middot;10<sup>&minus;26</sup>&middot;5600','1,6&middot;10<sup>&minus;19</sup>&middot;0,5')} = 1,162 mm`)}.`
+      }
+    ]
+  },
+  {
+    ch: 'c4', chLabel: 'Chương 4: Từ Trường Không Đổi', isTL2: true,
+    title: '🎯 TỰ LUẬN CÂU 2 (Dạng 5) – Máy cấy ion phân tách đồng vị ¹⁰B⁺ và ¹¹B⁺ (Mã 11201)',
+    tags: 'tự luận câu 2 máy cấy ion đồng vị khối phổ kế bán kính 11201',
+    method: `<strong>Lưu ý đọc kỹ câu d:</strong> Khi hai đồng vị bay vào từ trường với <strong>cùng vận tốc v</strong>: ${M(`&Delta;R = R<sub>2</sub> &minus; R<sub>1</sub> = ${F('(m<sub>2</sub> &minus; m<sub>1</sub>)v','qB&apos;')} &rArr; B&apos; = ${F('(m<sub>2</sub> &minus; m<sub>1</sub>)v','q&Delta;R')}`)}.`,
+    svg: EXAM_SVGS.ionImplanter,
+    probs: [
+      {
+        code: '20241-11201 · TL Câu 2',
+        q: '¹⁰B⁺ (m<sub>1</sub>=1,66&middot;10<sup>&minus;26</sup> kg) và ¹¹B⁺ (m<sub>2</sub>=1,83&middot;10<sup>&minus;26</sup> kg), q = +e, U = 20 kV, B = 0,300 T.',
+        sol: `&bull; <strong>a)</strong> ${M(`v = ${SQ(F('2qU','m<sub>1</sub>'))} = 6,21&middot;10<sup>5</sup> m/s`)}.<br>
+        &bull; <strong>b)</strong> ${M(`F = qvB = 1,6&middot;10<sup>&minus;19</sup>&middot;6,21&middot;10<sup>5</sup>&middot;0,300 = 2,98&middot;10<sup>&minus;14</sup> N`)}.<br>
+        &bull; <strong>c)</strong> ${M(`R<sub>1</sub> = ${F('m<sub>1</sub>v','qB')} &approx; 0,215 m`)} (21,5 cm).<br>
+        &bull; <strong>d)</strong> Cùng vận tốc v, để &Delta;R = 2,5 cm = 0,025 m: ${M(`B&apos; = ${F('(1,83&minus;1,66)&middot;10<sup>&minus;26</sup>&middot;6,21&middot;10<sup>5</sup>','1,6&middot;10<sup>&minus;19</sup>&middot;0,025')} &approx; 0,264 T`)}.`
+      }
+    ]
+  },
+
+  /* ===================== CHƯƠNG 5 ===================== */
+  {
+    ch: 'c5', chLabel: 'Chương 5: Cảm Ứng Điện Từ', isTL2: false,
+    title: 'Dạng 5.1 – Faraday, Tự cảm, Điện trường xoáy & Quy tắc Lenz',
+    tags: 'cảm ứng điện từ faraday lenz điện trường xoáy tự cảm máy bay 11201 11204 ph1121',
+    method: `<strong>3 điểm chốt Chương 5:</strong> (1) Góc &alpha; trong từ thông là góc với <strong>pháp tuyến</strong> (cho góc mặt phẳng 30&deg; &rArr; dùng cos 60&deg;!); (2) Điện trường xoáy trong vùng từ trường tròn biến thiên: ${M(`E = ${F('r','2')}|${F('dB','dt')}|`)} &rArr; ${M(`F = ${F('1','2')}qr${F('dB','dt')}`)}; (3) B tăng &rArr; ${M(`${V('B')}<sub>c</sub>`)} ngược chiều ${M(V('B'))}, rồi nắm tay phải tìm chiều dòng cảm ứng.`,
+    svg: EXAM_SVGS.eddyEField,
+    probs: [
+      {
+        code: '11201 · Cụm Câu 14–15 (Điện trường xoáy & Lenz)',
+        q: 'Vùng từ trường B (&times; đi vào) đang tăng tốc độ dB/dt. Tính lực lên q ở bán kính r và chiều dòng cảm ứng giữa a (12h) và b (3h).',
+        sol: `&bull; <strong>Câu 14:</strong> ${M(`E&middot;2&pi;r = &pi;r<sup>2</sup>${F('dB','dt')} &rArr; F = qE = ${F('1','2')}qr${F('dB','dt')}`)} &rarr; <strong>Đáp án C</strong>.<br>
+        &bull; <strong>Câu 15:</strong> B (&times;) tăng &rArr; B<sub>c</sub> (&odot; hướng ra) &rArr; nắm tay phải: dòng chạy <strong>ngược chiều kim đồng hồ</strong> (từ b sang a) &rarr; <strong>Đáp án B</strong>.`
+      },
+      {
+        code: '11204 C11, C15 · PH1121 C6, C7, C8, C14',
+        q: 'Khung 10 vòng góc 30&deg; (11204 C15), máy bay cắt từ trường (PH1121 C8), tự cảm L (PH1121 C14) &amp; lý thuyết.',
+        sol: `<ul>
+          <li><strong>11204 C15:</strong> &alpha; = 90&deg;&minus;30&deg; = 60&deg; &rArr; ${M(`|e<sub>c</sub>| = 10&middot;40&middot;10<sup>&minus;4</sup>&middot;${F('4&middot;10<sup>&minus;4</sup>','0,01')}&middot;cos60&deg; = 8&middot;10<sup>&minus;4</sup> V`)} &rarr; <strong>B</strong>.</li>
+          <li><strong>PH1121 C8:</strong> v = 1500/3,6 m/s &rArr; ${M(`e<sub>c</sub> = B<sub>đứng</sub>lv = 5&middot;10<sup>&minus;3</sup>&middot;15&middot;416,67 = 31,25 V`)} &rarr; <strong>B</strong>.</li>
+          <li><strong>PH1121 C14:</strong> ${M(`L = ${F('0,32','50')} = 6,4 mH`)} &rarr; <strong>D</strong>.</li>
+          <li><strong>Lý thuyết:</strong> 11204 C11 &amp; PH1121 C7 &rarr; <strong>C (kim lệch khi nam châm chuyển động tương đối)</strong>; PH1121 C6 &rarr; <strong>D (thay đổi theo tốc độ biến thiên từ thông)</strong>.</li>
+        </ul>`
+      }
+    ]
+  },
+
+  /* ===================== CHƯƠNG 6 ===================== */
+  {
+    ch: 'c6', chLabel: 'Chương 6: Maxwell & Sóng Điện Từ', isTL2: false,
+    title: 'Dạng 6.1 – Tam diện thuận Sóng ĐT, Mạch LC, Dòng điện dịch & PT Maxwell–Ampere',
+    tags: 'maxwell sóng điện từ tam diện thuận mạch lc dòng điện dịch hertz 20251 11204 11206',
+    method: `<strong>Mẹo nhanh Chương 6:</strong> (1) La bàn tọa độ thuận: <strong>Đông (+i), Bắc (+j), Lên (+k)</strong> và ${M(`${V('E')}&times;${V('B')} &uarr;&uarr; ${V('v')}`)}; (2) Mạch LC: ${M(`&omega; = ${F('1',SQ('LC'))}`)}, giữ nguyên &pi;<sup>2</sup> nếu đáp án có &pi;<sup>2</sup>; (3) Dòng điện dịch cực đại: ${M(`j<sub>d,max</sub> = ${F('&epsilon;<sub>0</sub>&epsilon;&omega;U<sub>0</sub>','d')}`)}.`,
+    svg: EXAM_SVGS.emWaveTriad,
+    probs: [
+      {
+        code: '20251-21/23/25 C4, C5, C10 · 11204 C10 · 11206 C14',
+        q: 'Tam diện thuận sóng ĐT, 2 luận điểm Maxwell, mạch LC &amp; mật độ dòng điện dịch cực đại.',
+        sol: `<ul>
+          <li><strong>20251-21/23 C4:</strong> v lên (+k), B hướng Nam (&minus;j) &rArr; E hướng <strong>Tây (&minus;i) và cực đại &rarr; B</strong>. &nbsp;|&nbsp; <strong>20251-25 C4:</strong> Phát biểu sai &rarr; <strong>B (E cùng phương B)</strong>.</li>
+          <li><strong>20251-21/23 C5:</strong> Luận điểm 1 Maxwell &rarr; <strong>C (từ trường biến thiên sinh điện trường xoáy)</strong>. &nbsp;|&nbsp; <strong>20251-25 C5:</strong> Luận điểm 2 Maxwell &rarr; <strong>A (điện trường biến thiên sinh từ trường)</strong>. &nbsp;|&nbsp; <strong>11204 C10:</strong> Thí nghiệm <strong>Hertz (C)</strong>.</li>
+          <li><strong>Mạch LC (C10):</strong> Mã 21 &rarr; <strong>&omega; = 10<sup>5</sup> rad/s (A)</strong>; Mã 23 &rarr; <strong>C = 2&middot;10<sup>&minus;12</sup>/&pi;<sup>2</sup> F (C)</strong>; Mã 25 &rarr; <strong>f = 0,5&middot;10<sup>7</sup> Hz (C)</strong>.</li>
+          <li><strong>11206 C14:</strong> d = 3 mm, u = 220cos(100&pi;t) &rArr; ${M(`j<sub>d,max</sub> = ${F('8,86&middot;10<sup>&minus;12</sup>&middot;314&middot;220','3&middot;10<sup>&minus;3</sup>')} &approx; 0,2 mA/m<sup>2</sup>`)} &rarr; <strong>C</strong>.</li>
+        </ul>`
+      },
+      {
+        code: '20241-11204 · TL Câu 1 (Dòng điện dịch & PT Maxwell–Ampere)',
+        q: 'Trình bày dòng điện dịch, luận điểm 2 Maxwell và thành lập PT Maxwell–Ampere dạng tích phân &amp; vi phân.',
+        sol: `&bull; Mật độ dòng điện dịch: ${M(`${V('j')}<sub>d</sub> = ${F('&part;'+V('D'),'&part;t')}`)}. Mật độ toàn phần: ${M(`${V('j')}<sub>tp</sub> = ${V('j')} + ${F('&part;'+V('D'),'&part;t')}`)}.<br>
+        &bull; <strong>Dạng tích phân:</strong> ${M(`${OP('&oint;','(C)')}${V('H')}&middot;d${V('l')} = ${OP('&int;','S')}(${V('j')} + ${F('&part;'+V('D'),'&part;t')})&middot;d${V('S')}`)}.<br>
+        &bull; <strong>Dạng vi phân (Stokes):</strong> ${M(`rot ${V('H')} = ${V('j')} + ${F('&part;'+V('D'),'&part;t')}`)} (khép kín dòng xoay chiều qua tụ điện &amp; tiên đoán sóng điện từ).`
+      }
+    ]
+  }
+];
+
+let activeExamFilter = 'all';
+let examShowSolDefault = true;
+
+function initExamBank() {
+  const chips = [
+    { id: 'all', label: 'Tất cả 6 Chương' },
+    { id: 'c1', label: 'Ch.1: Tĩnh Điện' },
+    { id: 'c2', label: 'Ch.2: Vật Dẫn & Tụ' },
+    { id: 'c3', label: 'Ch.3: Điện Môi' },
+    { id: 'c4', label: 'Ch.4: Từ Trường (🔥)' },
+    { id: 'c5', label: 'Ch.5: Cảm Ứng ĐT' },
+    { id: 'c6', label: 'Ch.6: Maxwell & Sóng' },
+    { id: 'tl2', label: '🎯 Chỉ 5 Dạng TL Câu 2' }
+  ];
+  const bar = document.getElementById('examChapterChips');
+  bar.innerHTML = chips.map(c =>
+    `<button class="chip ${c.id === activeExamFilter ? 'active' : ''}" onclick="setExamFilter('${c.id}', this)">${c.label}</button>`
+  ).join('');
+  renderExamsTab();
+}
+
+function setExamFilter(id, btn) {
+  activeExamFilter = id;
+  document.querySelectorAll('#examChapterChips .chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderExamsTab();
+}
+
+function toggleOneExamSol(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const hidden = el.classList.toggle('hidden');
+  btn.innerText = hidden ? '👁️ Xem lời giải' : '🙈 Ẩn lời giải';
+}
+
+function toggleAllExamSolutions(show) {
+  examShowSolDefault = show;
+  document.querySelectorAll('#examBankContainer .ex-sol').forEach(el => {
+    el.classList.toggle('hidden', !show);
+  });
+  document.querySelectorAll('#examBankContainer .ex-sol-btn').forEach(btn => {
+    btn.innerText = show ? '🙈 Ẩn lời giải' : '👁️ Xem lời giải';
+  });
+}
+
+function renderExamsTab() {
+  const kw = (document.getElementById('examSearch').value || '').trim().toLowerCase();
+  const list = EXAM_BANK.filter(item => {
+    if (activeExamFilter === 'tl2' && !item.isTL2) return false;
+    if (activeExamFilter !== 'all' && activeExamFilter !== 'tl2' && item.ch !== activeExamFilter) return false;
+    if (!kw) return true;
+    const hay = (item.title + ' ' + item.tags + ' ' + item.chLabel + ' ' + item.probs.map(p => p.code + ' ' + p.q).join(' ')).toLowerCase();
+    return hay.includes(kw);
+  });
+
+  const box = document.getElementById('examBankContainer');
+  if (!list.length) {
+    box.innerHTML = `<div class="card"><p style="margin:0; color:var(--text-soft);">Không tìm thấy dạng bài nào khớp với từ khóa "<strong>${kw}</strong>". Hãy thử xóa bộ lọc hoặc nhập mã đề (20251, 11201, 11204, 11206).</p></div>`;
+    return;
+  }
+
+  box.innerHTML = list.map((g, gIdx) => `
+    <div class="ex-card">
+      <div class="ex-head">
+        <h3 class="ex-title">${g.title}</h3>
+        <span class="badge ${g.isTL2 ? 'b-hot' : 'b-blue'}">${g.chLabel}</span>
+      </div>
+      <div class="ex-method">${g.method}</div>
+      ${g.svg ? g.svg : ''}
+      ${g.probs.map((p, pIdx) => {
+        const sid = `exsol-${gIdx}-${pIdx}`;
+        return `
+          <div class="ex-prob">
+            <div class="ex-prob-head">
+              <span class="ex-code">${p.code}</span>
+              <button class="ex-sol-btn" onclick="toggleOneExamSol('${sid}', this)">${examShowSolDefault ? '🙈 Ẩn lời giải' : '👁️ Xem lời giải'}</button>
+            </div>
+            <div style="font-weight:600;">${p.q}</div>
+            <div class="ex-sol ${examShowSolDefault ? '' : 'hidden'}" id="${sid}">${p.sol}</div>
+          </div>`;
+      }).join('')}
+    </div>
+  `).join('');
+}
+
 /* INIT ALL */
 renderTab1();
+initExamBank();
 renderChapterGrid();
 renderChapterWorkspace();
 initFormulaChips();
